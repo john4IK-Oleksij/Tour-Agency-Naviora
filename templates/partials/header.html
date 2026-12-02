@@ -1,0 +1,46 @@
+{% load static %}
+<header class="header" data-naviora-header>
+    <div class="header__container">
+        <a href="{% url 'home' %}" class="header__logo">
+            <img src="{% static 'assets/img/logo.png' %}" alt="Naviora Travel logo">
+            <span>Naviora</span>
+        </a>
+
+        <div class="header__menu menu">
+            <button type="button" class="menu__icon icon-menu" aria-label="Toggle navigation" aria-expanded="false" data-naviora-menu-toggle>
+                <span></span>
+            </button>
+            <nav class="menu__body" data-naviora-menu-body>
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <a href="{% url 'home' %}" class="menu__link {% if active_nav == 'home' %}menu__link--active{% endif %}">Home</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#tours" class="menu__link {% if active_nav == 'tours' %}menu__link--active{% endif %}">Tours</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#guides" class="menu__link {% if active_nav == 'guides' %}menu__link--active{% endif %}">Guides</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#builder" class="menu__link {% if active_nav == 'builder' %}menu__link--active{% endif %}">Build Tour</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#blog" class="menu__link {% if active_nav == 'blog' %}menu__link--active{% endif %}">Blog</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#about" class="menu__link {% if active_nav == 'about' %}menu__link--active{% endif %}">About</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="header__action">
+            {% if user.is_authenticated %}
+                <a href="/admin/" data-fls-button class="btn btn--login">{{ user.username }}</a>
+            {% else %}
+                <a href="/admin/login/" data-fls-button class="btn btn--login">Login</a>
+                <a href="#signup" data-fls-button class="btn btn--signup">Sign up</a>
+            {% endif %}
+        </div>
+    </div>
+</header>

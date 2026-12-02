@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Naviora Travel — Відкривай світ з нами{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="index">
+    <section class="page__hero hero">
+        <div class="hero__bg">
+            <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="Naviora Travel Hero">
+        </div>
+        <div class="hero__container">
+            <div class="hero__body">
+                <h1 class="hero__title">Discover the most engaging places</h1>
+                <div class="hero__text">
+                    <p>Готові авторські тури, перевірені екскурсоводи та конструктор власної подорожі.</p>
+                </div>
+                <a href="#tours" data-fls-button class="btn btn--hero">Start now</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% if messages %}
+<div class="naviora-messages" role="status" aria-live="polite">
+    {% for message in messages %}
+        <div class="naviora-messages__item naviora-messages__item--{{ message.tags|default:'info' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}

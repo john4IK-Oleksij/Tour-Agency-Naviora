@@ -1,4 +1,4 @@
-"""Baseline infrastructure and security tests for Iteration 1."""
+"""Baseline infrastructure, template, and security tests."""
 
 from django.conf import settings
 from django.test import TestCase
@@ -6,7 +6,16 @@ from django.urls import reverse
 
 
 class InfrastructureSecurityTests(TestCase):
-    """Verify health endpoint and baseline security headers."""
+    """Verify health endpoint, base templates, and security headers."""
+
+    def test_home_page_renders_base_layout(self) -> None:
+        response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home.html")
+        self.assertTemplateUsed(response, "base.html")
+        self.assertTemplateUsed(response, "partials/header.html")
+        self.assertTemplateUsed(response, "partials/footer.html")
+        self.assertContains(response, "Naviora")
 
     def test_health_endpoint_returns_ok(self) -> None:
         response = self.client.get(reverse("health_check"))
