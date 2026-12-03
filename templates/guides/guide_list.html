@@ -22,11 +22,7 @@
             <div class="guides-section__grid">
                 {% for guide in guides %}
                     <article class="guide-card">
-                        {% if guide.user.avatar %}
-                            <img src="{{ guide.user.avatar.url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-card__avatar" loading="lazy">
-                        {% else %}
-                            <img src="{% static 'img/avatars/avatar-01.jpg' %}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-card__avatar" loading="lazy">
-                        {% endif %}
+                        <img src="{{ guide.display_avatar_url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-card__avatar" loading="lazy">
 
                         <h2 class="guide-card__name">{{ guide.user.get_full_name|default:guide.user.username }}</h2>
                         <div class="guide-card__meta">

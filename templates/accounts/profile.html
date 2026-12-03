@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Profile — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="guide-profile">
+    <div class="guide-profile__container">
+        <div class="guide-profile__layout">
+            <aside class="guide-profile__sidebar">
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="guide-profile__avatar">
+                {% else %}
+                    <img src="{% static 'img/avatars/avatar-02.jpg' %}" alt="{{ user.username }}" class="guide-profile__avatar">
+                {% endif %}
+
+                <h1 class="guide-profile__name">{{ user.get_full_name|default:user.username }}</h1>
+                <span class="guide-profile__badge">{{ user.get_role_display }}</span>
+
+                <div class="guide-profile__details">
+                    <div class="guide-profile__row">
+                        <span>Email</span>
+                        <strong>{{ user.email|default:"—" }}</strong>
+                    </div>
+                    <div class="guide-profile__row">
+                        <span>Phone</span>
+                        <strong>{{ user.phone|default:"—" }}</strong>
+                    </div>
+                    <div class="guide-profile__row">
+                        <span>Newsletter</span>
+                        <strong>{% if user.is_subscribed %}Subscribed{% else %}Off{% endif %}</strong>
+                    </div>
+                </div>
+
+                <a href="{% url 'accounts:settings' %}" class="btn btn--signup guide-card__btn">Edit Settings</a>
+                <a href="{% url 'accounts:password_change' %}" class="btn btn--login guide-card__btn">Change Password</a>
+            </aside>
+
+            <div class="guide-profile__main">
+                <div class="guide-profile__card">
+                    <h2 class="guide-profile__heading">My Bookings ({{ bookings.count }})</h2>
+                    {% if bookings %}
+                        <ul class="tour-detail__list">
+                            {% for b in bookings %}
+                                <li class="tour-detail__summary-row">
+                                    <span>
+                                        <strong>{{ b.tour.title|default:"Custom Tour" }}</strong> — {{ b.start_date }} ({{ b.total_guests }} guests)
+                                        · {{ b.get_status_display }} / {{ b.get_payment_status_display }}
+                                    </span>
+                                    <span>
+                                        <strong>${{ b.total_price }}</strong> ·
+                                        <a href="{% url 'bookings:voucher_pdf' b.public_id %}" class="auth-split__link">PDF Voucher</a>
+                                    </span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="guide-profile__bio">You have no bookings yet. <a href="{% url 'tours:list' %}" class="auth-split__link">Browse ready tours</a>.</p>
+                    {% endif %}
+                </div>
+
+                <div class="guide-profile__card">
+                    <h2 class="guide-profile__heading">My Custom Tour Requests ({{ custom_requests.count }})</h2>
+                    {% if custom_requests %}
+                        <ul class="tour-detail__list">
+                            {% for req in custom_requests %}
+                                <li class="tour-detail__summary-row">
+                                    <span>
+                                        <strong>{{ req.destination_city.name }}, {{ req.destination_city.country.name }}</strong>
+                                        — {{ req.start_date }} → {{ req.end_date }} · {{ req.get_status_display }}
+                                    </span>
+                                    <strong>${{ req.estimated_price }}</strong>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="guide-profile__bio">No custom tour requests yet. <a href="{% url 'custom_tours:builder' %}" class="auth-split__link">Build your own tour</a>.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

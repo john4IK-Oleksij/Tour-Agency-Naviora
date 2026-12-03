@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Settings — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="builder-section">
+    <div class="builder-section__container">
+        <div class="builder-section__header">
+            <h1 class="builder-section__title">Profile Settings</h1>
+            <p class="builder-section__subtitle">Update your contact info, avatar, and email preferences.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="builder-section__step">
+            {% csrf_token %}
+            <div class="builder-section__row">
+                <div class="builder-section__field">
+                    <label for="id_first_name" class="builder-section__label">First Name</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="builder-section__field">
+                    <label for="id_last_name" class="builder-section__label">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+                <div class="builder-section__field">
+                    <label for="id_email" class="builder-section__label">Email</label>
+                    {{ form.email }}
+                </div>
+                <div class="builder-section__field">
+                    <label for="id_phone" class="builder-section__label">Phone</label>
+                    {{ form.phone }}
+                </div>
+                <div class="builder-section__field">
+                    <label for="id_avatar" class="builder-section__label">Avatar (JPG, PNG, WEBP, max 5 MB)</label>
+                    {{ form.avatar }}
+                </div>
+            </div>
+            <label for="id_is_subscribed" class="auth-split__checkbox-row">
+                {{ form.is_subscribed }}
+                <span class="auth-split__checkbox-text">Subscribe to weekly travel deals and updates</span>
+            </label>
+            <button type="submit" class="auth-split__submit">Save Changes</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

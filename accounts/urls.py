@@ -2,6 +2,7 @@
 
 from django.urls import path
 
+from accounts.profile_views import ProfileDashboardView, ProfileSettingsView
 from accounts.views import (
     RateLimitedLoginView,
     RegisterView,
@@ -15,6 +16,8 @@ urlpatterns = [
     path("register/", RegisterView.as_view(), name="register"),
     path("login/", RateLimitedLoginView.as_view(), name="login"),
     path("logout/", SecureLogoutView.as_view(), name="logout"),
+    path("profile/", ProfileDashboardView.as_view(), name="profile"),
+    path("settings/", ProfileSettingsView.as_view(), name="settings"),
     path(
         "password-change/",
         SecurePasswordChangeView.as_view(),

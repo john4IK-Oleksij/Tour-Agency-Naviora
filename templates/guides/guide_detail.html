@@ -16,11 +16,7 @@
 
         <div class="guide-profile__layout">
             <aside class="guide-profile__sidebar">
-                {% if guide.user.avatar %}
-                    <img src="{{ guide.user.avatar.url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
-                {% else %}
-                    <img src="{% static 'img/avatars/avatar-01.jpg' %}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
-                {% endif %}
+                <img src="{{ guide.display_avatar_url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
 
                 <h1 class="guide-profile__name">{{ guide.user.get_full_name|default:guide.user.username }}</h1>
                 <span class="guide-profile__badge">Verified Local Guide</span>

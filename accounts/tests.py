@@ -199,3 +199,42 @@ class GuideInquiryAndSoftLockTests(TestCase):
         self.guide.refresh_from_db()
         self.assertTrue(self.guide.is_suspended)
         self.assertEqual(self.guide.suspension_reason, "Policy review")
+
+
+class ProfileCabinetTests(TestCase):
+    """Verify personal cabinet authentication, IDOR isolation, and settings update."""
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            username="cab_user",
+            email="cab@example.com",
+            password="StrongPassword!2026",
+            role=User.Role.TRAVELER,
+        )
+
+    def test_profile_requires_login_and_renders_for_owner(self) -> None:
+        anon_resp = self.client.get("/accounts/profile/")
+        self.assertEqual(anon_resp.status_code, 302)
+
+        self.client.force_login(self.user)
+        ok_resp = self.client.get("/accounts/profile/")
+        self.assertEqual(ok_resp.status_code, 200)
+        self.assertContains(ok_resp, "My Bookings")
+
+    def test_settings_updates_profile_and_blocks_role_escalation(self) -> None:
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            "/accounts/settings/",
+            {
+                "first_name": "Oleksii",
+                "last_name": "Traveler",
+                "email": "cab@example.com",
+                "phone": "+380501112233",
+                "is_subscribed": True,
+                "role": User.Role.ADMIN,
+            },
+        )
+        self.assertRedirects(resp, "/accounts/profile/")
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.first_name, "Oleksii")
+        self.assertEqual(self.user.role, User.Role.TRAVELER)

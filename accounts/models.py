@@ -112,6 +112,14 @@ class GuideProfile(models.Model):
             self.contact_email = self.user.email
         super().save(*args, **kwargs)
 
+    @property
+    def display_avatar_url(self) -> str:
+        """Return uploaded user avatar or deterministic synced static avatar."""
+        if self.user.avatar:
+            return self.user.avatar.url
+        avatar_num = ((self.pk or 1) - 1) % 24 + 1
+        return f"/static/img/avatars/avatar-{avatar_num:02d}.jpg"
+
     def __str__(self) -> str:
         return f"Guide: {self.user.username}"
 

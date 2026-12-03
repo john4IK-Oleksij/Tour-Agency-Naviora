@@ -36,7 +36,7 @@
 
         <div class="header__action">
             {% if user.is_authenticated %}
-                <a href="{% url 'accounts:password_change' %}" data-fls-button class="btn btn--login">{{ user.username }}</a>
+                <a href="{% url 'accounts:profile' %}" data-fls-button class="btn btn--login">{{ user.username }}</a>
                 <form method="post" action="{% url 'accounts:logout' %}" class="header__logout-form">
                     {% csrf_token %}
                     <button type="submit" data-fls-button class="btn btn--signup">Logout</button>

@@ -89,3 +89,25 @@ class GuideInquiryForm(forms.ModelForm):
                 }
             ),
         }
+
+
+class ProfileUpdateForm(forms.ModelForm):
+    """Profile settings form with strict allowlisted fields (Mass Assignment protection)."""
+
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "email", "phone", "avatar", "is_subscribed")
+        widgets: ClassVar[dict[str, forms.Widget]] = {
+            "first_name": forms.TextInput(
+                attrs={"class": "builder-section__input", "placeholder": "First name"}
+            ),
+            "last_name": forms.TextInput(
+                attrs={"class": "builder-section__input", "placeholder": "Last name"}
+            ),
+            "email": forms.EmailInput(
+                attrs={"class": "builder-section__input", "placeholder": "Email"}
+            ),
+            "phone": forms.TextInput(
+                attrs={"class": "builder-section__input", "placeholder": "+380..."}
+            ),
+        }
