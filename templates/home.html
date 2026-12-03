@@ -51,7 +51,9 @@
                                     <span>{{ tour.country.name }}</span>
                                     <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
                                 </div>
-                                <h3 class="nv-tour-card__title">{{ tour.title }}</h3>
+                                <h3 class="nv-tour-card__title">
+                                    <a href="{% url 'tours:detail' tour.slug %}">{{ tour.title }}</a>
+                                </h3>
                                 <div class="nv-tour-card__footer">
                                     <span class="nv-tour-card__price">${{ tour.price }}</span>
                                     <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>

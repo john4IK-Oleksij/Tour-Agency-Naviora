@@ -117,3 +117,15 @@ class TourCatalogViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Paris Art &amp; Wine")
         self.assertNotContains(response, "Draft Hidden Tour")
+
+
+    def test_tour_detail_and_gallery_views(self) -> None:
+        detail_resp = self.client.get(f"/tours/{self.active_tour.slug}/")
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, "Paris Art &amp; Wine")
+
+        gallery_resp = self.client.get(f"/tours/{self.active_tour.slug}/gallery/")
+        self.assertEqual(gallery_resp.status_code, 200)
+
+        hidden_resp = self.client.get(f"/tours/{self.inactive_tour.slug}/")
+        self.assertEqual(hidden_resp.status_code, 404)

@@ -17,26 +17,46 @@
             </div>
 
             <form method="get" class="catalog-section__controls">
-                <select name="tour_type" class="catalog-section__select" aria-label="Tour type">
-                    <option value="">All types</option>
-                    {% for value, label in tour_types %}
-                        <option value="{{ value }}" {% if selected_tour_type == value %}selected{% endif %}>{{ label }}</option>
-                    {% endfor %}
-                </select>
+                <div class="nv-select" data-nv-select>
+                    <input type="hidden" name="tour_type" value="{{ selected_tour_type }}">
+                    <button type="button" class="nv-select__trigger" aria-expanded="false">
+                        <span data-nv-select-label>{{ selected_tour_type_label }}</span>
+                    </button>
+                    <svg class="nv-select__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <div class="nv-select__menu">
+                        <button type="button" class="nv-select__option {% if not selected_tour_type %}nv-select__option--selected{% endif %}" data-value="">All types</button>
+                        {% for value, label in tour_types %}
+                            <button type="button" class="nv-select__option {% if selected_tour_type == value %}nv-select__option--selected{% endif %}" data-value="{{ value }}">{{ label }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
 
-                <select name="transport" class="catalog-section__select" aria-label="Transport">
-                    <option value="">All transport</option>
-                    {% for value, label in transports %}
-                        <option value="{{ value }}" {% if selected_transport == value %}selected{% endif %}>{{ label }}</option>
-                    {% endfor %}
-                </select>
+                <div class="nv-select" data-nv-select>
+                    <input type="hidden" name="transport" value="{{ selected_transport }}">
+                    <button type="button" class="nv-select__trigger" aria-expanded="false">
+                        <span data-nv-select-label>{{ selected_transport_label }}</span>
+                    </button>
+                    <svg class="nv-select__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <div class="nv-select__menu">
+                        <button type="button" class="nv-select__option {% if not selected_transport %}nv-select__option--selected{% endif %}" data-value="">All transport</button>
+                        {% for value, label in transports %}
+                            <button type="button" class="nv-select__option {% if selected_transport == value %}nv-select__option--selected{% endif %}" data-value="{{ value }}">{{ label }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
 
-                <select name="sort" class="catalog-section__select" aria-label="Sort by">
-                    <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest</option>
-                    <option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>Price: Low to High</option>
-                    <option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>Price: High to Low</option>
-                    <option value="rating" {% if selected_sort == "rating" %}selected{% endif %}>Top Rated</option>
-                </select>
+                <div class="nv-select" data-nv-select>
+                    <input type="hidden" name="sort" value="{{ selected_sort }}">
+                    <button type="button" class="nv-select__trigger" aria-expanded="false">
+                        <span data-nv-select-label>{{ selected_sort_label }}</span>
+                    </button>
+                    <svg class="nv-select__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <div class="nv-select__menu">
+                        {% for value, label in sort_choices %}
+                            <button type="button" class="nv-select__option {% if selected_sort == value %}nv-select__option--selected{% endif %}" data-value="{{ value }}">{{ label }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
 
                 <button type="submit" class="btn btn--signup">Apply</button>
             </form>
@@ -46,20 +66,22 @@
             <div class="catalog-section__grid">
                 {% for tour in tours %}
                     <article class="nv-tour-card">
-                        <div class="nv-tour-card__media">
+                        <a href="{% url 'tours:detail' tour.slug %}" class="nv-tour-card__media">
                             {% if tour.main_image %}
                                 <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
                             {% else %}
                                 <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
                             {% endif %}
                             <span class="nv-tour-card__badge">{{ tour.get_tour_type_display }}</span>
-                        </div>
+                        </a>
                         <div class="nv-tour-card__body">
                             <div class="nv-tour-card__meta">
                                 <span>{{ tour.country.name }}</span>
                                 <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
                             </div>
-                            <h2 class="nv-tour-card__title">{{ tour.title }}</h2>
+                            <h2 class="nv-tour-card__title">
+                                <a href="{% url 'tours:detail' tour.slug %}">{{ tour.title }}</a>
+                            </h2>
                             <div class="nv-tour-card__footer">
                                 <span class="nv-tour-card__price">${{ tour.price }}</span>
                                 <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>

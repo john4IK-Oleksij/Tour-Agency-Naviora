@@ -197,3 +197,305 @@
         color: var(--text-secondary);
     }
 }
+
+// Custom brand-colored dropdown (replaces browser-default blue select)
+.nv-select {
+    position: relative;
+    min-width: 150px;
+
+    &__trigger {
+        width: 100%;
+        height: 42px;
+        padding: 0 36px 0 16px;
+        border: 1px solid var(--border);
+        border-radius: 40px;
+        background-color: #ffffff;
+        color: var(--title);
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            border-color: var(--primary);
+        }
+    }
+
+    &__arrow {
+        position: absolute;
+        right: 14px;
+        pointer-events: none;
+        color: var(--text-secondary);
+        transition: transform 0.2s ease;
+    }
+
+    &--open &__arrow {
+        transform: rotate(180deg);
+    }
+
+    &__menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        z-index: 30;
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 6px;
+        box-shadow: 0 12px 28px rgba(20, 20, 22, 0.1);
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &--open &__menu {
+        display: flex;
+    }
+
+    &__option {
+        width: 100%;
+        text-align: left;
+        padding: 9px 12px;
+        border: none;
+        border-radius: 10px;
+        background-color: transparent;
+        color: var(--title);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background-color: var(--primaryLight);
+            color: var(--title);
+        }
+
+        &--selected {
+            background-color: var(--primary);
+            color: #ffffff;
+
+            &:hover {
+                background-color: var(--primary-hover);
+                color: #ffffff;
+            }
+        }
+    }
+}
+
+// Tour Detail & Gallery
+.tour-detail {
+    padding: 120px 15px 80px;
+    background-color: var(--background);
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+    }
+
+    &__breadcrumb-link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+    }
+
+    &__title {
+        font-family: var(--font-heading);
+        font-size: 40px;
+        line-height: 48px;
+        font-weight: 700;
+        color: var(--title);
+        margin: 0 0 10px;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+
+    &__hero {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        aspect-ratio: 21 / 9;
+        margin-bottom: 36px;
+        background-color: #f4f5f6;
+    }
+
+    &__hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__gallery-btn {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        padding: 10px 20px;
+        border-radius: 90px;
+        background-color: rgba(255, 255, 255, 0.94);
+        color: var(--title);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    &__layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 36px;
+        align-items: start;
+
+        @media (max-width: 960px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__block {
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 24px;
+    }
+
+    &__block-title {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--title);
+        margin: 0 0 16px;
+    }
+
+    &__text {
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--title-secondary);
+        margin: 0;
+    }
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    &__chip {
+        padding: 8px 14px;
+        border-radius: 90px;
+        background-color: var(--primaryLight);
+        color: var(--title);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__list-item {
+        font-size: 14px;
+        line-height: 22px;
+        color: var(--title-secondary);
+    }
+
+    &__sidebar {
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 28px;
+        position: sticky;
+        top: 108px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__price {
+        font-family: var(--font-heading);
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    &__price-note {
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+
+    &__summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: var(--title-secondary);
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    &__gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__gallery-item {
+        background-color: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    &__gallery-photo {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__gallery-caption {
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+}

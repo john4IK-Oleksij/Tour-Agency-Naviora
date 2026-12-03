@@ -1,9 +1,9 @@
-"""Home and Tour Catalog views."""
+"""Home, Tour Catalog, Tour Detail, and Tour Gallery views."""
 
 from typing import Any, ClassVar
 
 from django.db.models import QuerySet
-from django.views.generic import ListView, TemplateView
+from django.views.generic import DetailView, ListView, TemplateView
 
 from locations.models import City
 from tours.models import Tour
@@ -66,10 +66,84 @@ class TourListView(ListView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        selected_type = self.request.GET.get("tour_type", "")
+        selected_transport = self.request.GET.get("transport", "")
+        selected_sort = self.request.GET.get("sort", "newest")
+
+        type_labels = dict(Tour.TourType.choices)
+        transport_labels = dict(Tour.TransportType.choices)
+        sort_labels = {
+            "newest": "Newest",
+            "price_asc": "Price: Low to High",
+            "price_desc": "Price: High to Low",
+            "rating": "Top Rated",
+        }
+
         context["active_nav"] = "tours"
         context["tour_types"] = Tour.TourType.choices
         context["transports"] = Tour.TransportType.choices
-        context["selected_tour_type"] = self.request.GET.get("tour_type", "")
-        context["selected_transport"] = self.request.GET.get("transport", "")
-        context["selected_sort"] = self.request.GET.get("sort", "newest")
+        context["sort_choices"] = list(sort_labels.items())
+        context["selected_tour_type"] = selected_type
+        context["selected_tour_type_label"] = type_labels.get(
+            selected_type, "All types"
+        )
+        context["selected_transport"] = selected_transport
+        context["selected_transport_label"] = transport_labels.get(
+            selected_transport, "All transport"
+        )
+        context["selected_sort"] = selected_sort
+        context["selected_sort_label"] = sort_labels.get(selected_sort, "Newest")
+        return context
+
+
+class TourDetailView(DetailView):
+    """Detailed view of a single active tour by slug-shortuuid."""
+
+    model = Tour
+    template_name = "tours/tour_detail.html"
+    context_object_name = "tour"
+    slug_field = "slug"
+    slug_url_kwarg = "slug"
+
+    def get_queryset(self) -> QuerySet[Tour]:
+        return (
+            Tour.objects.filter(is_active=True)
+            .select_related("country")
+            .prefetch_related(
+                "route_stops__city",
+                "guides__user",
+                "gallery",
+                "reviews__user",
+            )
+        )
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        tour: Tour = self.object  # type: ignore[assignment]
+        context["active_nav"] = "tours"
+        context["active_guides"] = tour.guides.filter(is_suspended=False).select_related(
+            "user"
+        )
+        return context
+
+
+class TourGalleryView(DetailView):
+    """Full photo gallery view for an active tour."""
+
+    model = Tour
+    template_name = "tours/tour_gallery.html"
+    context_object_name = "tour"
+    slug_field = "slug"
+    slug_url_kwarg = "slug"
+
+    def get_queryset(self) -> QuerySet[Tour]:
+        return (
+            Tour.objects.filter(is_active=True)
+            .select_related("country")
+            .prefetch_related("gallery")
+        )
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["active_nav"] = "tours"
         return context

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ tour.title }} — Naviora Travel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tour.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="tour-detail">
+    <div class="tour-detail__container">
+        <nav class="tour-detail__breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}" class="tour-detail__breadcrumb-link">Home</a>
+            <span>/</span>
+            <a href="{% url 'tours:list' %}" class="tour-detail__breadcrumb-link">Tours</a>
+            <span>/</span>
+            <span>{{ tour.title }}</span>
+        </nav>
+
+        <div class="tour-detail__header">
+            <div>
+                <h1 class="tour-detail__title">{{ tour.title }}</h1>
+                <div class="tour-detail__meta">
+                    <span>{{ tour.country.name }}</span>
+                    <span>•</span>
+                    <span>{{ tour.get_tour_type_display }}</span>
+                    <span>•</span>
+                    <span>{{ tour.get_transport_display }}</span>
+                    <span>•</span>
+                    <span>★ {{ tour.rating }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tour-detail__hero">
+            {% if tour.main_image %}
+                <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="tour-detail__hero-img">
+            {% else %}
+                <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="tour-detail__hero-img">
+            {% endif %}
+            <a href="{% url 'tours:gallery' tour.slug %}" class="tour-detail__gallery-btn">
+                View gallery ({{ tour.gallery.count }})
+            </a>
+        </div>
+
+        <div class="tour-detail__layout">
+            <div class="tour-detail__main">
+                <div class="tour-detail__block">
+                    <h2 class="tour-detail__block-title">Overview</h2>
+                    <p class="tour-detail__text">{{ tour.description }}</p>
+                </div>
+
+                {% if tour.route_stops.all %}
+                    <div class="tour-detail__block">
+                        <h2 class="tour-detail__block-title">Route Cities</h2>
+                        <div class="tour-detail__chips">
+                            {% for stop in tour.route_stops.all %}
+                                <span class="tour-detail__chip">{{ stop.order }}. {{ stop.city.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if tour.itinerary %}
+                    <div class="tour-detail__block">
+                        <h2 class="tour-detail__block-title">Itinerary</h2>
+                        <ul class="tour-detail__list">
+                            {% for day in tour.itinerary %}
+                                <li class="tour-detail__list-item">{{ day }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                {% if tour.includes or tour.excludes %}
+                    <div class="tour-detail__block">
+                        <h2 class="tour-detail__block-title">Included &amp; Excluded</h2>
+                        {% if tour.includes %}
+                            <ul class="tour-detail__list">
+                                {% for item in tour.includes %}
+                                    <li class="tour-detail__list-item">✓ {{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if tour.excludes %}
+                            <ul class="tour-detail__list">
+                                {% for item in tour.excludes %}
+                                    <li class="tour-detail__list-item">✕ {{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% if active_guides %}
+                    <div class="tour-detail__block">
+                        <h2 class="tour-detail__block-title">Tour Guides</h2>
+                        <div class="tour-detail__chips">
+                            {% for guide in active_guides %}
+                                <span class="tour-detail__chip">{{ guide.user.get_full_name|default:guide.user.username }} (★ {{ guide.rating }})</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="tour-detail__sidebar">
+                <div>
+                    <div class="tour-detail__price">${{ tour.price }}</div>
+                    <div class="tour-detail__price-note">per traveler</div>
+                </div>
+                <div class="tour-detail__summary-row">
+                    <span>Duration</span>
+                    <strong>{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</strong>
+                </div>
+                <div class="tour-detail__summary-row">
+                    <span>Max Guests</span>
+                    <strong>{{ tour.max_guests }}</strong>
+                </div>
+                <div class="tour-detail__summary-row">
+                    <span>Available Slots</span>
+                    <strong>{{ tour.available_slots }}</strong>
+                </div>
+                <a href="#book" class="btn btn--signup auth-split__submit">Book this tour</a>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
