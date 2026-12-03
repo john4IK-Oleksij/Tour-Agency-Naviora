@@ -20,6 +20,7 @@ urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("tours/", include("tours.urls")),
     path("guides/", include("accounts.guide_urls")),
+    path("build-tour/", include("custom_tours.urls")),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
     path(
         "api/v1/custom-tours/estimate/",

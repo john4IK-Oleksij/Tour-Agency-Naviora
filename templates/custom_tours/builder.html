@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Build Your Custom Tour — Naviora Travel{% endblock %}
+
+{% block content %}
+{{ cities_meta|json_script:"builder-cities-meta" }}
+
+<section class="builder-section">
+    <div class="builder-section__container">
+        <div class="builder-section__header">
+            <h1 class="builder-section__title">Build Your Custom Tour</h1>
+            <p class="builder-section__subtitle">Choose your destination, dates, activities, and local guide — get an instant server-verified estimate.</p>
+        </div>
+
+        <form method="post" class="builder-section__layout" data-builder-form>
+            {% csrf_token %}
+            <div class="builder-section__steps">
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">1. Destination &amp; Transport</h2>
+                    <div class="builder-section__row">
+                        <div class="builder-section__field">
+                            <label for="id_city_slug" class="builder-section__label">Destination City</label>
+                            <select id="id_city_slug" name="city_slug" class="builder-section__input" required data-builder-city>
+                                {% for city in cities %}
+                                    <option value="{{ city.slug }}">{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night }}/night)</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_transport" class="builder-section__label">Transport</label>
+                            <select id="id_transport" name="transport" class="builder-section__input" data-builder-input>
+                                {% for value, label in transports %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">2. Dates &amp; Travelers</h2>
+                    <div class="builder-section__row">
+                        <div class="builder-section__field">
+                            <label for="id_start_date" class="builder-section__label">Start Date</label>
+                            <input type="date" id="id_start_date" name="start_date" class="builder-section__input" required data-builder-start>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_end_date" class="builder-section__label">End Date</label>
+                            <input type="date" id="id_end_date" name="end_date" class="builder-section__input" required data-builder-end>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_adults" class="builder-section__label">Adults</label>
+                            <input type="number" id="id_adults" name="adults" value="1" min="1" max="30" class="builder-section__input" required data-builder-input>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_children" class="builder-section__label">Children</label>
+                            <input type="number" id="id_children" name="children" value="0" min="0" max="20" class="builder-section__input" data-builder-input>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">3. Activities &amp; Amenities</h2>
+                    <div class="builder-section__field">
+                        <span class="builder-section__label">Activities ($35 / traveler each)</span>
+                        <div class="builder-section__checks" data-builder-activities></div>
+                    </div>
+                    <div class="builder-section__field">
+                        <span class="builder-section__label">Amenities ($20 / night each)</span>
+                        <div class="builder-section__checks" data-builder-amenities></div>
+                    </div>
+                </div>
+
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">4. Local Guide &amp; Notes</h2>
+                    <div class="builder-section__field">
+                        <label for="id_guide_slug" class="builder-section__label">Preferred Tour Guide (optional)</label>
+                        <select id="id_guide_slug" name="guide_slug" class="builder-section__input" data-builder-input>
+                            <option value="">No guide selected</option>
+                            {% for guide in guides %}
+                                <option value="{{ guide.slug }}">{{ guide.user.get_full_name|default:guide.user.username }} — ${{ guide.daily_rate }}/day (★ {{ guide.rating }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="builder-section__field">
+                        <label for="id_notes" class="builder-section__label">Special Requests</label>
+                        <textarea id="id_notes" name="notes" rows="3" class="builder-section__textarea" placeholder="Hotel preferences, dietary notes, pace of travel..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="builder-section__summary">
+                <h2 class="builder-section__summary-title">Live Estimate</h2>
+                <div class="builder-section__summary-row">
+                    <span>Nights</span>
+                    <strong data-est-nights>—</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Accommodation</span>
+                    <strong data-est-accommodation>$0.00</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Transport</span>
+                    <strong data-est-transport>$0.00</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Activities</span>
+                    <strong data-est-activities>$0.00</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Amenities</span>
+                    <strong data-est-amenities>$0.00</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Tour Guide</span>
+                    <strong data-est-guide>$0.00</strong>
+                </div>
+                <div class="builder-section__summary-total">
+                    <span>Total Estimate</span>
+                    <span class="builder-section__total-price" data-est-total>$0.00</span>
+                </div>
+                <p class="nv-search-bar__status" data-est-status hidden></p>
+                <button type="submit" class="auth-split__submit">Submit Custom Tour</button>
+            </aside>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'js/builder.js' %}"></script>
+{% endblock %}

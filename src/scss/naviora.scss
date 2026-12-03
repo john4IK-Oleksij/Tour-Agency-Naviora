@@ -2,6 +2,7 @@
 @use "auth";
 @use "tours";
 @use "guides";
+@use "builder";
 
 // Global Django button & message components
 .btn {

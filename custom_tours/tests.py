@@ -86,3 +86,28 @@ class CustomTourPricingTests(TestCase):
                 adults=1,
                 estimated_price=Decimal("300.00"),
             )
+
+
+    def test_builder_page_get_and_post_submission(self) -> None:
+        get_resp = self.client.get("/build-tour/")
+        self.assertEqual(get_resp.status_code, 200)
+        self.assertContains(get_resp, "Build Your Custom Tour")
+
+        post_resp = self.client.post(
+            "/build-tour/",
+            {
+                "city_slug": "rome",
+                "start_date": "2027-07-01",
+                "end_date": "2027-07-04",
+                "adults": "2",
+                "children": "0",
+                "transport": "train",
+                "activities": ["Museum"],
+                "amenities": ["Wi-Fi"],
+                "guide_slug": self.guide.slug,
+                "estimated_price": "1.00",  # forged client price must be ignored
+            },
+        )
+        self.assertEqual(post_resp.status_code, 302)
+        created = CustomTourRequest.objects.get()
+        self.assertEqual(created.estimated_price, Decimal("1280.00"))

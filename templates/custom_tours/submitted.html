@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Custom Tour Submitted — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-section__container">
+        <div class="auth-card">
+            <h1 class="auth-card__title">Custom Tour Request Submitted!</h1>
+            <p class="auth-card__subtitle">Reference ID: <strong>{{ custom_request.public_id }}</strong></p>
+
+            <div class="builder-section__summary-row">
+                <span>Destination</span>
+                <strong>{{ custom_request.destination_city.name }}, {{ custom_request.destination_city.country.name }}</strong>
+            </div>
+            <div class="builder-section__summary-row">
+                <span>Dates</span>
+                <strong>{{ custom_request.start_date }} → {{ custom_request.end_date }} ({{ custom_request.nights }} nights)</strong>
+            </div>
+            <div class="builder-section__summary-row">
+                <span>Travelers</span>
+                <strong>{{ custom_request.adults }} adults{% if custom_request.children %}, {{ custom_request.children }} children{% endif %}</strong>
+            </div>
+            <div class="builder-section__summary-total">
+                <span>Estimated Total</span>
+                <span class="builder-section__total-price">${{ custom_request.estimated_price }}</span>
+            </div>
+
+            <p class="auth-split__footer">
+                <a href="{% url 'tours:list' %}" class="auth-split__link">Explore Ready Tours</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
