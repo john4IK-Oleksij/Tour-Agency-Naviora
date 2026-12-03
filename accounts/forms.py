@@ -5,7 +5,7 @@ from typing import Any, ClassVar
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
-from accounts.models import User
+from accounts.models import GuideInquiry, User
 
 
 class TravelerRegistrationForm(UserCreationForm):
@@ -66,3 +66,26 @@ class TravelerRegistrationForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+
+class GuideInquiryForm(forms.ModelForm):
+    """Form for travelers to send a direct question to a Tour Guide."""
+
+    class Meta:
+        model = GuideInquiry
+        fields = ("sender_name", "sender_email", "message")
+        widgets: ClassVar[dict[str, forms.Widget]] = {
+            "sender_name": forms.TextInput(
+                attrs={"class": "auth-split__input", "placeholder": "Your name"}
+            ),
+            "sender_email": forms.EmailInput(
+                attrs={"class": "auth-split__input", "placeholder": "Your email"}
+            ),
+            "message": forms.Textarea(
+                attrs={
+                    "class": "auth-split__input",
+                    "rows": 4,
+                    "placeholder": "Ask about availability, custom routes, or languages...",
+                }
+            ),
+        }

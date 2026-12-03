@@ -168,3 +168,13 @@ LOGGING: dict[str, Any] = {
         },
     },
 }
+
+# Email subsystem (console in local dev, SMTP/Brevo via environment in production)
+EMAIL_BACKEND: str = env.str(  # type: ignore[assignment]
+    "EMAIL_BACKEND",
+    default="django.core.mail.backends.console.EmailBackend",
+)
+DEFAULT_FROM_EMAIL: str = env.str(  # type: ignore[assignment]
+    "DEFAULT_FROM_EMAIL",
+    default="Naviora Travel <noreply@naviora.local>",
+)

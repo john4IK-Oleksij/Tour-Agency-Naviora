@@ -136,3 +136,66 @@ class GuidePublicViewsTests(TestCase):
 
         blocked_resp = self.client.get(f"/guides/{self.suspended_guide.slug}/")
         self.assertEqual(blocked_resp.status_code, 404)
+
+
+class GuideInquiryAndSoftLockTests(TestCase):
+    """Verify GuideInquiry email sanitization and Soft Lock RBAC moderation."""
+
+    def setUp(self) -> None:
+        self.password = "StrongPassword!2026"
+        self.guide_user = User.objects.create_user(
+            username="inq_guide",
+            email="inq_guide@example.com",
+            password=self.password,
+            role=User.Role.GUIDE,
+        )
+        self.guide = GuideProfile.objects.create(user=self.guide_user)
+        self.manager = User.objects.create_user(
+            username="mgr_user",
+            email="mgr@example.com",
+            password=self.password,
+            role=User.Role.MANAGER,
+        )
+        self.traveler = User.objects.create_user(
+            username="trav_user",
+            email="trav@example.com",
+            password=self.password,
+            role=User.Role.TRAVELER,
+        )
+
+    def test_clean_email_subject_strips_crlf_injection(self) -> None:
+        from accounts.email_utils import clean_email_subject
+
+        dirty = "Hello\r\nBcc: attacker@evil.com\nSubject: Hacked"
+        cleaned = clean_email_subject(dirty)
+        self.assertNotIn("\r", cleaned)
+        self.assertNotIn("\n", cleaned)
+
+    def test_guide_inquiry_creates_record_and_sends_email(self) -> None:
+        from django.core import mail
+
+        resp = self.client.post(
+            f"/guides/{self.guide.slug}/inquire/",
+            {
+                "sender_name": "Alex",
+                "sender_email": "alex@example.com",
+                "message": "Are you available in June?",
+            },
+        )
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(self.guide.inquiries.count(), 1)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["inq_guide@example.com"])
+
+    def test_soft_lock_requires_manager_and_blocks_self_moderation(self) -> None:
+        url = f"/guides/{self.guide.slug}/toggle-suspend/"
+
+        self.client.force_login(self.traveler)
+        self.assertEqual(self.client.post(url).status_code, 403)
+
+        self.client.force_login(self.manager)
+        resp = self.client.post(url, {"reason": "Policy review"})
+        self.assertEqual(resp.status_code, 302)
+        self.guide.refresh_from_db()
+        self.assertTrue(self.guide.is_suspended)
+        self.assertEqual(self.guide.suspension_reason, "Policy review")

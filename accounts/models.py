@@ -114,3 +114,24 @@ class GuideProfile(models.Model):
 
     def __str__(self) -> str:
         return f"Guide: {self.user.username}"
+
+
+class GuideInquiry(models.Model):
+    """Direct question sent by a traveler to a Tour Guide."""
+
+    guide = models.ForeignKey(
+        GuideProfile,
+        on_delete=models.CASCADE,
+        related_name="inquiries",
+    )
+    sender_name = models.CharField(max_length=120)
+    sender_email = models.EmailField()
+    message = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "Guide inquiries"
+        ordering: ClassVar[list[str]] = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Inquiry from {self.sender_email} to {self.guide.user.username}"

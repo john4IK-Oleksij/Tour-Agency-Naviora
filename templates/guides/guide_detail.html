@@ -78,6 +78,16 @@
                         <p class="guide-profile__bio">This guide is currently available for custom trips.</p>
                     {% endif %}
                 </div>
+                <div class="guide-profile__card" id="contact-guide">
+                    <h2 class="guide-profile__heading">Ask {{ guide.user.get_full_name|default:guide.user.username }}</h2>
+                    <form method="post" action="{% url 'guides:inquire' guide.slug %}" class="auth-split__form">
+                        {% csrf_token %}
+                        <div class="auth-split__field">{{ inquiry_form.sender_name }}</div>
+                        <div class="auth-split__field">{{ inquiry_form.sender_email }}</div>
+                        <div class="auth-split__field">{{ inquiry_form.message }}</div>
+                        <button type="submit" class="auth-split__submit">Send message</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
