@@ -30,6 +30,10 @@
                 <span class="builder-section__total-price">${{ booking.total_price }}</span>
             </div>
 
+            <div class="auth-split__form">
+                <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--signup auth-split__submit">Download PDF Voucher</a>
+            </div>
+
             <p class="auth-split__footer">
                 <a href="{% url 'tours:list' %}" class="auth-split__link">Back to Tours</a>
             </p>

@@ -70,10 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const filtered = allCities.filter((c) => {
                 const matchesText =
-                    !query ||
-                    c.name.toLowerCase().startsWith(query) ||
-                    c.country.toLowerCase().startsWith(query) ||
-                    c.name.toLowerCase().includes(query);
+                    !query || c.name.toLowerCase().startsWith(query);
                 const matchesTransport =
                     !selectedTransport ||
                     !c.transport.length ||

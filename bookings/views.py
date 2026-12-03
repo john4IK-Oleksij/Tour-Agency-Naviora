@@ -6,6 +6,8 @@ from typing import Any
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.mail import EmailMessage
+from django.core.validators import validate_email
 from django.db import transaction
 from django.db.models import F, QuerySet
 from django.http import HttpRequest, HttpResponse
@@ -13,8 +15,10 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from django.views.generic import DetailView
 
+from accounts.email_utils import clean_email_subject
 from accounts.models import GuideProfile, User
 from bookings.models import Booking
+from bookings.pdf_voucher import generate_booking_voucher_pdf
 from tours.models import Tour
 
 
@@ -156,8 +160,50 @@ class BookingPaymentView(LoginRequiredMixin, View):
                 booking.status = Booking.Status.CONFIRMED
                 booking.save(update_fields=["payment_status", "status", "updated_at"])
 
-        messages.success(request, "Payment confirmed! Your trip is booked.")
+                if booking.traveler_email:
+                    validate_email(booking.traveler_email)
+                    pdf_bytes = generate_booking_voucher_pdf(booking)
+                    email = EmailMessage(
+                        subject=clean_email_subject(
+                            f"[Naviora Travel] Booking Confirmed — {booking.public_id}"
+                        ),
+                        body=(
+                            f"Hello {booking.traveler_name},\n\n"
+                            f"Your booking ({booking.public_id}) is confirmed!\n"
+                            f"Total paid: ${booking.total_price}.\n\n"
+                            "Your official PDF voucher is attached."
+                        ),
+                        to=[booking.traveler_email],
+                    )
+                    email.attach(
+                        f"naviora-voucher-{str(booking.public_id)[:8]}.pdf",
+                        pdf_bytes,
+                        "application/pdf",
+                    )
+                    email.send(fail_silently=True)
+
+        messages.success(request, "Payment confirmed! Your PDF voucher has been sent.")
         return redirect("bookings:complete", public_id=booking.public_id)
+
+
+class BookingVoucherPDFView(LoginRequiredMixin, View):
+    """IDOR-protected PDF voucher download endpoint."""
+
+    def get(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        qs = Booking.objects.select_related(
+            "tour__country", "custom_tour__destination_city", "guide__user"
+        )
+        user = request.user
+        if not (isinstance(user, User) and user.is_manager_or_admin):
+            qs = qs.filter(user=user)
+        booking = get_object_or_404(qs, public_id=public_id)
+
+        pdf_bytes = generate_booking_voucher_pdf(booking)
+        response = HttpResponse(pdf_bytes, content_type="application/pdf")
+        response["Content-Disposition"] = (
+            f'attachment; filename="naviora-voucher-{str(booking.public_id)[:8]}.pdf"'
+        )
+        return response
 
 
 class BookingCompleteView(LoginRequiredMixin, DetailView):

@@ -1621,8 +1621,10 @@
 
 .naviora-messages {
   max-width: 1200px;
-  margin: 16px auto 0;
+  margin: 102px auto -86px;
   padding: 0 15px;
+  position: relative;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 8px;

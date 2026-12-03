@@ -130,3 +130,39 @@ class AtomicBookingSecurityTests(TestCase):
         booking.refresh_from_db()
         self.assertEqual(booking.payment_status, Booking.PaymentStatus.PAID)
         self.assertEqual(booking.status, Booking.Status.CONFIRMED)
+
+
+    def test_pdf_voucher_download_idor_and_email_attachment(self) -> None:
+        from django.core import mail
+
+        self.client.force_login(self.user_a)
+        self.client.post(
+            f"/bookings/checkout/{self.tour.slug}/",
+            {
+                "start_date": "2027-09-15",
+                "adults": "2",
+                "children": "0",
+                "traveler_name": "Buyer A",
+                "traveler_email": "buyer_a@example.com",
+                "payment_method": "card",
+            },
+        )
+        booking = Booking.objects.get()
+        self.client.post(f"/bookings/{booking.public_id}/pay/")
+
+        # Payment email includes PDF voucher attachment
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(len(mail.outbox[0].attachments), 1)
+
+        # Owner downloads valid PDF
+        pdf_resp = self.client.get(f"/bookings/{booking.public_id}/voucher.pdf")
+        self.assertEqual(pdf_resp.status_code, 200)
+        self.assertEqual(pdf_resp["Content-Type"], "application/pdf")
+        self.assertTrue(pdf_resp.content.startswith(b"%PDF-"))
+
+        # Other user gets 404 (IDOR protection)
+        self.client.force_login(self.user_b)
+        self.assertEqual(
+            self.client.get(f"/bookings/{booking.public_id}/voucher.pdf").status_code,
+            404,
+        )
