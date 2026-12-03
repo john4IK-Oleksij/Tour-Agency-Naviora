@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in — Naviora</title>
+    <link rel="icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/webfonts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/naviora.css' %}">
+</head>
+<body class="auth-body">
+    <div class="auth-split">
+        <aside class="auth-split__media">
+            <img src="{% static 'assets/img/woman-cap.png' %}" alt="Naviora travel destination" class="auth-split__photo">
+            <div class="auth-split__overlay"></div>
+            <a href="{% url 'home' %}" class="auth-split__brand">
+                <img src="{% static 'assets/img/logo.png' %}" alt="Naviora logo" class="auth-split__brand-logo">
+                <span class="auth-split__brand-name">Naviora</span>
+            </a>
+        </aside>
+
+        <main class="auth-split__panel">
+            <div class="auth-split__decor" aria-hidden="true">
+                <span class="auth-split__dot auth-split__dot--blue"></span>
+                <span class="auth-split__dot auth-split__dot--green"></span>
+                <span class="auth-split__dot auth-split__dot--pink"></span>
+                <span class="auth-split__dot auth-split__dot--yellow"></span>
+            </div>
+
+            <div class="auth-split__box">
+                <a href="{% url 'home' %}" class="auth-split__symbol-link" aria-label="Back to Home">
+                    <img src="{% static 'assets/img/logo.png' %}" alt="Naviora" class="auth-split__symbol">
+                </a>
+
+                <div class="auth-split__header">
+                    <h1 class="auth-split__title">Sign in</h1>
+                    <p class="auth-split__subtitle">Use Your OpenID to Sign in</p>
+                </div>
+
+                <div class="auth-split__socials">
+                    <button type="button" class="auth-split__social-btn" disabled title="Coming soon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.27 14.29A7.12 7.12 0 0 1 4.9 12c0-.79.14-1.56.37-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                        </svg>
+                        <span>Google</span>
+                    </button>
+                    <button type="button" class="auth-split__social-btn" disabled title="Coming soon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#23262F" d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                        </svg>
+                        <span>Apple ID</span>
+                    </button>
+                </div>
+
+                <p class="auth-split__divider">Or continue with email</p>
+
+                {% if rate_limited %}
+                    <div class="auth-form__alert auth-form__alert--error" role="alert">
+                        Too many failed login attempts. Please try again in 5 minutes.
+                    </div>
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                    <div class="auth-form__alert auth-form__alert--error" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <p class="auth-form__error-text">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" class="auth-split__form" novalidate>
+                    {% csrf_token %}
+                    <div class="auth-split__field">
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            class="auth-split__input"
+                            placeholder="Enter your username"
+                            value="{{ form.username.value|default:'' }}"
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                    <div class="auth-split__field auth-split__field--password">
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            class="auth-split__input"
+                            placeholder="Password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="auth-split__eye" aria-label="Toggle password visibility" data-toggle-password="id_password">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <a href="{% url 'accounts:password_change' %}" class="auth-split__forgot">Forgot password?</a>
+
+                    <button type="submit" class="auth-split__submit">Login</button>
+                </form>
+
+                <p class="auth-split__footer">
+                    Don't have an account?
+                    <a href="{% url 'accounts:register' %}" class="auth-split__link">Sign up</a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="{% static 'js/naviora.js' %}"></script>
+</body>
+</html>

@@ -21,3 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
         onScroll();
     }
 });
+
+document.addEventListener("click", (event) => {
+    const toggleBtn = event.target.closest("[data-toggle-password]");
+    if (!toggleBtn) return;
+    const inputId = toggleBtn.getAttribute("data-toggle-password");
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+});

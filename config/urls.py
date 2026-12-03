@@ -3,14 +3,10 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.http import HttpRequest, HttpResponse, JsonResponse
-from django.shortcuts import render
-from django.urls import path
+from django.http import HttpRequest, JsonResponse
+from django.urls import include, path
 
-
-def home_view(request: HttpRequest) -> HttpResponse:
-    """Render the Naviora Travel home shell."""
-    return render(request, "home.html", {"active_nav": "home"})
+from tours.views import HomeView
 
 
 def health_check(request: HttpRequest) -> JsonResponse:
@@ -19,7 +15,9 @@ def health_check(request: HttpRequest) -> JsonResponse:
 
 
 urlpatterns = [
-    path("", home_view, name="home"),
+    path("", HomeView.as_view(), name="home"),
+    path("tours/", include("tours.urls")),
+    path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),
     path("health/", health_check, name="health_check"),
 ]

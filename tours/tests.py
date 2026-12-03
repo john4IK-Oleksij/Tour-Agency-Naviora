@@ -1,0 +1,119 @@
+"""Tests for Tour, TourCity, TourReview, and WishlistItem models."""
+
+from decimal import Decimal
+
+from django.db import IntegrityError, transaction
+from django.test import TestCase
+
+from accounts.models import User
+from locations.models import City, Continent, Country
+from tours.models import Tour, TourCity, TourReview, WishlistItem
+
+
+class ToursModelTests(TestCase):
+    """Verify tour slug generation, DB constraints, route ordering, and wishlist."""
+
+    def setUp(self) -> None:
+        self.continent = Continent.objects.create(name="Europe")
+        self.country = Country.objects.create(continent=self.continent, name="Italy")
+        self.rome = City.objects.create(
+            country=self.country,
+            name="Rome",
+            price_per_night=Decimal("120.00"),
+        )
+        self.florence = City.objects.create(
+            country=self.country,
+            name="Florence",
+            price_per_night=Decimal("110.00"),
+        )
+        self.tour = Tour.objects.create(
+            title="Classic Italy Grand Tour",
+            description="Explore Rome and Florence with local experts.",
+            country=self.country,
+            price=Decimal("899.00"),
+            duration_days=5,
+            duration_nights=4,
+            max_guests=12,
+            available_slots=8,
+        )
+        self.traveler = User.objects.create_user(
+            username="tour_tester",
+            email="tour_tester@example.com",
+            password="StrongPassword!2026",
+        )
+
+    def test_tour_generates_slug_with_short_uuid(self) -> None:
+        self.assertTrue(self.tour.slug.startswith("classic-italy-grand-tour-"))
+        self.assertEqual(self.tour.slug[-8:], str(self.tour.public_id)[:8])
+
+    def test_tour_price_constraint_rejects_zero(self) -> None:
+        with self.assertRaises(IntegrityError):
+            Tour.objects.filter(pk=self.tour.pk).update(price=Decimal("0.00"))
+
+    def test_tour_route_city_ordering(self) -> None:
+        TourCity.objects.create(tour=self.tour, city=self.florence, order=2)
+        TourCity.objects.create(tour=self.tour, city=self.rome, order=1)
+        stops = list(self.tour.route_stops.values_list("city__name", flat=True))
+        self.assertEqual(stops, ["Rome", "Florence"])
+
+    def test_wishlist_and_review_uniqueness(self) -> None:
+        WishlistItem.objects.create(user=self.traveler, tour=self.tour)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            WishlistItem.objects.create(user=self.traveler, tour=self.tour)
+
+        TourReview.objects.create(
+            tour=self.tour,
+            user=self.traveler,
+            rating=5,
+            comment="Unforgettable trip!",
+        )
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            TourReview.objects.create(
+                tour=self.tour,
+                user=self.traveler,
+                rating=4,
+                comment="Duplicate review",
+            )
+
+
+class TourCatalogViewTests(TestCase):
+    """Verify HomeView and TourListView filtering, sorting, and active-only visibility."""
+
+    def setUp(self) -> None:
+        self.continent = Continent.objects.create(name="Europe")
+        self.country = Country.objects.create(continent=self.continent, name="France")
+        self.active_tour = Tour.objects.create(
+            title="Paris Art & Wine",
+            description="Discover Paris.",
+            country=self.country,
+            price=Decimal("750.00"),
+            duration_days=4,
+            duration_nights=3,
+            tour_type=Tour.TourType.GASTRO,
+            transport=Tour.TransportType.TRAIN,
+            is_active=True,
+        )
+        self.inactive_tour = Tour.objects.create(
+            title="Draft Hidden Tour",
+            description="Not published yet.",
+            country=self.country,
+            price=Decimal("500.00"),
+            duration_days=2,
+            duration_nights=1,
+            is_active=False,
+        )
+
+    def test_home_shows_only_active_tours(self) -> None:
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Paris Art &amp; Wine")
+        self.assertNotContains(response, "Draft Hidden Tour")
+
+    def test_tour_list_filters_and_ignores_invalid_sort(self) -> None:
+        response = self.client.get(
+            "/tours/",
+            {"tour_type": "gastro", "transport": "train", "sort": "DROP TABLE"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Paris Art &amp; Wine")
+        self.assertNotContains(response, "Draft Hidden Tour")

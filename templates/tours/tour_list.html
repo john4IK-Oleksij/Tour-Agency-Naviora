@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tours — Naviora Travel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tourlist.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="catalog-section">
+    <div class="catalog-section__container">
+        <div class="catalog-section__header">
+            <div class="catalog-section__heading">
+                <h1 class="catalog-section__title">Ready-Made Tours</h1>
+                <p class="catalog-section__subtitle">Explore curated journeys crafted by our travel experts.</p>
+            </div>
+
+            <form method="get" class="catalog-section__controls">
+                <select name="tour_type" class="catalog-section__select" aria-label="Tour type">
+                    <option value="">All types</option>
+                    {% for value, label in tour_types %}
+                        <option value="{{ value }}" {% if selected_tour_type == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+
+                <select name="transport" class="catalog-section__select" aria-label="Transport">
+                    <option value="">All transport</option>
+                    {% for value, label in transports %}
+                        <option value="{{ value }}" {% if selected_transport == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+
+                <select name="sort" class="catalog-section__select" aria-label="Sort by">
+                    <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest</option>
+                    <option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>Price: High to Low</option>
+                    <option value="rating" {% if selected_sort == "rating" %}selected{% endif %}>Top Rated</option>
+                </select>
+
+                <button type="submit" class="btn btn--signup">Apply</button>
+            </form>
+        </div>
+
+        {% if tours %}
+            <div class="catalog-section__grid">
+                {% for tour in tours %}
+                    <article class="nv-tour-card">
+                        <div class="nv-tour-card__media">
+                            {% if tour.main_image %}
+                                <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
+                            {% else %}
+                                <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
+                            {% endif %}
+                            <span class="nv-tour-card__badge">{{ tour.get_tour_type_display }}</span>
+                        </div>
+                        <div class="nv-tour-card__body">
+                            <div class="nv-tour-card__meta">
+                                <span>{{ tour.country.name }}</span>
+                                <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
+                            </div>
+                            <h2 class="nv-tour-card__title">{{ tour.title }}</h2>
+                            <div class="nv-tour-card__footer">
+                                <span class="nv-tour-card__price">${{ tour.price }}</span>
+                                <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+                <nav class="catalog-section__pagination" aria-label="Tours pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}&tour_type={{ selected_tour_type }}&transport={{ selected_transport }}&sort={{ selected_sort }}" class="catalog-section__page-link">Prev</a>
+                    {% endif %}
+                    <span class="catalog-section__page-link catalog-section__page-link--active">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}&tour_type={{ selected_tour_type }}&transport={{ selected_transport }}&sort={{ selected_sort }}" class="catalog-section__page-link">Next</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="catalog-section__empty">
+                No tours available yet. Add tours in Django Admin to populate the catalog.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

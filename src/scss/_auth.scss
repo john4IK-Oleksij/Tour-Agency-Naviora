@@ -1,0 +1,386 @@
+// Naviora Travel — Figma Split-Screen Auth (Sign in / Sign up)
+.auth-body {
+    margin: 0;
+    background-color: var(--background);
+    font-family: var(--font-family);
+}
+
+.auth-split {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--background);
+
+    &__media {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        width: 25%;
+        min-height: 100vh;
+        flex-shrink: 0;
+        overflow: hidden;
+        background-color: #f4f4f4;
+
+        @media (max-width: 600px) {
+            display: none;
+        }
+    }
+
+    &__photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.1);
+        pointer-events: none;
+    }
+
+    &__brand {
+        position: absolute;
+        top: 40px;
+        left: 40px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+    &__brand-logo {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+    }
+
+    &__brand-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.5px;
+    }
+
+    &__panel {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        overflow: hidden;
+    }
+
+    &__decor {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &__dot {
+        position: absolute;
+        border-radius: 4px;
+        transform: rotate(-20deg);
+
+        &--blue {
+            width: 10px;
+            height: 10px;
+            background-color: #62b3fd;
+            top: 22%;
+            left: 16%;
+            opacity: 0.6;
+        }
+
+        &--green {
+            width: 14px;
+            height: 14px;
+            background-color: #4ac63f;
+            top: 16%;
+            right: 22%;
+            border-radius: 50%;
+        }
+
+        &--pink {
+            width: 8px;
+            height: 8px;
+            background-color: #fd7fe9;
+            top: 30%;
+            right: 18%;
+        }
+
+        &--yellow {
+            width: 14px;
+            height: 14px;
+            background-color: #f6c92d;
+            top: 38%;
+            left: 12%;
+        }
+    }
+
+    &__box {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 352px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    &__symbol-link {
+        display: inline-flex;
+    }
+
+    &__symbol {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+    }
+
+    &__header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__title {
+        font-family: var(--font-heading);
+        font-size: 40px;
+        line-height: 48px;
+        font-weight: 700;
+        color: var(--title);
+        letter-spacing: -0.4px;
+        margin: 0;
+    }
+
+    &__subtitle {
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    &__socials {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    &__social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 144px;
+        padding: 12px 20px;
+        background-color: var(--background);
+        border: 2px solid var(--border);
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--title);
+        cursor: not-allowed;
+        opacity: 0.75;
+    }
+
+    &__divider {
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--text-secondary);
+        margin: 0;
+        text-align: center;
+    }
+
+    &__form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    &__field {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        &--password {
+            .auth-split__input {
+                padding-right: 48px;
+            }
+        }
+    }
+
+    &__input {
+        width: 100%;
+        height: 48px;
+        padding: 0 24px;
+        border: 2px solid var(--border);
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--title);
+        background-color: var(--background);
+        transition: border-color 0.2s ease;
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+    }
+
+    &__eye {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: inline-flex;
+        padding: 4px;
+    }
+
+    &__forgot {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--title);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--primary);
+        }
+    }
+
+    &__checkbox-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+
+    &__checkbox {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        margin: 0;
+        accent-color: var(--primary);
+        cursor: pointer;
+    }
+
+    &__checkbox-text {
+        text-align: left;
+    }
+
+    &__submit {
+        min-width: 140px;
+        padding: 14px 28px;
+        margin-top: 4px;
+        border: none;
+        border-radius: 90px;
+        background-color: var(--primary);
+        color: #fcfcfd;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: var(--primary-hover);
+        }
+    }
+
+    &__footer {
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--title-secondary);
+        margin: 0;
+        text-align: center;
+    }
+
+    &__link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+.auth-form {
+    &__alert {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 16px;
+        font-size: 13px;
+
+        &--error {
+            background-color: #ffe4e6;
+            color: #9f1239;
+        }
+    }
+
+    &__field-error {
+        font-size: 12px;
+        color: #be123c;
+        padding-left: 16px;
+    }
+
+    &__label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--title-secondary);
+        padding-left: 12px;
+    }
+}
+
+.auth-section {
+    padding: 130px 15px 80px;
+    background-color: var(--background);
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__container {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 32px;
+
+    &__title {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--title);
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    &__subtitle {
+        font-size: 14px;
+        color: var(--text-secondary);
+        text-align: center;
+        margin-bottom: 24px;
+    }
+}

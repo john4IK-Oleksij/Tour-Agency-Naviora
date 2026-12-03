@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Naviora Travel — Відкривай світ з нами{% endblock %}
+{% block title %}Naviora Travel — Discover the Most Engaging Places{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/index.css' %}">
@@ -17,10 +17,54 @@
             <div class="hero__body">
                 <h1 class="hero__title">Discover the most engaging places</h1>
                 <div class="hero__text">
-                    <p>Готові авторські тури, перевірені екскурсоводи та конструктор власної подорожі.</p>
+                    <p>Less planning, more exploring — ready-made tours, expert guides, and custom trips built your way.</p>
                 </div>
-                <a href="#tours" data-fls-button class="btn btn--hero">Start now</a>
+                <a href="{% url 'tours:list' %}" data-fls-button class="btn btn--hero">Start now</a>
             </div>
+        </div>
+    </section>
+
+    <section class="catalog-section catalog-section--home" id="tours">
+        <div class="catalog-section__container">
+            <div class="catalog-section__header">
+                <div class="catalog-section__heading">
+                    <h2 class="catalog-section__title">Popular This Week</h2>
+                    <p class="catalog-section__subtitle">Discover the most popular trips travelers are booking this week.</p>
+                </div>
+                <a href="{% url 'tours:list' %}" class="btn btn--signup">View all tours</a>
+            </div>
+
+            {% if featured_tours %}
+                <div class="catalog-section__grid">
+                    {% for tour in featured_tours %}
+                        <article class="nv-tour-card">
+                            <div class="nv-tour-card__media">
+                                {% if tour.main_image %}
+                                    <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
+                                {% else %}
+                                    <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
+                                {% endif %}
+                                <span class="nv-tour-card__badge">{{ tour.get_tour_type_display }}</span>
+                            </div>
+                            <div class="nv-tour-card__body">
+                                <div class="nv-tour-card__meta">
+                                    <span>{{ tour.country.name }}</span>
+                                    <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
+                                </div>
+                                <h3 class="nv-tour-card__title">{{ tour.title }}</h3>
+                                <div class="nv-tour-card__footer">
+                                    <span class="nv-tour-card__price">${{ tour.price }}</span>
+                                    <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="catalog-section__empty">
+                    No active tours published yet. Create your first tour in Django Admin.
+                </div>
+            {% endif %}
         </div>
     </section>
 </div>
