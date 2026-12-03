@@ -18,6 +18,7 @@ def health_check(request: HttpRequest) -> JsonResponse:
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("tours/", include("tours.urls")),
+    path("guides/", include("accounts.guide_urls")),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
     path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),

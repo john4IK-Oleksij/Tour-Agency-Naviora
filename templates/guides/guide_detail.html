@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ guide.user.get_full_name|default:guide.user.username }} — Tour Guide — Naviora{% endblock %}
+
+{% block content %}
+<section class="guide-profile">
+    <div class="guide-profile__container">
+        <nav class="tour-detail__breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}" class="tour-detail__breadcrumb-link">Home</a>
+            <span>/</span>
+            <a href="{% url 'guides:list' %}" class="tour-detail__breadcrumb-link">Guides</a>
+            <span>/</span>
+            <span>{{ guide.user.get_full_name|default:guide.user.username }}</span>
+        </nav>
+
+        <div class="guide-profile__layout">
+            <aside class="guide-profile__sidebar">
+                {% if guide.user.avatar %}
+                    <img src="{{ guide.user.avatar.url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
+                {% else %}
+                    <img src="{% static 'img/avatars/avatar-01.jpg' %}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
+                {% endif %}
+
+                <h1 class="guide-profile__name">{{ guide.user.get_full_name|default:guide.user.username }}</h1>
+                <span class="guide-profile__badge">Verified Local Guide</span>
+
+                <div class="guide-profile__details">
+                    <div class="guide-profile__row">
+                        <span>Rating</span>
+                        <strong>★ {{ guide.rating }}</strong>
+                    </div>
+                    <div class="guide-profile__row">
+                        <span>Experience</span>
+                        <strong>{{ guide.experience_years }} years</strong>
+                    </div>
+                    <div class="guide-profile__row">
+                        <span>Daily Rate</span>
+                        <strong>${{ guide.daily_rate }} / day</strong>
+                    </div>
+                    {% if guide.languages %}
+                        <div class="guide-profile__row">
+                            <span>Languages</span>
+                            <strong>{{ guide.languages|join:", " }}</strong>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <a href="#contact-guide" class="btn btn--signup guide-card__btn">Ask this guide</a>
+            </aside>
+
+            <div class="guide-profile__main">
+                <div class="guide-profile__card">
+                    <h2 class="guide-profile__heading">About Me</h2>
+                    <p class="guide-profile__bio">{{ guide.bio|default:"Experienced local guide passionate about culture, history, and authentic travel experiences." }}</p>
+                </div>
+
+                {% if guide.cities.all %}
+                    <div class="guide-profile__card">
+                        <h2 class="guide-profile__heading">Destinations Covered</h2>
+                        <div class="tour-detail__chips">
+                            {% for city in guide.cities.all %}
+                                <span class="tour-detail__chip">{{ city.name }}, {{ city.country.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="guide-profile__card">
+                    <h2 class="guide-profile__heading">Guided Tours ({{ guide_tours.count }})</h2>
+                    {% if guide_tours %}
+                        <div class="catalog-section__grid">
+                            {% for tour in guide_tours %}
+                                {% include "tours/_tour_card.html" %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="guide-profile__bio">This guide is currently available for custom trips.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

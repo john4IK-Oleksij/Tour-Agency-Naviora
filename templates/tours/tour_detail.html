@@ -94,7 +94,7 @@
                         <h2 class="tour-detail__block-title">Tour Guides</h2>
                         <div class="tour-detail__chips">
                             {% for guide in active_guides %}
-                                <span class="tour-detail__chip">{{ guide.user.get_full_name|default:guide.user.username }} (★ {{ guide.rating }})</span>
+                                <a href="{% url 'guides:detail' guide.slug %}" class="tour-detail__chip">{{ guide.user.get_full_name|default:guide.user.username }} (★ {{ guide.rating }})</a>
                             {% endfor %}
                         </div>
                     </div>

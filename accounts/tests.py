@@ -93,3 +93,46 @@ class AccountsSecurityTests(TestCase):
 
         with self.assertRaises(IntegrityError):
             GuideProfile.objects.filter(pk=profile.pk).update(daily_rate=Decimal("0.00"))
+
+
+class GuidePublicViewsTests(TestCase):
+    """Verify GuideListView and GuideDetailView hide suspended guides."""
+
+    def setUp(self) -> None:
+        self.active_user = User.objects.create_user(
+            username="active_guide",
+            email="active_guide@example.com",
+            password="StrongPassword!2026",
+            role=User.Role.GUIDE,
+        )
+        self.active_guide = GuideProfile.objects.create(
+            user=self.active_user,
+            bio="Expert in European art.",
+            languages=["English", "Ukrainian"],
+            is_suspended=False,
+        )
+        self.suspended_user = User.objects.create_user(
+            username="suspended_guide",
+            email="suspended_guide@example.com",
+            password="StrongPassword!2026",
+            role=User.Role.GUIDE,
+        )
+        self.suspended_guide = GuideProfile.objects.create(
+            user=self.suspended_user,
+            is_suspended=True,
+            suspension_reason="Moderation review",
+        )
+
+    def test_guide_list_shows_only_active_guides(self) -> None:
+        resp = self.client.get("/guides/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "active_guide")
+        self.assertNotContains(resp, "suspended_guide")
+
+    def test_guide_detail_404_for_suspended_guide(self) -> None:
+        ok_resp = self.client.get(f"/guides/{self.active_guide.slug}/")
+        self.assertEqual(ok_resp.status_code, 200)
+        self.assertContains(ok_resp, "Expert in European art.")
+
+        blocked_resp = self.client.get(f"/guides/{self.suspended_guide.slug}/")
+        self.assertEqual(blocked_resp.status_code, 404)

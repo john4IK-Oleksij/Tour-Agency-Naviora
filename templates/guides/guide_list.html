@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tour Guides — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="guides-section">
+    <div class="guides-section__container">
+        <div class="guides-section__header">
+            <div>
+                <h1 class="guides-section__title">Meet Our Tour Guides</h1>
+                <p class="guides-section__subtitle">Verified local experts ready to lead your next unforgettable journey.</p>
+            </div>
+
+            <form method="get" class="guides-section__search">
+                <input type="text" name="q" value="{{ search_query }}" class="guides-section__input" placeholder="Search by name or bio" aria-label="Search guides">
+                <button type="submit" class="btn btn--signup">Search</button>
+            </form>
+        </div>
+
+        {% if guides %}
+            <div class="guides-section__grid">
+                {% for guide in guides %}
+                    <article class="guide-card">
+                        {% if guide.user.avatar %}
+                            <img src="{{ guide.user.avatar.url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-card__avatar" loading="lazy">
+                        {% else %}
+                            <img src="{% static 'img/avatars/avatar-01.jpg' %}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-card__avatar" loading="lazy">
+                        {% endif %}
+
+                        <h2 class="guide-card__name">{{ guide.user.get_full_name|default:guide.user.username }}</h2>
+                        <div class="guide-card__meta">
+                            {{ guide.experience_years }} yrs experience
+                            {% if guide.languages %}• {{ guide.languages|join:", " }}{% endif %}
+                        </div>
+                        <div class="guide-card__stats">
+                            <span>★ {{ guide.rating }}</span>
+                            <span class="guide-card__rate">${{ guide.daily_rate }}/day</span>
+                        </div>
+                        <a href="{% url 'guides:detail' guide.slug %}" class="btn btn--signup guide-card__btn">View profile</a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="catalog-section__empty">
+                No tour guides published yet. Add a GuideProfile in Django Admin.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

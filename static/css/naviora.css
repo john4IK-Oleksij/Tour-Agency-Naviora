@@ -1224,6 +1224,221 @@
   color: #ffffff;
 }
 
+.guides-section {
+  padding: 120px 15px 80px;
+  background-color: var(--background);
+}
+.guides-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.guides-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.guides-section__title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--title);
+  margin: 0 0 8px;
+}
+.guides-section__subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.guides-section__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.guides-section__input {
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: var(--title);
+  width: 240px;
+  flex-shrink: 0;
+}
+.guides-section__input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.guides-section__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+@media (max-width: 1100px) {
+  .guides-section__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 820px) {
+  .guides-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .guides-section__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(20, 20, 22, 0.08);
+}
+.guide-card__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primaryLight);
+}
+.guide-card__name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--title);
+  margin: 0;
+}
+.guide-card__meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.guide-card__stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--title);
+}
+.guide-card__rate {
+  color: var(--primary);
+  font-weight: 700;
+}
+.guide-card__btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.guide-profile {
+  padding: 120px 15px 80px;
+  background-color: var(--background);
+}
+.guide-profile__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.guide-profile__layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .guide-profile__layout {
+    grid-template-columns: 1fr;
+  }
+}
+.guide-profile__sidebar {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  position: sticky;
+  top: 108px;
+}
+.guide-profile__avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primaryLight);
+}
+.guide-profile__name {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--title);
+  margin: 0;
+}
+.guide-profile__badge {
+  padding: 4px 12px;
+  border-radius: 90px;
+  background-color: var(--primaryLight);
+  color: var(--title);
+  font-size: 12px;
+  font-weight: 700;
+}
+.guide-profile__details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.guide-profile__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--title-secondary);
+}
+.guide-profile__card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.guide-profile__heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--title);
+  margin: 0 0 14px;
+}
+.guide-profile__bio {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--title-secondary);
+  margin: 0;
+}
+
 .btn--signup, .btn--hero {
   display: inline-flex;
   align-items: center;
