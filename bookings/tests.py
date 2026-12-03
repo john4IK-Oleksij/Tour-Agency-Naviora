@@ -101,3 +101,32 @@ class AtomicBookingSecurityTests(TestCase):
         )
         self.assertEqual(resp2.status_code, 302)
         self.assertEqual(Booking.objects.count(), 0)
+
+
+    def test_payment_flow_and_idor_protection(self) -> None:
+        self.client.force_login(self.user_a)
+        self.client.post(
+            f"/bookings/checkout/{self.tour.slug}/",
+            {
+                "start_date": "2027-09-01",
+                "adults": "1",
+                "children": "0",
+                "traveler_name": "Buyer A",
+                "traveler_email": "buyer_a@example.com",
+                "payment_method": "paypal",
+            },
+        )
+        booking = Booking.objects.get()
+
+        # User B cannot pay or view complete page
+        self.client.force_login(self.user_b)
+        self.assertEqual(self.client.post(f"/bookings/{booking.public_id}/pay/").status_code, 404)
+        self.assertEqual(self.client.get(f"/bookings/{booking.public_id}/complete/").status_code, 404)
+
+        # User A pays and reaches complete screen
+        self.client.force_login(self.user_a)
+        pay_resp = self.client.post(f"/bookings/{booking.public_id}/pay/")
+        self.assertRedirects(pay_resp, f"/bookings/{booking.public_id}/complete/")
+        booking.refresh_from_db()
+        self.assertEqual(booking.payment_status, Booking.PaymentStatus.PAID)
+        self.assertEqual(booking.status, Booking.Status.CONFIRMED)

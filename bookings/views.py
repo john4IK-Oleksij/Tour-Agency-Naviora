@@ -118,8 +118,68 @@ class TourCheckoutView(LoginRequiredMixin, View):
                 total_price=total_price,
             )
 
-        messages.success(request, "Booking created! Review your confirmation below.")
-        return redirect("bookings:detail", public_id=booking.public_id)
+        messages.success(request, "Booking created! Proceed to payment.")
+        return redirect("bookings:pay", public_id=booking.public_id)
+
+
+class BookingPaymentView(LoginRequiredMixin, View):
+    """IDOR-protected payment step (Card / PayPal / Bank Transfer)."""
+
+    template_name = "bookings/pay.html"
+
+    def _get_booking(self, request: HttpRequest, public_id: Any) -> Booking:
+        qs = Booking.objects.select_related("tour__country", "guide__user")
+        user = request.user
+        if not (isinstance(user, User) and user.is_manager_or_admin):
+            qs = qs.filter(user=user)
+        return get_object_or_404(qs, public_id=public_id)
+
+    def get(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        booking = self._get_booking(request, public_id)
+        if booking.payment_status == Booking.PaymentStatus.PAID:
+            return redirect("bookings:complete", public_id=booking.public_id)
+        return render(
+            request,
+            self.template_name,
+            {"active_nav": "tours", "booking": booking},
+        )
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        with transaction.atomic():
+            qs = Booking.objects.select_for_update()
+            user = request.user
+            if not (isinstance(user, User) and user.is_manager_or_admin):
+                qs = qs.filter(user=user)
+            booking = get_object_or_404(qs, public_id=public_id)
+            if booking.payment_status != Booking.PaymentStatus.PAID:
+                booking.payment_status = Booking.PaymentStatus.PAID
+                booking.status = Booking.Status.CONFIRMED
+                booking.save(update_fields=["payment_status", "status", "updated_at"])
+
+        messages.success(request, "Payment confirmed! Your trip is booked.")
+        return redirect("bookings:complete", public_id=booking.public_id)
+
+
+class BookingCompleteView(LoginRequiredMixin, DetailView):
+    """IDOR-protected booking completion screen with reference public_id."""
+
+    model = Booking
+    template_name = "bookings/complete.html"
+    context_object_name = "booking"
+    slug_field = "public_id"
+    slug_url_kwarg = "public_id"
+
+    def get_queryset(self) -> QuerySet[Booking]:
+        qs = Booking.objects.select_related("tour__country", "guide__user", "user")
+        user = self.request.user
+        if isinstance(user, User) and user.is_manager_or_admin:
+            return qs
+        return qs.filter(user=user)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["active_nav"] = "tours"
+        return context
 
 
 class BookingDetailView(LoginRequiredMixin, DetailView):
