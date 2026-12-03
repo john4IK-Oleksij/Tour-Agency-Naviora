@@ -118,7 +118,7 @@
                     <span>Available Slots</span>
                     <strong>{{ tour.available_slots }}</strong>
                 </div>
-                <a href="#book" class="btn btn--signup auth-split__submit">Book this tour</a>
+                <a href="{% url 'bookings:checkout' tour.slug %}" class="btn btn--signup auth-split__submit">Book this tour</a>
             </aside>
         </div>
     </div>

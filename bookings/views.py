@@ -1,0 +1,144 @@
+"""Atomic booking checkout and IDOR-protected booking detail views."""
+
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import transaction
+from django.db.models import F, QuerySet
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views import View
+from django.views.generic import DetailView
+
+from accounts.models import GuideProfile, User
+from bookings.models import Booking
+from tours.models import Tour
+
+
+class TourCheckoutView(LoginRequiredMixin, View):
+    """Atomic checkout for ready-made tours using SELECT FOR UPDATE."""
+
+    template_name = "bookings/checkout.html"
+
+    def _get_tour(self, slug: str) -> Tour:
+        return get_object_or_404(
+            Tour.objects.filter(is_active=True).select_related("country"),
+            slug=slug,
+        )
+
+    def get(self, request: HttpRequest, slug: str) -> HttpResponse:
+        tour = self._get_tour(slug)
+        guides = GuideProfile.objects.filter(
+            is_suspended=False, user__is_active=True
+        ).select_related("user")
+        return render(
+            request,
+            self.template_name,
+            {
+                "active_nav": "tours",
+                "tour": tour,
+                "guides": guides,
+                "payment_methods": Booking.PaymentMethod.choices,
+            },
+        )
+
+    def post(self, request: HttpRequest, slug: str) -> HttpResponse:
+        try:
+            start_date = date.fromisoformat(request.POST.get("start_date", ""))
+            adults = int(request.POST.get("adults", "1"))
+            children = int(request.POST.get("children", "0"))
+        except (ValueError, TypeError):
+            messages.error(request, "Please provide a valid date and guest count.")
+            return redirect("bookings:checkout", slug=slug)
+
+        total_guests = adults + children
+        if adults < 1 or children < 0 or total_guests < 1:
+            messages.error(request, "At least 1 adult traveler is required.")
+            return redirect("bookings:checkout", slug=slug)
+
+        traveler_name = request.POST.get("traveler_name", "").strip()
+        traveler_email = request.POST.get("traveler_email", "").strip()
+        traveler_phone = request.POST.get("traveler_phone", "").strip()
+        payment_method = request.POST.get(
+            "payment_method", Booking.PaymentMethod.CARD
+        ).strip()
+        if payment_method not in {c[0] for c in Booking.PaymentMethod.choices}:
+            payment_method = Booking.PaymentMethod.CARD
+
+        if not traveler_name or not traveler_email:
+            messages.error(request, "Traveler name and email are required.")
+            return redirect("bookings:checkout", slug=slug)
+
+        guide: GuideProfile | None = None
+        guide_slug = request.POST.get("guide_slug", "").strip()
+        if guide_slug:
+            guide = get_object_or_404(GuideProfile, slug=guide_slug)
+            if guide.is_suspended:
+                messages.error(request, "Selected guide is currently unavailable.")
+                return redirect("bookings:checkout", slug=slug)
+
+        with transaction.atomic():
+            locked_tour = get_object_or_404(
+                Tour.objects.select_for_update().filter(is_active=True),
+                slug=slug,
+            )
+            if locked_tour.available_slots < total_guests:
+                messages.error(
+                    request,
+                    f"Only {locked_tour.available_slots} slots remain for this tour.",
+                )
+                return redirect("bookings:checkout", slug=slug)
+
+            locked_tour.available_slots = F("available_slots") - total_guests
+            locked_tour.save(update_fields=["available_slots"])
+
+            # Authoritative server-side price computed from locked DB row
+            total_price = (locked_tour.price * Decimal(total_guests)).quantize(
+                Decimal("0.01")
+            )
+
+            booking = Booking.objects.create(
+                user=request.user,
+                booking_type=Booking.BookingType.READY_TOUR,
+                tour=locked_tour,
+                guide=guide,
+                start_date=start_date,
+                adults=adults,
+                children=children,
+                total_guests=total_guests,
+                traveler_name=traveler_name,
+                traveler_email=traveler_email,
+                traveler_phone=traveler_phone,
+                payment_method=payment_method,
+                payment_status=Booking.PaymentStatus.UNPAID,
+                status=Booking.Status.PENDING,
+                total_price=total_price,
+            )
+
+        messages.success(request, "Booking created! Review your confirmation below.")
+        return redirect("bookings:detail", public_id=booking.public_id)
+
+
+class BookingDetailView(LoginRequiredMixin, DetailView):
+    """IDOR-protected booking confirmation view (owner or manager/admin only)."""
+
+    model = Booking
+    template_name = "bookings/booking_detail.html"
+    context_object_name = "booking"
+    slug_field = "public_id"
+    slug_url_kwarg = "public_id"
+
+    def get_queryset(self) -> QuerySet[Booking]:
+        qs = Booking.objects.select_related("tour__country", "guide__user", "user")
+        user = self.request.user
+        if isinstance(user, User) and user.is_manager_or_admin:
+            return qs
+        return qs.filter(user=user)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["active_nav"] = "tours"
+        return context

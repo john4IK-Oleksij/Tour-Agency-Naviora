@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout — {{ tour.title }} — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="builder-section">
+    <div class="builder-section__container">
+        <div class="builder-section__header">
+            <h1 class="builder-section__title">Confirm &amp; Book</h1>
+            <p class="builder-section__subtitle">{{ tour.title }} — {{ tour.country.name }}</p>
+        </div>
+
+        <form method="post" class="builder-section__layout">
+            {% csrf_token %}
+            <div class="builder-section__steps">
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">1. Trip Details</h2>
+                    <div class="builder-section__row">
+                        <div class="builder-section__field">
+                            <label for="id_start_date" class="builder-section__label">Start Date</label>
+                            <input type="date" id="id_start_date" name="start_date" class="builder-section__input" required>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_adults" class="builder-section__label">Adults</label>
+                            <input type="number" id="id_adults" name="adults" value="1" min="1" max="{{ tour.available_slots }}" class="builder-section__input" required>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_children" class="builder-section__label">Children</label>
+                            <input type="number" id="id_children" name="children" value="0" min="0" max="{{ tour.available_slots }}" class="builder-section__input">
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_guide_slug" class="builder-section__label">Preferred Guide (optional)</label>
+                            <select id="id_guide_slug" name="guide_slug" class="builder-section__input">
+                                <option value="">Standard tour guide</option>
+                                {% for g in guides %}
+                                    <option value="{{ g.slug }}">{{ g.user.get_full_name|default:g.user.username }} (★ {{ g.rating }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-section__step">
+                    <h2 class="builder-section__step-title">2. Traveler Contact &amp; Payment</h2>
+                    <div class="builder-section__row">
+                        <div class="builder-section__field">
+                            <label for="id_traveler_name" class="builder-section__label">Full Name</label>
+                            <input type="text" id="id_traveler_name" name="traveler_name" value="{{ user.get_full_name|default:user.username }}" class="builder-section__input" required>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_traveler_email" class="builder-section__label">Email</label>
+                            <input type="email" id="id_traveler_email" name="traveler_email" value="{{ user.email }}" class="builder-section__input" required>
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_traveler_phone" class="builder-section__label">Phone</label>
+                            <input type="text" id="id_traveler_phone" name="traveler_phone" value="{{ user.phone }}" class="builder-section__input">
+                        </div>
+                        <div class="builder-section__field">
+                            <label for="id_payment_method" class="builder-section__label">Payment Method</label>
+                            <select id="id_payment_method" name="payment_method" class="builder-section__input">
+                                {% for value, label in payment_methods %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="builder-section__summary">
+                <h2 class="builder-section__summary-title">Booking Summary</h2>
+                <div class="builder-section__summary-row">
+                    <span>Tour</span>
+                    <strong>{{ tour.title }}</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Price per traveler</span>
+                    <strong>${{ tour.price }}</strong>
+                </div>
+                <div class="builder-section__summary-row">
+                    <span>Available slots</span>
+                    <strong>{{ tour.available_slots }}</strong>
+                </div>
+                <button type="submit" class="auth-split__submit">Confirm Booking</button>
+            </aside>
+        </form>
+    </div>
+</section>
+{% endblock %}

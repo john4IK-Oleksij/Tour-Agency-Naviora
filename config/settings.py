@@ -33,6 +33,7 @@ INSTALLED_APPS: list[str] = [
     "locations",
     "tours",
     "custom_tours",
+    "bookings",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

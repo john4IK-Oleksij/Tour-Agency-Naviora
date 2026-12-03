@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Booking {{ booking.public_id }} — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-section__container">
+        <div class="auth-card">
+            <h1 class="auth-card__title">Booking Confirmed</h1>
+            <p class="auth-card__subtitle">Reference: <strong>{{ booking.public_id }}</strong></p>
+
+            <div class="builder-section__summary-row">
+                <span>Tour</span>
+                <strong>{{ booking.tour.title }}</strong>
+            </div>
+            <div class="builder-section__summary-row">
+                <span>Start Date</span>
+                <strong>{{ booking.start_date }}</strong>
+            </div>
+            <div class="builder-section__summary-row">
+                <span>Travelers</span>
+                <strong>{{ booking.total_guests }}</strong>
+            </div>
+            <div class="builder-section__summary-row">
+                <span>Status</span>
+                <strong>{{ booking.get_status_display }} / {{ booking.get_payment_status_display }}</strong>
+            </div>
+            <div class="builder-section__summary-total">
+                <span>Total Price</span>
+                <span class="builder-section__total-price">${{ booking.total_price }}</span>
+            </div>
+
+            <p class="auth-split__footer">
+                <a href="{% url 'tours:list' %}" class="auth-split__link">Back to Tours</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
