@@ -65,29 +65,7 @@
         {% if tours %}
             <div class="catalog-section__grid">
                 {% for tour in tours %}
-                    <article class="nv-tour-card">
-                        <a href="{% url 'tours:detail' tour.slug %}" class="nv-tour-card__media">
-                            {% if tour.main_image %}
-                                <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
-                            {% else %}
-                                <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
-                            {% endif %}
-                            <span class="nv-tour-card__badge">{{ tour.get_tour_type_display }}</span>
-                        </a>
-                        <div class="nv-tour-card__body">
-                            <div class="nv-tour-card__meta">
-                                <span>{{ tour.country.name }}</span>
-                                <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
-                            </div>
-                            <h2 class="nv-tour-card__title">
-                                <a href="{% url 'tours:detail' tour.slug %}">{{ tour.title }}</a>
-                            </h2>
-                            <div class="nv-tour-card__footer">
-                                <span class="nv-tour-card__price">${{ tour.price }}</span>
-                                <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>
-                            </div>
-                        </div>
-                    </article>
+                    {% include "tours/_tour_card.html" %}
                 {% endfor %}
             </div>
 

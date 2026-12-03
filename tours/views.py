@@ -27,11 +27,20 @@ class HomeView(TemplateView):
         context["featured_tours"] = (
             Tour.objects.filter(is_active=True)
             .select_related("country")
-            .prefetch_related("route_stops__city")[:6]
+            .prefetch_related("route_stops__city")[:8]
         )
         context["popular_cities"] = City.objects.select_related("country").order_by(
             "-rating"
         )[:6]
+        context["search_cities"] = [
+            {
+                "name": c.name,
+                "country": c.country.name,
+                "transport": [str(t).lower() for t in (c.transport_options or [])],
+            }
+            for c in City.objects.select_related("country").order_by("name")
+        ]
+        context["transports"] = Tour.TransportType.choices
         return context
 
 
@@ -41,7 +50,7 @@ class TourListView(ListView):
     model = Tour
     template_name = "tours/tour_list.html"
     context_object_name = "tours"
-    paginate_by = 9
+    paginate_by = 8
 
     allowed_tour_types: ClassVar[set[str]] = {c[0] for c in Tour.TourType.choices}
     allowed_transports: ClassVar[set[str]] = {c[0] for c in Tour.TransportType.choices}

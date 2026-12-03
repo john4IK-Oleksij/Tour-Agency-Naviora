@@ -129,3 +129,44 @@ class TourCatalogViewTests(TestCase):
 
         hidden_resp = self.client.get(f"/tours/{self.inactive_tour.slug}/")
         self.assertEqual(hidden_resp.status_code, 404)
+
+
+class TourSearchAPITests(TestCase):
+    """Verify GET /api/v1/tours/ search filters and validation."""
+
+    def setUp(self) -> None:
+        self.continent = Continent.objects.create(name="Europe")
+        self.country = Country.objects.create(continent=self.continent, name="France")
+        self.paris = City.objects.create(
+            country=self.country,
+            name="Paris",
+            price_per_night=Decimal("150.00"),
+        )
+        self.tour = Tour.objects.create(
+            title="Paris Weekend",
+            description="Romantic getaway.",
+            country=self.country,
+            price=Decimal("600.00"),
+            duration_days=3,
+            duration_nights=2,
+            max_guests=6,
+            rating=Decimal("4.90"),
+            transport=Tour.TransportType.TRAIN,
+            is_active=True,
+        )
+        TourCity.objects.create(tour=self.tour, city=self.paris, order=1)
+
+    def test_search_by_city_and_budget(self) -> None:
+        resp = self.client.get(
+            "/api/v1/tours/",
+            {"city": "Paris", "max_price": "700", "guests": "4"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]["title"], "Paris Weekend")
+        self.assertEqual(data[0]["cities"], ["Paris"])
+
+    def test_search_rejects_invalid_max_price(self) -> None:
+        resp = self.client.get("/api/v1/tours/", {"max_price": "-50"})
+        self.assertEqual(resp.status_code, 400)

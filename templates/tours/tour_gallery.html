@@ -25,6 +25,11 @@
             <a href="{% url 'tours:detail' tour.slug %}" class="btn btn--login">Back to tour</a>
         </div>
 
+        <div class="gallery-tabs" role="tablist" aria-label="Tour gallery tabs">
+            <a href="{% url 'tours:detail' tour.slug %}" class="gallery-tabs__btn">Overview</a>
+            <a href="{% url 'tours:gallery' tour.slug %}" class="gallery-tabs__btn gallery-tabs__btn--active">Gallery ({{ tour.gallery.count }})</a>
+        </div>
+
         {% if tour.gallery.all %}
             <div class="tour-detail__gallery-grid">
                 {% for photo in tour.gallery.all %}

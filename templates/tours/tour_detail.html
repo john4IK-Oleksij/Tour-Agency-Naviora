@@ -34,11 +34,7 @@
         </div>
 
         <div class="tour-detail__hero">
-            {% if tour.main_image %}
-                <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="tour-detail__hero-img">
-            {% else %}
-                <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="tour-detail__hero-img">
-            {% endif %}
+            <img src="{{ tour.display_image_url }}" alt="{{ tour.title }}" class="tour-detail__hero-img">
             <a href="{% url 'tours:gallery' tour.slug %}" class="tour-detail__gallery-btn">
                 View gallery ({{ tour.gallery.count }})
             </a>

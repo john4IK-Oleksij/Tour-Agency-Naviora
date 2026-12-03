@@ -24,49 +24,165 @@
         </div>
     </section>
 
+    {{ search_cities|json_script:"naviora-cities-data" }}
+
+    <section class="figma-search" aria-label="Search tours">
+        <form class="figma-search__card" data-nv-search-form>
+            <div class="figma-search__top">
+                <!-- 1. Location with first-letter autocomplete -->
+                <div class="figma-search__field" data-fs-location>
+                    <svg class="figma-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    <div class="figma-search__col">
+                        <label for="fs-city" class="figma-search__label">Location</label>
+                        <input type="text" id="fs-city" name="city" class="figma-search__input" placeholder="Where are you going?" autocomplete="off" data-fs-city-input>
+                    </div>
+                    <div class="figma-search__dropdown" data-fs-city-dropdown></div>
+                </div>
+
+                <!-- 2. Activity / Transport -->
+                <div class="figma-search__field" data-fs-transport>
+                    <svg class="figma-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M5 17H3a1 1 0 0 1-1-1v-4l2.5-5A2 2 0 0 1 6.3 6h11.4a2 2 0 0 1 1.8 1.1L22 12v4a1 1 0 0 1-1 1h-2M7 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0zm6 0a2 2 0 1 0 4 0a2 2 0 0 0-4 0z"/>
+                    </svg>
+                    <div class="figma-search__col">
+                        <span class="figma-search__label">Activity</span>
+                        <input type="hidden" name="transport" value="" data-fs-transport-input>
+                        <button type="button" class="figma-search__trigger-btn" data-fs-transport-trigger>Add Activity</button>
+                    </div>
+                    <div class="figma-search__dropdown" data-fs-transport-dropdown>
+                        <button type="button" class="figma-search__option figma-search__option--active" data-value="">Any transport</button>
+                        {% for value, label in transports %}
+                            <button type="button" class="figma-search__option" data-value="{{ value }}">{{ label }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 3. Dates -->
+                <div class="figma-search__field">
+                    <svg class="figma-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    <div class="figma-search__col">
+                        <label for="fs-date" class="figma-search__label">Dates</label>
+                        <input type="date" id="fs-date" name="date" class="figma-search__input">
+                    </div>
+                </div>
+
+                <!-- 4. Guests -->
+                <div class="figma-search__field" data-fs-guests>
+                    <svg class="figma-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <div class="figma-search__col">
+                        <span class="figma-search__label">Guest</span>
+                        <input type="hidden" name="guests" value="1" data-fs-guests-input>
+                        <button type="button" class="figma-search__trigger-btn" data-fs-guests-trigger>1 guest</button>
+                    </div>
+                    <div class="figma-search__dropdown" data-fs-guests-dropdown>
+                        <div class="figma-search__guest-row">
+                            <span>Adults</span>
+                            <div class="figma-search__guest-controls">
+                                <button type="button" class="figma-search__counter-btn" data-guest-dec="adults">−</button>
+                                <span data-guest-val="adults">1</span>
+                                <button type="button" class="figma-search__counter-btn" data-guest-inc="adults">+</button>
+                            </div>
+                        </div>
+                        <div class="figma-search__guest-row">
+                            <span>Children</span>
+                            <div class="figma-search__guest-controls">
+                                <button type="button" class="figma-search__counter-btn" data-guest-dec="children">−</button>
+                                <span data-guest-val="children">0</span>
+                                <button type="button" class="figma-search__counter-btn" data-guest-inc="children">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toggle advanced filters -->
+                <button type="button" class="figma-search__filter-toggle" aria-expanded="false" data-fs-advanced-toggle>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
+                    </svg>
+                    <span>Filters</span>
+                </button>
+
+                <!-- Circular green Search button -->
+                <button type="submit" class="figma-search__submit-circle" aria-label="Search tours">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Collapsible Price Range & Review Score (hidden by default) -->
+            <div class="figma-search__advanced" data-fs-advanced hidden>
+                <div>
+                    <h3 class="figma-search__adv-title">Price Range</h3>
+                    <div class="figma-search__range-wrap">
+                        <span class="figma-search__range-badge" data-fs-price-badge>$10000</span>
+                        <input type="range" name="max_price" min="100" max="10000" step="50" value="10000" class="figma-search__range" data-fs-price-range>
+                        <div class="figma-search__range-labels">
+                            <span>$100</span>
+                            <span>$10000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="figma-search__adv-title">Review Score</h3>
+                    <div class="figma-search__stars-grid">
+                        <label class="figma-search__star-option">
+                            <input type="checkbox" class="figma-search__star-check" value="5" checked data-fs-rating-check>
+                            <span class="figma-search__stars">★★★★★</span>
+                        </label>
+                        <label class="figma-search__star-option">
+                            <input type="checkbox" class="figma-search__star-check" value="4" checked data-fs-rating-check>
+                            <span class="figma-search__stars">★★★★☆</span>
+                        </label>
+                        <label class="figma-search__star-option">
+                            <input type="checkbox" class="figma-search__star-check" value="3" checked data-fs-rating-check>
+                            <span class="figma-search__stars">★★★☆☆</span>
+                        </label>
+                        <label class="figma-search__star-option">
+                            <input type="checkbox" class="figma-search__star-check" value="2" checked data-fs-rating-check>
+                            <span class="figma-search__stars">★★☆☆☆</span>
+                        </label>
+                        <label class="figma-search__star-option">
+                            <input type="checkbox" class="figma-search__star-check" value="1" checked data-fs-rating-check>
+                            <span class="figma-search__stars">★☆☆☆☆</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="figma-search__reset-wrap">
+                    <button type="button" class="figma-search__reset-btn" data-nv-search-reset>Reset filter</button>
+                </div>
+            </div>
+        </form>
+        <p class="nv-search-bar__status" data-nv-search-status hidden></p>
+    </section>
+
     <section class="catalog-section catalog-section--home" id="tours">
         <div class="catalog-section__container">
             <div class="catalog-section__header">
                 <div class="catalog-section__heading">
-                    <h2 class="catalog-section__title">Popular This Week</h2>
+                    <h2 class="catalog-section__title" data-nv-results-heading>Popular This Week</h2>
                     <p class="catalog-section__subtitle">Discover the most popular trips travelers are booking this week.</p>
                 </div>
                 <a href="{% url 'tours:list' %}" class="btn btn--signup">View all tours</a>
             </div>
 
-            {% if featured_tours %}
-                <div class="catalog-section__grid">
-                    {% for tour in featured_tours %}
-                        <article class="nv-tour-card">
-                            <div class="nv-tour-card__media">
-                                {% if tour.main_image %}
-                                    <img src="{{ tour.main_image.url }}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
-                                {% else %}
-                                    <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="{{ tour.title }}" class="nv-tour-card__img" loading="lazy">
-                                {% endif %}
-                                <span class="nv-tour-card__badge">{{ tour.get_tour_type_display }}</span>
-                            </div>
-                            <div class="nv-tour-card__body">
-                                <div class="nv-tour-card__meta">
-                                    <span>{{ tour.country.name }}</span>
-                                    <span class="nv-tour-card__rating">★ {{ tour.rating }}</span>
-                                </div>
-                                <h3 class="nv-tour-card__title">
-                                    <a href="{% url 'tours:detail' tour.slug %}">{{ tour.title }}</a>
-                                </h3>
-                                <div class="nv-tour-card__footer">
-                                    <span class="nv-tour-card__price">${{ tour.price }}</span>
-                                    <span class="nv-tour-card__duration">{{ tour.duration_days }} days / {{ tour.duration_nights }} nights</span>
-                                </div>
-                            </div>
-                        </article>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="catalog-section__empty">
-                    No active tours published yet. Create your first tour in Django Admin.
-                </div>
-            {% endif %}
+            <div class="catalog-section__grid" data-nv-results-grid>
+                {% for tour in featured_tours %}
+                    {% include "tours/_tour_card.html" %}
+                {% empty %}
+                    <div class="catalog-section__empty">
+                        No active tours published yet. Create your first tour in Django Admin.
+                    </div>
+                {% endfor %}
+            </div>
         </div>
     </section>
 </div>

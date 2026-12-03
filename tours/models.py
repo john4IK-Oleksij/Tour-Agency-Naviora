@@ -129,6 +129,16 @@ class Tour(models.Model):
             self.slug = f"{base}-{str(self.public_id)[:8]}"
         super().save(*args, **kwargs)
 
+    @property
+    def display_image_url(self) -> str:
+        """Return uploaded main_image URL or matching synced static city photo."""
+        if self.main_image:
+            return self.main_image.url
+        first_stop = self.route_stops.select_related("city").first()
+        if first_stop is not None:
+            return f"/static/img/cities/{first_stop.city.slug}.jpg"
+        return "/static/assets/img/hero-bg.jpg"
+
     def __str__(self) -> str:
         return self.title
 

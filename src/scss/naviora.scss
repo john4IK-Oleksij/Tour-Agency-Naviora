@@ -22,6 +22,8 @@
 }
 
 .header {
+    z-index: 50;
+
     &__logout-form {
         display: inline-flex;
     }
