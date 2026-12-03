@@ -6,6 +6,7 @@ from django.contrib import admin
 from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
 
+from custom_tours.api import CustomTourEstimateAPIView
 from tours.api import TourSearchAPIView
 from tours.views import HomeView
 
@@ -20,6 +21,11 @@ urlpatterns = [
     path("tours/", include("tours.urls")),
     path("guides/", include("accounts.guide_urls")),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
+    path(
+        "api/v1/custom-tours/estimate/",
+        CustomTourEstimateAPIView.as_view(),
+        name="api_custom_tour_estimate",
+    ),
     path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),
     path("health/", health_check, name="health_check"),
