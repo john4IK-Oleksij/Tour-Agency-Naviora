@@ -1,0 +1,18 @@
+{% if discover_tours %}
+<section class="home-sec home-sec--muted">
+    <div class="home-sec__container">
+        <div class="home-sec__row-head">
+            <div>
+                <h2 class="home-sec__title">Discover more</h2>
+                <p class="tour-detail__text">Handpicked journeys curated by our travel experts.</p>
+            </div>
+            <a href="{% url 'tours:list' %}" class="btn btn--login">Explore all</a>
+        </div>
+        <div class="catalog-section__grid">
+            {% for d_tour in discover_tours %}
+                {% include "tours/_tour_card.html" with tour=d_tour %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

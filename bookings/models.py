@@ -124,3 +124,27 @@ class Booking(models.Model):
 
     def __str__(self) -> str:
         return f"Booking {self.public_id} ({self.get_status_display()})"
+
+
+class BookingMessage(models.Model):
+    """Chat message between traveler and tour guide/support for a booking."""
+
+    booking = models.ForeignKey(
+        Booking,
+        on_delete=models.CASCADE,
+        related_name="messages",
+    )
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="booking_messages",
+    )
+    body = models.TextField(max_length=2000)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"Message by {self.sender} on {self.booking.public_id}"

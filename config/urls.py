@@ -7,6 +7,7 @@ from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from blog.api import NewsletterSubscribeAPIView
 from blog.views import AboutView, ContactView
 from custom_tours.api import CustomTourEstimateAPIView
 from tours.api import TourSearchAPIView, WishlistToggleAPIView
@@ -47,6 +48,11 @@ urlpatterns = [
         "api/v1/custom-tours/estimate/",
         CustomTourEstimateAPIView.as_view(),
         name="api_custom_tour_estimate",
+    ),
+    path(
+        "api/v1/newsletter/subscribe/",
+        NewsletterSubscribeAPIView.as_view(),
+        name="api_newsletter_subscribe",
     ),
     path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),

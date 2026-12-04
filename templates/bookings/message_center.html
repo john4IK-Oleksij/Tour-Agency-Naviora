@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Message Center — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="msg-center">
+    <div class="msg-center__container">
+        <div class="msg-center__head">
+            <a href="{% url 'accounts:profile' %}" class="msg-center__back" aria-label="Back to profile">←</a>
+            <h1 class="msg-center__title">Message center</h1>
+        </div>
+
+        {% if user_bookings %}
+            <div class="msg-center__layout">
+                <aside class="msg-center__sidebar">
+                    <ul class="msg-center__list">
+                        {% for b in user_bookings %}
+                            <li>
+                                <a href="{% url 'bookings:messages' %}?booking={{ b.public_id }}" class="msg-center__thread {% if active_booking and active_booking.pk == b.pk %}msg-center__thread--active{% endif %}">
+                                    {% if b.tour %}
+                                        <img src="{{ b.tour.display_image_url }}" alt="{{ b.tour.title }}" class="msg-center__thumb">
+                                    {% endif %}
+                                    <div class="msg-center__thread-info">
+                                        <strong>{{ b.tour.title|default:"Custom Tour" }}</strong>
+                                        <span>{{ b.start_date }} · {{ b.total_guests }} guests</span>
+                                    </div>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </aside>
+
+                <div class="msg-center__chat">
+                    {% if active_booking %}
+                        <div class="msg-center__chat-head">
+                            {% if active_booking.tour %}
+                                <img src="{{ active_booking.tour.display_image_url }}" alt="{{ active_booking.tour.title }}" class="msg-center__thumb">
+                            {% endif %}
+                            <div>
+                                <h2>{{ active_booking.tour.title|default:"Custom Tour" }}</h2>
+                                <p>
+                                    Check-in <strong>{{ active_booking.start_date }}</strong> ·
+                                    Guests <strong>{{ active_booking.total_guests }}</strong> ·
+                                    Status <strong>{{ active_booking.get_status_display }}</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="msg-center__messages">
+                            {% for msg in chat_messages %}
+                                <div class="msg-center__bubble {% if msg.sender_id == user.id %}msg-center__bubble--mine{% endif %}">
+                                    <p>{{ msg.body }}</p>
+                                    <span class="msg-center__time">{{ msg.created_at|date:"d M, H:i" }}</span>
+                                </div>
+                            {% empty %}
+                                <p class="msg-center__empty">No messages yet. Ask your tour guide or Naviora support anything about your trip!</p>
+                            {% endfor %}
+                        </div>
+
+                        <form method="post" class="msg-center__form">
+                            {% csrf_token %}
+                            <input type="hidden" name="booking_id" value="{{ active_booking.public_id }}">
+                            <input type="text" name="body" class="msg-center__input" placeholder="Enter something..." required>
+                            <button type="submit" class="btn btn--signup msg-center__send">Send</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="guide-profile__card">
+                <p class="tour-detail__text">You don't have any bookings yet. Once you book a tour, you can chat directly with your tour guide here.</p>
+                <a href="{% url 'tours:list' %}" class="btn btn--signup">Explore Tours</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

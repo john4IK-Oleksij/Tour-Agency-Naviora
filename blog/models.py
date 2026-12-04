@@ -53,3 +53,17 @@ class Article(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class NewsletterSubscriber(models.Model):
+    """Email subscriber for the Naviora Travel newsletter."""
+
+    email = models.EmailField(unique=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["-created_at"]
+
+    def __str__(self) -> str:
+        return self.email

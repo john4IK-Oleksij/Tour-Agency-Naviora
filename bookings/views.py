@@ -1,4 +1,4 @@
-"""Atomic booking checkout and IDOR-protected booking detail views."""
+﻿"""Atomic booking checkout and IDOR-protected booking detail views."""
 
 from datetime import date
 from decimal import Decimal
@@ -16,8 +16,8 @@ from django.views import View
 from django.views.generic import DetailView
 
 from accounts.email_utils import clean_email_subject
-from accounts.models import GuideProfile, User
-from bookings.models import Booking
+from accounts.models import GuideProfile, Notification, User
+from bookings.models import Booking, BookingMessage
 from bookings.pdf_voucher import generate_booking_voucher_pdf
 from tours.models import Tour
 
@@ -165,7 +165,7 @@ class BookingPaymentView(LoginRequiredMixin, View):
                     pdf_bytes = generate_booking_voucher_pdf(booking)
                     email = EmailMessage(
                         subject=clean_email_subject(
-                            f"[Naviora Travel] Booking Confirmed — {booking.public_id}"
+                            f"[Naviora Travel] Booking Confirmed â€” {booking.public_id}"
                         ),
                         body=(
                             f"Hello {booking.traveler_name},\n\n"
@@ -228,6 +228,100 @@ class BookingCompleteView(LoginRequiredMixin, DetailView):
         return context
 
 
+class BookingGuideSelectView(LoginRequiredMixin, View):
+    """Step 3 of Confirm & Pay: optionally pick a tour guide before Complete."""
+
+    template_name = "bookings/guide_select.html"
+
+    def _get_booking(self, request: HttpRequest, public_id: Any) -> Booking:
+        qs = Booking.objects.select_related("tour__country", "guide__user")
+        user = request.user
+        if not (isinstance(user, User) and user.is_manager_or_admin):
+            qs = qs.filter(user=user)
+        return get_object_or_404(qs, public_id=public_id)
+
+    def get(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        booking = self._get_booking(request, public_id)
+        guides = GuideProfile.objects.filter(is_suspended=False).select_related("user").order_by("-rating")[:10]
+        return render(
+            request,
+            self.template_name,
+            {"active_nav": "tours", "booking": booking, "guides": guides},
+        )
+
+    def post(self, request: HttpRequest, public_id: Any) -> HttpResponse:
+        booking = self._get_booking(request, public_id)
+        guide_id = request.POST.get("guide_id")
+        if guide_id:
+            guide = GuideProfile.objects.filter(pk=guide_id, is_suspended=False).first()
+            if guide:
+                booking.guide = guide
+                booking.save(update_fields=["guide", "updated_at"])
+        if isinstance(request.user, User):
+            Notification.objects.create(
+                user=request.user,
+                title="Booking confirmed!",
+                body=f"Your booking {str(booking.public_id)[:8]} is ready. Download your voucher or chat with your guide.",
+                link=f"/bookings/{booking.public_id}/complete/",
+            )
+        return redirect("bookings:complete", public_id=booking.public_id)
+
+
+class MessageCenterView(LoginRequiredMixin, View):
+    """Booking chat Message Center (traveler <-> guide/support)."""
+
+    template_name = "bookings/message_center.html"
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        user = request.user
+        user_bookings = list(
+            Booking.objects.filter(user=user)
+            .select_related("tour", "guide__user")
+            .order_by("-created_at")
+        )
+        selected_id = request.GET.get("booking")
+        active_booking: Booking | None = None
+        if selected_id:
+            for b in user_bookings:
+                if str(b.public_id) == selected_id:
+                    active_booking = b
+                    break
+        if active_booking is None and user_bookings:
+            active_booking = user_bookings[0]
+
+        chat_messages = (
+            list(active_booking.messages.select_related("sender"))
+            if active_booking
+            else []
+        )
+        # Mark notifications as read when visiting Message Center
+        Notification.objects.filter(user=user, is_read=False).update(is_read=True)
+
+        return render(
+            request,
+            self.template_name,
+            {
+                "active_nav": "profile",
+                "user_bookings": user_bookings,
+                "active_booking": active_booking,
+                "chat_messages": chat_messages,
+            },
+        )
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        user = request.user
+        booking_id = request.POST.get("booking_id", "")
+        body = request.POST.get("body", "").strip()
+        booking = get_object_or_404(Booking, public_id=booking_id, user=user)
+        if body:
+            BookingMessage.objects.create(
+                booking=booking,
+                sender=user,
+                body=body[:2000],
+            )
+        return redirect(f"/bookings/messages/?booking={booking.public_id}")
+
+
 class BookingDetailView(LoginRequiredMixin, DetailView):
     """IDOR-protected booking confirmation view (owner or manager/admin only)."""
 
@@ -248,3 +342,4 @@ class BookingDetailView(LoginRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
         context["active_nav"] = "tours"
         return context
+

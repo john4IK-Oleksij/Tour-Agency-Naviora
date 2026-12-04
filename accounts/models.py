@@ -143,3 +143,24 @@ class GuideInquiry(models.Model):
 
     def __str__(self) -> str:
         return f"Inquiry from {self.sender_email} to {self.guide.user.username}"
+
+
+class Notification(models.Model):
+    """Service notification for a user (review prompt, trip reminder, manager notice)."""
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="notifications",
+    )
+    title = models.CharField(max_length=160)
+    body = models.TextField(max_length=1000, blank=True)
+    link = models.CharField(max_length=255, blank=True)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Notification({self.user.username}): {self.title}"

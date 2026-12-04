@@ -4,6 +4,7 @@
 {% block title %}Naviora Travel — Discover the Most Engaging Places{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'vendor/swiper/swiper-bundle.min.css' %}">
 <link rel="stylesheet" href="{% static 'css/index.css' %}">
 {% endblock %}
 
@@ -297,6 +298,252 @@
         </div>
     </section>
 
+    <!-- 4.5. What our happy clients say (Adaptive SVG curve + Swiper) -->
+    <section class="page__reviews reviews">
+        <div class="reviews__container">
+            <div class="home-sec__row-head">
+                <div>
+                    <span class="home-sec__eyebrow">Testimonials</span>
+                    <h2 class="home-sec__title">What our happy clients say</h2>
+                </div>
+                <a href="{% url 'tours:list' %}" class="btn btn--signup">Book now</a>
+            </div>
+            <div class="reviews__slider swiper">
+                <div class="reviews__wrapper swiper-wrapper">
+                    <div class="reviews__slide swiper-slide" data-review="An enim nullam tempor gravida donec enim congue magna at pretium purus pretium ligula rutrum luctus risus diam eget risus varius blandit sit amet non magna.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 1">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-01.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="Our trip was absolutely unforgettable from start to finish. Every detail was thoughtfully organized, yet we still had plenty of freedom to explore at our own pace. We came home with incredible memories and are already thinking about our next adventure.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 2">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-02.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="This journey completely exceeded our expectations. The destinations were beautiful, the local experiences felt authentic, and everything went smoothly throughout the trip. It was the perfect balance between adventure, discovery, and relaxation.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 3">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-03.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We loved how easy and stress-free the entire experience felt. Instead of worrying about planning and logistics, we could simply enjoy every new place we visited. It truly felt like a journey designed around what travelers actually want.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 4">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-04.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="One of the best travel experiences we have ever had. The itinerary introduced us to amazing places we probably would never have discovered on our own. Every day brought something new, and we enjoyed every moment of the adventure.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 5">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-05.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="Everything was organized beautifully, from the destinations to the small details along the way. We especially loved discovering local culture, food, and hidden places away from the usual tourist routes. The whole trip felt personal, exciting, and genuinely memorable.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 6">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-06.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="Naviora made our vacation feel effortless from the moment we started planning. The journey was well organized without ever feeling rushed or overly scheduled. We had enough time to explore, relax, meet new people, and simply enjoy being somewhere new.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 7">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-07.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We expected a great vacation, but the experience turned into something much more memorable. Every destination had its own character, and there were so many little moments that made the journey special. We would happily choose Naviora again for our next trip.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 8">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-08.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="The trip was a perfect mix of adventure, relaxation, and cultural discovery. We felt like we were seeing the world in a new way, and every day brought something exciting. The whole experience was seamless, enjoyable, and unforgettable.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 9">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-09.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We were amazed at how well everything was planned and executed. The destinations were incredible, the activities were engaging, and the overall experience felt like a true adventure. We came home with amazing memories and a desire to explore even more.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 10">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-10.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="An enim nullam tempor gravida donec enim congue magna at pretium purus pretium ligula rutrum luctus risus diam eget risus varius blandit sit amet non magna.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 11">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-11.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="Naviora made our vacation feel effortless from the moment we started planning. The journey was well organized without ever feeling rushed or overly scheduled. We had enough time to explore, relax, meet new people, and simply enjoy being somewhere new.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 12">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-12.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="Everything was organized beautifully, from the destinations to the small details along the way. We especially loved discovering local culture, food, and hidden places away from the usual tourist routes. The whole trip felt personal, exciting, and genuinely memorable.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 13">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-13.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="One of the best travel experiences we have ever had. The itinerary introduced us to amazing places we probably would never have discovered on our own. Every day brought something new, and we enjoyed every moment of the adventure.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 14">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-14.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We loved how easy and stress-free the entire experience felt. Instead of worrying about planning and logistics, we could simply enjoy every new place we visited. It truly felt like a journey designed around what travelers actually want.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 15">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-15.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="This journey completely exceeded our expectations. The destinations were beautiful, the local experiences felt authentic, and everything went smoothly throughout the trip. It was the perfect balance between adventure, discovery, and relaxation.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 16">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-16.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We expected a great vacation, but the experience turned into something much more memorable. Every destination had its own character, and there were so many little moments that made the journey special. We would happily choose Naviora again for our next trip.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 17">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-17.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="The trip was a perfect mix of adventure, relaxation, and cultural discovery. We felt like we were seeing the world in a new way, and every day brought something exciting. The whole experience was seamless, enjoyable, and unforgettable.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 18">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-18.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We were amazed at how well everything was planned and executed. The destinations were incredible, the activities were engaging, and the overall experience felt like a true adventure. We came home with amazing memories and a desire to explore even more.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 19">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-19.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="The trip was a perfect mix of adventure, relaxation, and cultural discovery. We felt like we were seeing the world in a new way, and every day brought something exciting. The whole experience was seamless, enjoyable, and unforgettable.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 20">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-20.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We expected a great vacation, but the experience turned into something much more memorable. Every destination had its own character, and there were so many little moments that made the journey special. We would happily choose Naviora again for our next trip.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 21">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-21.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="This journey completely exceeded our expectations. The destinations were beautiful, the local experiences felt authentic, and everything went smoothly throughout the trip. It was the perfect balance between adventure, discovery, and relaxation.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 22">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-22.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="We loved how easy and stress-free the entire experience felt. Instead of worrying about planning and logistics, we could simply enjoy every new place we visited. It truly felt like a journey designed around what travelers actually want.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 23">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-23.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="reviews__slide swiper-slide" data-review="This journey completely exceeded our expectations. The destinations were beautiful, the local experiences felt authentic, and everything went smoothly throughout the trip. It was the perfect balance between adventure, discovery, and relaxation.">
+                        <button type="button" class="reviews__avatar" aria-label="Client review 24">
+                            <div class="reviews__image">
+                                <svg class="reviews__arc" viewBox="0 0 150 150" aria-hidden="true"></svg>
+                                <svg class="reviews__connector" aria-hidden="true"></svg>
+                                <div class="reviews__photo"><img src="{% static 'img/avatars/avatar-24.jpg' %}" alt="Happy traveler" loading="lazy"></div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="reviews__comment">
+                <button type="button" class="reviews__btn-prev" aria-label="Previous review"></button>
+                <div class="reviews__content">
+                    <div class="reviews__quote">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M13.482 19.3831H5.66536C5.7987 11.5998 7.33203 10.3165 12.1154 7.48312C12.6654 7.14979 12.8487 6.44979 12.5154 5.88312C12.1987 5.33312 11.482 5.14979 10.932 5.48312C5.2987 8.81646 3.33203 10.8498 3.33203 20.5331V29.5165C3.33203 32.3665 5.6487 34.6665 8.48203 34.6665H13.482C16.4154 34.6665 18.632 32.4498 18.632 29.5165V24.5165C18.632 21.5998 16.4154 19.3831 13.482 19.3831Z" fill="currentColor" />
+                            <path d="M31.5182 19.3831H23.7016C23.8349 11.5998 25.3682 10.3165 30.1516 7.48312C30.7016 7.14979 30.8849 6.44979 30.5516 5.88312C30.2182 5.33312 29.5182 5.14979 28.9516 5.48312C23.3182 8.81646 21.3516 10.8498 21.3516 20.5498V29.5331C21.3516 32.3831 23.6682 34.6831 26.5016 34.6831H31.5016C34.4349 34.6831 36.6516 32.4665 36.6516 29.5331V24.5331C36.6682 21.5998 34.4516 19.3831 31.5182 19.3831Z" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <p class="reviews__text"></p>
+                </div>
+                <button type="button" class="reviews__btn-next" aria-label="Next review"></button>
+            </div>
+        </div>
+    </section>
+
     <!-- 5. Book a ticket & just leave -->
     <section class="home-sec home-sec--muted">
         <div class="home-sec__container">
@@ -342,4 +589,9 @@
         </div>
     </section>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'js/reviews.js' %}"></script>
 {% endblock %}

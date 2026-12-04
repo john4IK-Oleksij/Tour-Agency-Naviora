@@ -32,8 +32,7 @@
 
         <div class="footer__group">
             <h3 class="footer__title">Join our Community</h3>
-            <form class="subscribe__form" method="post" action="#">
-                {% csrf_token %}
+            <form class="subscribe__form" data-nv-newsletter-form novalidate>
                 <label class="subscribe__field">
                     <input class="subscribe__input" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
                 </label>
@@ -44,6 +43,7 @@
                     </svg>
                 </button>
             </form>
+            <p class="subscribe__status" data-nv-newsletter-status aria-live="polite"></p>
         </div>
     </div>
     <div class="footer__copy">Copyright &copy; 2026 Naviora Travel. All rights reserved.</div>

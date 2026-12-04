@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Select Tour Guide — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="home-sec">
+    <div class="home-sec__container">
+        <h1 class="home-sec__title">Confirm &amp; Pay</h1>
+        {% include "bookings/_steps.html" with step=3 %}
+
+        <div class="home-sec__row-head">
+            <p class="tour-detail__text">Choose a verified local guide for your trip, or skip to finish.</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--login">Skip &amp; Finish</button>
+            </form>
+        </div>
+
+        <div class="guide-select-grid">
+            {% for guide in guides %}
+                <form method="post" class="guide-select-card">
+                    {% csrf_token %}
+                    <input type="hidden" name="guide_id" value="{{ guide.pk }}">
+                    <img src="{{ guide.display_avatar_url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-select-card__avatar">
+                    <strong class="guide-select-card__name">{{ guide.user.get_full_name|default:guide.user.username }}</strong>
+                    <span class="guide-select-card__rating">★ {{ guide.rating }}</span>
+                    <button type="submit" class="btn btn--login guide-select-card__btn">Select guide</button>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

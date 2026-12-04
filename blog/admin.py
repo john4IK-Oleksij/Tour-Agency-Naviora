@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 
-from blog.models import Article
+from blog.models import Article, NewsletterSubscriber
 
 
 @admin.register(Article)
@@ -11,3 +11,11 @@ class ArticleAdmin(admin.ModelAdmin):
     list_filter = ("is_published", "created_at")
     search_fields = ("title", "excerpt", "content")
     readonly_fields = ("public_id", "created_at", "updated_at")
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ("email", "is_active", "created_at")
+    list_filter = ("is_active", "created_at")
+    search_fields = ("email",)
+    readonly_fields = ("created_at",)

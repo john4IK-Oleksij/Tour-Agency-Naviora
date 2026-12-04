@@ -37,6 +37,10 @@
                 <a href="{% url 'tours:wishlist' %}" class="btn btn--login guide-card__btn">My Wishlist</a>
                 <a href="{% url 'accounts:settings' %}" class="btn btn--signup guide-card__btn">Edit Settings</a>
                 <a href="{% url 'accounts:password_change' %}" class="btn btn--login guide-card__btn">Change Password</a>
+                <form method="post" action="{% url 'accounts:logout' %}" class="profile__logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--login guide-card__btn">Logout</button>
+                </form>
             </aside>
 
             <div class="guide-profile__main">

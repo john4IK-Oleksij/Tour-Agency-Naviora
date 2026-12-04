@@ -381,8 +381,17 @@ document.addEventListener("click", async (event) => {
             }
             if (resp.ok) {
                 const data = await resp.json();
-                favBtn.classList.toggle("nv-tour-card__favorite--active", data.wishlisted);
-                favBtn.setAttribute("aria-pressed", String(data.wishlisted));
+                document.querySelectorAll(`[data-nv-favorite][data-tour-slug="${slug}"]`).forEach((btn) => {
+                    btn.classList.toggle("nv-tour-card__favorite--active", data.wishlisted);
+                    btn.setAttribute("aria-pressed", String(data.wishlisted));
+                });
+                const countEl = document.querySelector("[data-nv-wishlist-count]");
+                if (countEl) {
+                    const current = parseInt(countEl.textContent || "0", 10) || 0;
+                    const next = Math.max(0, current + (data.wishlisted ? 1 : -1));
+                    countEl.textContent = String(next);
+                    countEl.classList.toggle("is-empty", next === 0);
+                }
                 return;
             }
         } catch {
@@ -426,3 +435,98 @@ document.addEventListener("click", (event) => {
         selectBox.querySelector(".nv-select__trigger")?.setAttribute("aria-expanded", "false");
     }
 });
+
+
+// AJAX Newsletter Subscription ([data-nv-newsletter-form])
+document.addEventListener("submit", async (event) => {
+    const form = event.target.closest("[data-nv-newsletter-form]");
+    if (!form) return;
+    event.preventDefault();
+
+    const input = form.querySelector('input[type="email"]');
+    const statusEl =
+        form.parentElement?.querySelector("[data-nv-newsletter-status]") ||
+        form.querySelector("[data-nv-newsletter-status]");
+    const email = input ? input.value.trim() : "";
+
+    if (!email) {
+        if (statusEl) {
+            statusEl.textContent = "Please enter your email address.";
+            statusEl.classList.add("subscribe__status--error");
+        }
+        return;
+    }
+
+    try {
+        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+        const csrfToken = csrfMeta ? csrfMeta.getAttribute("content") : "";
+        const resp = await fetch("/api/v1/newsletter/subscribe/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken || "",
+            },
+            body: JSON.stringify({ email }),
+        });
+        const data = await resp.json();
+        if (resp.ok) {
+            if (statusEl) {
+                statusEl.textContent = data.message || "Thank you for subscribing!";
+                statusEl.classList.remove("subscribe__status--error");
+            }
+            if (input) input.value = "";
+        } else if (statusEl) {
+            statusEl.textContent = data.detail || "Please enter a valid email address.";
+            statusEl.classList.add("subscribe__status--error");
+        }
+    } catch {
+        if (statusEl) {
+            statusEl.textContent = "Network error. Please try again.";
+            statusEl.classList.add("subscribe__status--error");
+        }
+    }
+});
+
+
+// Notification Bell Dropdown ([data-nv-bell])
+document.addEventListener("click", (event) => {
+    const bell = document.querySelector("[data-nv-bell]");
+    if (!bell) return;
+    const toggle = event.target.closest("[data-nv-bell-toggle]");
+    if (toggle) {
+        const isOpen = bell.classList.toggle("header__bell--open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        return;
+    }
+    if (!event.target.closest("[data-nv-bell]")) {
+        bell.classList.remove("header__bell--open");
+        bell.querySelector("[data-nv-bell-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+});
+
+
+// Tour Detail Sticky Aside live total calculation
+(function () {
+    const asideForm = document.querySelector("[data-nv-aside-form]");
+    if (!asideForm) return;
+    const unitEl = document.querySelector("[data-aside-unit-price]");
+    const qtyEl = asideForm.querySelector("[data-aside-qty]");
+    const totalEl = asideForm.querySelector("[data-aside-total]");
+    const unitPrice = parseFloat(unitEl?.getAttribute("data-aside-unit-price") || "0") || 0;
+    const maxGuests = parseInt(qtyEl?.getAttribute("max") || "20", 10) || 20;
+
+    const update = () => {
+        const qty = Math.max(1, Math.min(maxGuests, parseInt(qtyEl?.value || "1", 10) || 1));
+        if (qtyEl) qtyEl.value = String(qty);
+        if (totalEl) totalEl.textContent = `$${(unitPrice * qty).toFixed(2)}`;
+    };
+
+    asideForm.querySelector("[data-aside-dec]")?.addEventListener("click", () => {
+        if (qtyEl) qtyEl.value = String(Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1));
+        update();
+    });
+    asideForm.querySelector("[data-aside-inc]")?.addEventListener("click", () => {
+        if (qtyEl) qtyEl.value = String(Math.min(maxGuests, (parseInt(qtyEl.value, 10) || 1) + 1));
+        update();
+    });
+})();

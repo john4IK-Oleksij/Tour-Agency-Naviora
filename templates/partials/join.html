@@ -1,0 +1,43 @@
+{% load static %}
+<section class="tour__subscribe subscribe">
+    <div class="subscribe__container">
+        <div class="subscribe__body">
+            <div class="labetit labetit-subscribe">
+                <span class="home-sec__eyebrow">Take A Tour</span>
+                <h2 class="home-sec__title labetit__title">Join our newsletter</h2>
+                <div class="labetit__text">
+                    <p>Get curated travel routes, seasonal deals, and handpicked guides delivered straight to your inbox.</p>
+                </div>
+            </div>
+            <form class="subscribe__form" data-nv-newsletter-form novalidate>
+                <label class="subscribe__field">
+                    <input class="subscribe__input" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                </label>
+                <button class="subscribe__submit" type="submit" aria-label="Subscribe">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="currentColor" d="M13.47 8.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H6.5a.75.75 0 0 1 0-1.5h9.69z" />
+                    </svg>
+                </button>
+            </form>
+            <p class="subscribe__status" data-nv-newsletter-status aria-live="polite"></p>
+        </div>
+        <div class="subscribe__images">
+            <div class="subscribe__decor">
+                <img src="{% static 'img/subscribe/bg-decor.png' %}" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            </div>
+            <div class="subscribe__image image-lt">
+                <img src="{% static 'img/subscribe/subscribe-01.jpg' %}" loading="lazy" decoding="async" alt="Mountain camp">
+            </div>
+            <div class="subscribe__image image-rt">
+                <img src="{% static 'img/subscribe/subscribe-02.jpg' %}" loading="lazy" decoding="async" alt="Sunset over hills">
+            </div>
+            <div class="subscribe__image image-lb">
+                <img src="{% static 'img/subscribe/subscribe-03.jpg' %}" loading="lazy" decoding="async" alt="Lakeside adventure">
+            </div>
+            <div class="subscribe__image image-rb">
+                <img src="{% static 'img/subscribe/subscribe-04.jpg' %}" loading="lazy" decoding="async" alt="Forest glamping">
+            </div>
+        </div>
+    </div>
+</section>

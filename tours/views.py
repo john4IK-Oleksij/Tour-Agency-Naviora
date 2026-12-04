@@ -155,6 +155,12 @@ class TourDetailView(DetailView):
         context["can_review"] = can_review
         context["reviews_count"] = reviews_count
         context["display_rating"] = tour.rating if reviews_count > 0 else Decimal("0.0")
+        context["related_tours"] = (
+            Tour.objects.filter(is_active=True)
+            .exclude(pk=tour.pk)
+            .select_related("country")
+            .order_by("-rating", "price")[:4]
+        )
         return context
 
 

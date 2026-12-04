@@ -1,0 +1,14 @@
+<div class="checkout-steps" aria-label="Booking progress">
+    <div class="checkout-steps__item {% if step >= 1 %}checkout-steps__item--done{% endif %} {% if step == 1 %}checkout-steps__item--active{% endif %}">
+        <span class="checkout-steps__num">1</span>
+        <span class="checkout-steps__label">Confirm</span>
+    </div>
+    <div class="checkout-steps__item {% if step >= 2 %}checkout-steps__item--done{% endif %} {% if step == 2 %}checkout-steps__item--active{% endif %}">
+        <span class="checkout-steps__num">2</span>
+        <span class="checkout-steps__label">Pay</span>
+    </div>
+    <div class="checkout-steps__item {% if step >= 3 %}checkout-steps__item--done{% endif %} {% if step == 3 %}checkout-steps__item--active{% endif %}">
+        <span class="checkout-steps__num">3</span>
+        <span class="checkout-steps__label">Tour guide</span>
+    </div>
+</div>
