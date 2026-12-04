@@ -185,5 +185,161 @@
             </div>
         </div>
     </section>
+
+    <!-- 1. Find Travel Perfection (3 Steps) -->
+    <section class="home-sec">
+        <div class="home-sec__container">
+            <div class="home-sec__center">
+                <span class="home-sec__eyebrow">3 Steps for the Perfect Trip</span>
+                <h2 class="home-sec__title">Find Travel Perfection</h2>
+                <p class="home-sec__subtitle">Pick a ready-made itinerary or craft a bespoke trip tailored to your dates, budget, and travel style.</p>
+                <a href="{% url 'custom_tours:builder' %}" class="btn btn--signup">Book now</a>
+            </div>
+            <div class="home-steps">
+                <article class="home-steps__card">
+                    <span class="home-steps__icon home-steps__icon--blue" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+                    </span>
+                    <h3 class="home-steps__title">Tell us what you want to do</h3>
+                    <p class="home-steps__text">Choose your dream destination, travel dates, and preferred pace from 60+ curated cities.</p>
+                </article>
+                <article class="home-steps__card">
+                    <span class="home-steps__icon home-steps__icon--yellow" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                    </span>
+                    <h3 class="home-steps__title">Share your travel preference</h3>
+                    <p class="home-steps__text">Select transport, local activities, hotel amenities, and an optional verified tour guide.</p>
+                </article>
+                <article class="home-steps__card">
+                    <span class="home-steps__icon home-steps__icon--pink" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </span>
+                    <h3 class="home-steps__title">We'll give you recommendations</h3>
+                    <p class="home-steps__text">Get transparent server-verified pricing, instant confirmation, and your branded PDF voucher.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Discover Our Travel Guideline -->
+    <section class="home-sec">
+        <div class="home-sec__container home-guideline">
+            <div>
+                <span class="home-sec__eyebrow">Take a Tour</span>
+                <h2 class="home-sec__title">Discover Our Travel Guideline</h2>
+                <p class="tour-detail__text">Every journey with Naviora Travel is backed by verified local guides, transparent pricing, and dedicated support from booking to return.</p>
+                <ul class="home-guideline__list">
+                    <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Handpicked routes and authentic local experiences</li>
+                    <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Instant PDF travel voucher and secure checkout</li>
+                    <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Flexible custom tour builder for any destination</li>
+                </ul>
+                <a href="{% url 'about' %}" class="btn btn--signup">Learn more</a>
+            </div>
+            <div>
+                <img src="{% static 'assets/img/beach.jpg' %}" alt="Naviora Travel Guideline" class="home-guideline__photo" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Stats Counter Bar -->
+    <section class="home-sec home-sec--muted">
+        <div class="home-sec__container">
+            <div class="home-stats">
+                <div class="home-stats__card">
+                    <span class="home-stats__pill home-stats__pill--blue">28K</span>
+                    <span class="home-stats__label">Total Users</span>
+                </div>
+                <div class="home-stats__card">
+                    <span class="home-stats__pill home-stats__pill--peach">12K</span>
+                    <span class="home-stats__label">Total Tours</span>
+                </div>
+                <div class="home-stats__card">
+                    <span class="home-stats__pill home-stats__pill--pink">64K</span>
+                    <span class="home-stats__label">Social Likes</span>
+                </div>
+                <div class="home-stats__card">
+                    <span class="home-stats__pill home-stats__pill--green">14K</span>
+                    <span class="home-stats__label">5 Star Ratings</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Popular Destinations -->
+    <section class="home-sec" id="destinations">
+        <div class="home-sec__container">
+            <div class="home-sec__row-head">
+                <div>
+                    <span class="home-sec__eyebrow">3 Steps for the Perfect Trip</span>
+                    <h2 class="home-sec__title">Popular Destinations</h2>
+                </div>
+                <a href="{% url 'custom_tours:builder' %}" class="btn btn--login">Build custom trip</a>
+            </div>
+            <div class="catalog-section__grid">
+                {% for city in popular_cities %}
+                    <article class="nv-tour-card">
+                        <div class="nv-tour-card__media">
+                            <a href="{% url 'custom_tours:builder' %}" class="nv-tour-card__media-link">
+                                <img src="/static/img/cities/{{ city.slug }}.jpg" alt="{{ city.name }}" class="nv-tour-card__img" loading="lazy">
+                            </a>
+                            <span class="nv-tour-card__badge nv-tour-card__badge--adventure">★ {{ city.rating }}</span>
+                        </div>
+                        <div class="nv-tour-card__body">
+                            <h3 class="nv-tour-card__title"><a href="{% url 'custom_tours:builder' %}">{{ city.name }}</a></h3>
+                            <div class="nv-tour-card__meta">
+                                <span>{{ city.country.name }}</span>
+                                <span class="nv-tour-card__price">From ${{ city.price_per_night }}/night</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Book a ticket & just leave -->
+    <section class="home-sec home-sec--muted">
+        <div class="home-sec__container">
+            <div class="home-sec__row-head">
+                <div>
+                    <span class="home-sec__eyebrow">Naviora Travel</span>
+                    <h2 class="home-sec__title">Book a ticket &amp; just leave</h2>
+                </div>
+                <a href="{% url 'tours:list' %}" class="btn btn--signup">Book now</a>
+            </div>
+            <img src="{% static 'assets/img/video-poster.jpg' %}" alt="Book a ticket and just leave" class="home-banner__img" loading="lazy">
+        </div>
+    </section>
+
+    <!-- 6. Travel Tips & Advice (Blog) -->
+    <section class="home-sec" id="blog">
+        <div class="home-sec__container">
+            <div class="home-sec__row-head">
+                <div>
+                    <h2 class="home-sec__title">Travel Tips &amp; Advice</h2>
+                    <p class="tour-detail__text">Fresh stories and practical guides from our travel experts.</p>
+                </div>
+                <a href="{% url 'blog:list' %}" class="btn btn--login">View all articles</a>
+            </div>
+            <div class="home-blog">
+                {% for article in latest_articles %}
+                    <article class="nv-tour-card">
+                        <div class="nv-tour-card__media">
+                            <a href="{% url 'blog:detail' article.slug %}" class="nv-tour-card__media-link">
+                                <img src="{{ article.display_image_url }}" alt="{{ article.title }}" class="nv-tour-card__img" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="nv-tour-card__body">
+                            <h3 class="nv-tour-card__title"><a href="{% url 'blog:detail' article.slug %}">{{ article.title }}</a></h3>
+                            <p class="tour-detail__text">{{ article.excerpt|truncatewords:16 }}</p>
+                            <div class="nv-tour-card__meta">
+                                <span>{{ article.created_at|date:"d M, Y" }}</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}

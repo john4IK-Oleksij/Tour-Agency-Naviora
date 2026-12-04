@@ -12,6 +12,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 
+from blog.models import Article
 from bookings.models import Booking
 from locations.models import City
 from tours.models import Tour, TourReview
@@ -39,7 +40,8 @@ class HomeView(TemplateView):
         )
         context["popular_cities"] = City.objects.select_related("country").order_by(
             "-rating"
-        )[:6]
+        )[:4]
+        context["latest_articles"] = Article.objects.filter(is_published=True)[:3]
         context["search_cities"] = [
             {
                 "name": c.name,
