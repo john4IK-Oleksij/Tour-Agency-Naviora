@@ -22,6 +22,7 @@
                         <div class="builder-section__field">
                             <label for="id_city_slug" class="builder-section__label">Destination City</label>
                             <select id="id_city_slug" name="city_slug" class="builder-section__input" required data-builder-city>
+                                <option value="" selected disabled>Select destination city...</option>
                                 {% for city in cities %}
                                     <option value="{{ city.slug }}">{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night }}/night)</option>
                                 {% endfor %}
@@ -29,7 +30,8 @@
                         </div>
                         <div class="builder-section__field">
                             <label for="id_transport" class="builder-section__label">Transport</label>
-                            <select id="id_transport" name="transport" class="builder-section__input" data-builder-input>
+                            <select id="id_transport" name="transport" class="builder-section__input" required data-builder-input>
+                                <option value="" selected disabled>Select transport...</option>
                                 {% for value, label in transports %}
                                     <option value="{{ value }}">{{ label }}</option>
                                 {% endfor %}

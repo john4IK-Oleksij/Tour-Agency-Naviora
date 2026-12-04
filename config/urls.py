@@ -9,6 +9,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from blog.api import NewsletterSubscribeAPIView
 from blog.views import AboutView, ContactView
+from bookings.api import PromoValidateAPIView
 from custom_tours.api import CustomTourEstimateAPIView
 from tours.api import TourSearchAPIView, WishlistToggleAPIView
 from tours.views import HomeView
@@ -53,6 +54,11 @@ urlpatterns = [
         "api/v1/newsletter/subscribe/",
         NewsletterSubscribeAPIView.as_view(),
         name="api_newsletter_subscribe",
+    ),
+    path(
+        "api/v1/promo/validate/",
+        PromoValidateAPIView.as_view(),
+        name="api_promo_validate",
     ),
     path("accounts/", include("accounts.urls")),
     path("admin/", admin.site.urls),

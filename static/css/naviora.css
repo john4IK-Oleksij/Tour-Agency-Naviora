@@ -2732,6 +2732,285 @@
   font-size: 0.9rem;
 }
 
+/* --------------------------------------------------------------------------
+ * Figma 1-to-1 Sticky Aside Additions
+ * -------------------------------------------------------------------------- */
+.aside-price {
+  margin-bottom: 1rem;
+}
+.aside-price__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.aside-price__old {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+.aside-price__current {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--title, #1e293b);
+}
+.aside-price__per {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #64748b);
+}
+.aside-price__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--title, #1e293b);
+}
+.aside-price__rating span {
+  color: var(--text-secondary, #64748b);
+}
+
+.aside-summary {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background-color: #f8fafc;
+  margin-bottom: 0.25rem;
+}
+.aside-summary__cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-secondary, #64748b);
+}
+.aside-summary__divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--border, #e2e8f0);
+}
+.aside-summary__label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-secondary, #64748b);
+}
+.aside-summary__val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--title, #1e293b);
+}
+.aside-summary__guests {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.aside-summary__gbtn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border, #e2e8f0);
+  background: #ffffff;
+  color: var(--title, #1e293b);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aside-form__input--muted {
+  background-color: #f8fafc;
+  color: var(--text-secondary, #64748b);
+}
+
+.aside-form__promo-msg {
+  font-size: 0.75rem;
+  color: var(--primary, #39b54a);
+  min-height: 1em;
+}
+.aside-form__promo-msg--error {
+  color: #dc2626;
+}
+
+.aside-form__book-wrap {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border, #e2e8f0);
+  display: flex;
+  justify-content: center;
+}
+
+.aside-form__book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.25rem;
+}
+
+/* --------------------------------------------------------------------------
+ * Exact Original Tour Card (.tourcard from src/components/custom/tourcard)
+ * -------------------------------------------------------------------------- */
+.aside-summary--single {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tourcard {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-radius: 24px;
+  border: 1px solid var(--border, #e2e8f0);
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.25s ease;
+}
+.tourcard:hover {
+  border-color: var(--primary, #39b54a);
+}
+.tourcard__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  aspect-ratio: 256/220;
+}
+.tourcard__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tourcard__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.tourcard__image:hover {
+  transform: scale(1.03);
+}
+.tourcard__content {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  padding: 0 16px;
+}
+.tourcard__descr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tourcard__link {
+  text-decoration: none;
+  margin-bottom: auto;
+}
+.tourcard__link:hover .tourcard__title {
+  text-decoration: underline;
+}
+.tourcard__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--title, #1e293b);
+}
+.tourcard__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tourcard__location {
+  font-size: 12px;
+  line-height: 1.66;
+  color: var(--text-secondary, #64748b);
+}
+.tourcard__price {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.tourcard__price-old {
+  text-decoration: line-through;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tourcard__price-current {
+  font-size: 12px;
+  color: var(--primary, #39b54a);
+  font-weight: 700;
+}
+.tourcard__decor {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border, #e2e8f0);
+  margin: 0 auto;
+}
+.tourcard__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.tourcard__date {
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+.tourcard__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.66;
+  color: var(--title, #1e293b);
+}
+.tourcard__rating svg {
+  color: var(--title, #1e293b);
+}
+
+.tourcard__favorite {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--title, #1e293b);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+.tourcard__favorite svg {
+  width: 18px;
+  height: 18px;
+}
+.tourcard__favorite .heart-icon path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+.tourcard__favorite.nv-tour-card__favorite--active, .tourcard__favorite[aria-pressed=true] {
+  color: #f43f5e;
+}
+.tourcard__favorite.nv-tour-card__favorite--active .heart-icon path, .tourcard__favorite[aria-pressed=true] .heart-icon path {
+  fill: currentColor;
+}
+
 .btn--signup, .btn--hero {
   display: inline-flex;
   align-items: center;

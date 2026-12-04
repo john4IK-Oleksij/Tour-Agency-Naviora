@@ -62,6 +62,12 @@ class Tour(models.Model):
         default=1,
         validators=[MinValueValidator(1)],
     )
+    old_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
     duration_nights = models.PositiveSmallIntegerField(default=0)
     max_guests = models.PositiveSmallIntegerField(
         default=10,

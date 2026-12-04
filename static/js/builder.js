@@ -30,19 +30,41 @@ document.addEventListener("DOMContentLoaded", () => {
         endInput.value = toISO(endDefault);
     }
 
+    const DEFAULT_ACTIVITIES = [
+        "Sightseeing",
+        "Beach",
+        "Museum",
+        "Photography",
+        "Food Tour",
+        "Hiking",
+    ];
+    const DEFAULT_AMENITIES = [
+        { id: "wifi", label: "Free WiFi 24/7" },
+        { id: "breakfast", label: "Breakfast Included" },
+        { id: "transfer", label: "Airport Transfer" },
+        { id: "guide", label: "Local Guide" },
+        { id: "hospital", label: "Near Hospital" },
+        { id: "atm", label: "ATM Nearby" },
+    ];
+
     const renderCheckPills = (container, name, items) => {
         if (!container) return;
         container.replaceChildren();
         items.forEach((item) => {
+            const isObj = typeof item === "object" && item !== null;
+            const value = isObj ? String(item.id || item.label || "") : String(item);
+            const text = isObj ? String(item.label || item.name || item.id || "") : String(item);
+            if (!text) return;
+
             const label = document.createElement("label");
             label.className = "builder-section__check-pill";
             const input = document.createElement("input");
             input.type = "checkbox";
             input.name = name;
-            input.value = item;
+            input.value = value;
             input.addEventListener("change", refreshEstimate);
             const span = document.createElement("span");
-            span.textContent = item;
+            span.textContent = text;
             label.append(input, span);
             container.append(label);
         });
@@ -50,9 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const syncCityOptions = () => {
         const meta = citiesMeta[citySelect?.value];
-        if (!meta) return;
-        renderCheckPills(activitiesBox, "activities", meta.activities || []);
-        renderCheckPills(amenitiesBox, "amenities", meta.amenities || []);
+        const activities = meta && meta.activities && meta.activities.length ? meta.activities : DEFAULT_ACTIVITIES;
+        const amenities = meta && meta.amenities && meta.amenities.length ? meta.amenities : DEFAULT_AMENITIES;
+        renderCheckPills(activitiesBox, "activities", activities);
+        renderCheckPills(amenitiesBox, "amenities", amenities);
     };
 
     const setEst = (attr, text) => {

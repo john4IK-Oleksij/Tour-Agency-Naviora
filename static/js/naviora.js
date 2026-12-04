@@ -505,28 +505,111 @@ document.addEventListener("click", (event) => {
 });
 
 
-// Tour Detail Sticky Aside live total calculation
+// Tour Detail Sticky Aside (1-to-1 Figma: Check-in/Check-out, Guests, Nights, PromoCode, Total)
 (function () {
     const asideForm = document.querySelector("[data-nv-aside-form]");
     if (!asideForm) return;
+
     const unitEl = document.querySelector("[data-aside-unit-price]");
-    const qtyEl = asideForm.querySelector("[data-aside-qty]");
+    const checkinEl = asideForm.querySelector("[data-aside-checkin]");
+    const checkoutEl = asideForm.querySelector("[data-aside-checkout]");
+    const dateDisplay = asideForm.querySelector("[data-aside-date-display]");
+    const guestsInput = asideForm.querySelector("[data-aside-guests-input]");
+    const guestsDisplay = asideForm.querySelector("[data-aside-guests-display]");
+    const nightsEl = asideForm.querySelector("[data-aside-nights]");
+    const promoEl = asideForm.querySelector("[data-aside-promo]");
+    const promoMsg = asideForm.querySelector("[data-aside-promo-msg]");
     const totalEl = asideForm.querySelector("[data-aside-total]");
+
     const unitPrice = parseFloat(unitEl?.getAttribute("data-aside-unit-price") || "0") || 0;
-    const maxGuests = parseInt(qtyEl?.getAttribute("max") || "20", 10) || 20;
+    const maxGuests = parseInt(guestsInput?.getAttribute("data-max-guests") || "20", 10) || 20;
+    const baseNights = Math.max(1, parseInt(nightsEl?.value || "2", 10) || 2);
+    let discountPercent = 0;
+
+    const fmtDate = (d) =>
+        d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+    // Default Check-in = tomorrow
+    const tomorrow = new Date(Date.now() + 86400000);
+    if (checkinEl && !checkinEl.value) {
+        checkinEl.min = new Date().toISOString().split("T")[0];
+        checkinEl.value = tomorrow.toISOString().split("T")[0];
+    }
 
     const update = () => {
-        const qty = Math.max(1, Math.min(maxGuests, parseInt(qtyEl?.value || "1", 10) || 1));
-        if (qtyEl) qtyEl.value = String(qty);
-        if (totalEl) totalEl.textContent = `$${(unitPrice * qty).toFixed(2)}`;
+        const guests = Math.max(1, Math.min(maxGuests, parseInt(guestsInput?.value || "2", 10) || 2));
+        const nights = Math.max(1, Math.min(30, parseInt(nightsEl?.value || "2", 10) || 2));
+        if (guestsInput) guestsInput.value = String(guests);
+        if (guestsDisplay) guestsDisplay.textContent = String(guests);
+        if (nightsEl) nightsEl.value = String(nights);
+
+        if (checkinEl && checkinEl.value) {
+            const start = new Date(`${checkinEl.value}T00:00:00`);
+            if (!Number.isNaN(start.getTime())) {
+                if (dateDisplay) dateDisplay.textContent = fmtDate(start);
+                const end = new Date(start.getTime() + nights * 86400000);
+                if (checkoutEl) checkoutEl.value = fmtDate(end);
+            }
+        }
+
+        const subtotal = unitPrice * guests * nights;
+        const finalTotal = Math.round(subtotal * (1 - discountPercent / 100) * 100) / 100;
+        if (totalEl) {
+            totalEl.textContent = `$${Number.isInteger(finalTotal) ? finalTotal : finalTotal.toFixed(1)}`;
+        }
     };
 
-    asideForm.querySelector("[data-aside-dec]")?.addEventListener("click", () => {
-        if (qtyEl) qtyEl.value = String(Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1));
+    asideForm.querySelector("[data-aside-guest-dec]")?.addEventListener("click", () => {
+        if (guestsInput) guestsInput.value = String(Math.max(1, (parseInt(guestsInput.value, 10) || 2) - 1));
         update();
     });
-    asideForm.querySelector("[data-aside-inc]")?.addEventListener("click", () => {
-        if (qtyEl) qtyEl.value = String(Math.min(maxGuests, (parseInt(qtyEl.value, 10) || 1) + 1));
+    asideForm.querySelector("[data-aside-guest-inc]")?.addEventListener("click", () => {
+        if (guestsInput) guestsInput.value = String(Math.min(maxGuests, (parseInt(guestsInput.value, 10) || 2) + 1));
         update();
     });
+    asideForm.querySelector("[data-aside-night-dec]")?.addEventListener("click", () => {
+        if (nightsEl) nightsEl.value = String(Math.max(1, (parseInt(nightsEl.value, 10) || 2) - 1));
+        update();
+    });
+    asideForm.querySelector("[data-aside-night-inc]")?.addEventListener("click", () => {
+        if (nightsEl) nightsEl.value = String(Math.min(30, (parseInt(nightsEl.value, 10) || 2) + 1));
+        update();
+    });
+    checkinEl?.addEventListener("change", update);
+
+    let promoTimer;
+    promoEl?.addEventListener("input", () => {
+        clearTimeout(promoTimer);
+        const code = promoEl.value.trim();
+        if (!code) {
+            discountPercent = 0;
+            if (promoMsg) promoMsg.textContent = "";
+            update();
+            return;
+        }
+        promoTimer = setTimeout(async () => {
+            try {
+                const resp = await fetch(`/api/v1/promo/validate/?code=${encodeURIComponent(code)}`);
+                const data = await resp.json();
+                if (data.valid) {
+                    discountPercent = data.discount_percent || 0;
+                    if (promoMsg) {
+                        promoMsg.textContent = `Promo ${data.code} applied (-${discountPercent}%)`;
+                        promoMsg.classList.remove("aside-form__promo-msg--error");
+                    }
+                } else {
+                    discountPercent = 0;
+                    if (promoMsg) {
+                        promoMsg.textContent = data.detail || "Invalid promo code";
+                        promoMsg.classList.add("aside-form__promo-msg--error");
+                    }
+                }
+                update();
+            } catch {
+                // ignore network error
+            }
+        }, 350);
+    });
+
+    update();
 })();

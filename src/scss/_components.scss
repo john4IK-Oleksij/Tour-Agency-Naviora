@@ -702,3 +702,320 @@ $nv-bg-soft: #f8fafc;
     font-size: 0.9rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Figma 1-to-1 Sticky Aside Additions
+ * -------------------------------------------------------------------------- */
+.aside-price {
+  margin-bottom: 1rem;
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  &__old {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+
+  &__current {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__per {
+    font-size: 0.9rem;
+    color: $nv-muted;
+  }
+
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: $nv-text;
+
+    span {
+      color: $nv-muted;
+    }
+  }
+}
+
+.aside-summary {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background-color: $nv-bg-soft;
+  margin-bottom: 0.25rem;
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: $nv-muted;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 30px;
+    background-color: $nv-border;
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.72rem;
+    color: $nv-muted;
+  }
+
+  &__val {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: $nv-text;
+  }
+
+  &__guests {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  &__gbtn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid $nv-border;
+    background: $nv-white;
+    color: $nv-text;
+    font-size: 0.8rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.aside-form__input--muted {
+  background-color: $nv-bg-soft;
+  color: $nv-muted;
+}
+
+.aside-form__promo-msg {
+  font-size: 0.75rem;
+  color: $nv-primary;
+  min-height: 1em;
+
+  &--error {
+    color: #dc2626;
+  }
+}
+
+.aside-form__book-wrap {
+  padding-top: 0.85rem;
+  border-top: 1px solid $nv-border;
+  display: flex;
+  justify-content: center;
+}
+
+.aside-form__book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.25rem;
+}
+
+/* --------------------------------------------------------------------------
+ * Exact Original Tour Card (.tourcard from src/components/custom/tourcard)
+ * -------------------------------------------------------------------------- */
+.aside-summary--single {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tourcard {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-radius: 24px;
+  border: 1px solid $nv-border;
+  background-color: $nv-white;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-color: $nv-primary;
+  }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+    aspect-ratio: 256 / 220;
+  }
+
+  &__media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: grid;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  &__descr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__link {
+    text-decoration: none;
+    margin-bottom: auto;
+
+    &:hover .tourcard__title {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: $nv-text;
+  }
+
+  &__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__location {
+    font-size: 12px;
+    line-height: 1.66;
+    color: $nv-muted;
+  }
+
+  &__price {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__price-old {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &__price-current {
+    font-size: 12px;
+    color: $nv-primary;
+    font-weight: 700;
+  }
+
+  &__decor {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: $nv-border;
+    margin: 0 auto;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  &__date {
+    font-size: 12px;
+    color: $nv-muted;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.66;
+    color: $nv-text;
+
+    svg {
+      color: $nv-text;
+    }
+  }
+}
+
+.tourcard__favorite {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: $nv-white;
+  color: $nv-text;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .heart-icon path {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+  }
+
+  &.nv-tour-card__favorite--active,
+  &[aria-pressed="true"] {
+    color: #f43f5e;
+
+    .heart-icon path {
+      fill: currentColor;
+    }
+  }
+}

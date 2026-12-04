@@ -148,3 +148,18 @@ class BookingMessage(models.Model):
 
     def __str__(self) -> str:
         return f"Message by {self.sender} on {self.booking.public_id}"
+
+
+class PromoCode(models.Model):
+    """Discount promo code validated server-side during booking."""
+
+    code = models.CharField(max_length=32, unique=True)
+    discount_percent = models.PositiveSmallIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering: ClassVar[list[str]] = ["code"]
+
+    def __str__(self) -> str:
+        return f"{self.code} (-{self.discount_percent}%)"
