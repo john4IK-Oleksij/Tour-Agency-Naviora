@@ -85,11 +85,11 @@
     align-items: center;
     text-align: center;
     gap: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(20, 20, 22, 0.08);
+        border-color: var(--primary);
+        box-shadow: 0 12px 24px rgba(20, 20, 22, 0.06);
     }
 
     &__avatar {
@@ -176,6 +176,24 @@
         border-radius: 50%;
         object-fit: cover;
         border: 4px solid var(--primaryLight);
+    }
+
+    &__avatar-placeholder {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background-color: #f1f3f5;
+        border: 4px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__avatar-logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        opacity: 0.85;
     }
 
     &__name {

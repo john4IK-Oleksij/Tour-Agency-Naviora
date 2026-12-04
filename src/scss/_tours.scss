@@ -118,11 +118,11 @@
     border: 1px solid var(--border);
     border-radius: 20px;
     overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(20, 20, 22, 0.08);
+        border-color: var(--primary);
+        box-shadow: 0 12px 24px rgba(20, 20, 22, 0.06);
     }
 
     &__media {
@@ -151,10 +151,40 @@
         left: 14px;
         padding: 6px 12px;
         border-radius: 90px;
-        background-color: rgba(255, 255, 255, 0.92);
+        background-color: var(--primaryLight);
         color: var(--title);
         font-size: 12px;
         font-weight: 700;
+
+        &--cultural {
+            background-color: #cbecff;
+            color: #0c4a6e;
+        }
+
+        &--adventure {
+            background-color: #d8fed6;
+            color: #14532d;
+        }
+
+        &--relax {
+            background-color: #fdf0c2;
+            color: #713f12;
+        }
+
+        &--gastro {
+            background-color: #ffebdf;
+            color: #7c2d12;
+        }
+
+        &--family {
+            background-color: #ffdafb;
+            color: #831843;
+        }
+
+        &--city_break {
+            background-color: #e0e7ff;
+            color: #312e81;
+        }
     }
 
     &__body {
@@ -929,8 +959,8 @@
         transition: filter 0.25s ease, transform 0.3s ease;
     }
 
-    &:hover &__img {
-        filter: brightness(0.78);
+    &__media:hover &__img {
+        filter: brightness(0.86);
         transform: scale(1.03);
     }
 

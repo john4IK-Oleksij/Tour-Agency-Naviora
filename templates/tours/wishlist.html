@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Wishlist — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="catalog-section">
+    <div class="catalog-section__container">
+        <div class="catalog-section__header">
+            <div class="catalog-section__heading">
+                <h1 class="catalog-section__title">My Wishlist</h1>
+                <p class="catalog-section__subtitle">Your saved favorite tours for future adventures.</p>
+            </div>
+            <a href="{% url 'tours:list' %}" class="btn btn--signup">Explore All Tours</a>
+        </div>
+
+        {% if tours %}
+            <div class="catalog-section__grid">
+                {% for tour in tours %}
+                    {% include "tours/_tour_card.html" %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="catalog-section__empty">
+                Your wishlist is empty. Click the heart icon on any tour card to save it here.
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

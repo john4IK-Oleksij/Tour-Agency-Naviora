@@ -474,11 +474,11 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .nv-tour-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(20, 20, 22, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 12px 24px rgba(20, 20, 22, 0.06);
 }
 .nv-tour-card__media {
   position: relative;
@@ -503,10 +503,34 @@
   left: 14px;
   padding: 6px 12px;
   border-radius: 90px;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--primaryLight);
   color: var(--title);
   font-size: 12px;
   font-weight: 700;
+}
+.nv-tour-card__badge--cultural {
+  background-color: #cbecff;
+  color: #0c4a6e;
+}
+.nv-tour-card__badge--adventure {
+  background-color: #d8fed6;
+  color: #14532d;
+}
+.nv-tour-card__badge--relax {
+  background-color: #fdf0c2;
+  color: #713f12;
+}
+.nv-tour-card__badge--gastro {
+  background-color: #ffebdf;
+  color: #7c2d12;
+}
+.nv-tour-card__badge--family {
+  background-color: #ffdafb;
+  color: #831843;
+}
+.nv-tour-card__badge--city_break {
+  background-color: #e0e7ff;
+  color: #312e81;
 }
 .nv-tour-card__body {
   padding: 20px;
@@ -1192,8 +1216,8 @@
 .nv-tour-card__img {
   transition: filter 0.25s ease, transform 0.3s ease;
 }
-.nv-tour-card:hover .nv-tour-card__img {
-  filter: brightness(0.78);
+.nv-tour-card__media:hover .nv-tour-card__img {
+  filter: brightness(0.86);
   transform: scale(1.03);
 }
 .nv-tour-card:hover .nv-tour-card__title a {
@@ -1305,11 +1329,11 @@
   align-items: center;
   text-align: center;
   gap: 12px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .guide-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(20, 20, 22, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 12px 24px rgba(20, 20, 22, 0.06);
 }
 .guide-card__avatar {
   width: 88px;
@@ -1387,6 +1411,22 @@
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid var(--primaryLight);
+}
+.guide-profile__avatar-placeholder {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background-color: #f1f3f5;
+  border: 4px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guide-profile__avatar-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  opacity: 0.85;
 }
 .guide-profile__name {
   font-family: var(--font-heading);

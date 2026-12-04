@@ -1,12 +1,19 @@
 """Home, Tour Catalog, Tour Detail, and Tour Gallery views."""
 
+from decimal import Decimal
 from typing import Any, ClassVar
 
-from django.db.models import QuerySet
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import transaction
+from django.db.models import Avg, QuerySet
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect
+from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 
 from locations.models import City
-from tours.models import Tour
+from tours.models import Tour, TourReview
 
 ALLOWED_SORT_OPTIONS: dict[str, str] = {
     "newest": "-created_at",
@@ -156,3 +163,59 @@ class TourGalleryView(DetailView):
         context = super().get_context_data(**kwargs)
         context["active_nav"] = "tours"
         return context
+
+
+class WishlistListView(LoginRequiredMixin, ListView):
+    """Display the authenticated traveler's saved wishlist tours."""
+
+    model = Tour
+    template_name = "tours/wishlist.html"
+    context_object_name = "tours"
+
+    def get_queryset(self) -> QuerySet[Tour]:
+        return (
+            Tour.objects.filter(
+                is_active=True,
+                wishlisted_by__user=self.request.user,
+            )
+            .select_related("country")
+            .prefetch_related("route_stops__city")
+            .order_by("-wishlisted_by__created_at")
+        )
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["active_nav"] = "tours"
+        return context
+
+
+class TourReviewCreateView(LoginRequiredMixin, View):
+    """Create or update a traveler review and recalculate tour rating atomically."""
+
+    def post(self, request: HttpRequest, slug: str) -> HttpResponse:
+        tour = get_object_or_404(Tour, slug=slug, is_active=True)
+        try:
+            rating = int(request.POST.get("rating", "5"))
+        except (ValueError, TypeError):
+            rating = 0
+        comment = request.POST.get("comment", "").strip()[:1500]
+
+        if not (1 <= rating <= 5) or not comment:
+            messages.error(request, "Please select a rating (1–5) and write a comment.")
+            return redirect("tours:detail", slug=tour.slug)
+
+        with transaction.atomic():
+            TourReview.objects.update_or_create(
+                tour=tour,
+                user=request.user,
+                defaults={"rating": rating, "comment": comment},
+            )
+            avg_rating = TourReview.objects.filter(tour=tour).aggregate(
+                avg=Avg("rating")
+            )["avg"]
+            if avg_rating is not None:
+                tour.rating = Decimal(str(avg_rating)).quantize(Decimal("0.01"))
+                tour.save(update_fields=["rating", "updated_at"])
+
+        messages.success(request, "Thank you! Your review has been published.")
+        return redirect("tours:detail", slug=tour.slug)

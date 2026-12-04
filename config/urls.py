@@ -7,7 +7,7 @@ from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
 
 from custom_tours.api import CustomTourEstimateAPIView
-from tours.api import TourSearchAPIView
+from tours.api import TourSearchAPIView, WishlistToggleAPIView
 from tours.views import HomeView
 
 
@@ -23,6 +23,11 @@ urlpatterns = [
     path("build-tour/", include("custom_tours.urls")),
     path("bookings/", include("bookings.urls")),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
+    path(
+        "api/v1/wishlist/toggle/",
+        WishlistToggleAPIView.as_view(),
+        name="api_wishlist_toggle",
+    ),
     path(
         "api/v1/custom-tours/estimate/",
         CustomTourEstimateAPIView.as_view(),

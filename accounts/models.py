@@ -17,10 +17,10 @@ class User(AbstractUser):
     """Custom Naviora Travel user with role-based access control."""
 
     class Role(models.TextChoices):
-        TRAVELER = "traveler", "Турист"
-        GUIDE = "guide", "Екскурсовод"
-        MANAGER = "manager", "Менеджер бюро"
-        ADMIN = "admin", "Адміністратор"
+        TRAVELER = "traveler", "Traveler"
+        GUIDE = "guide", "Tour Guide"
+        MANAGER = "manager", "Travel Manager"
+        ADMIN = "admin", "Admin"
 
     role = models.CharField(
         max_length=20,

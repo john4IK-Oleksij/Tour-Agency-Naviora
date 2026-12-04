@@ -170,3 +170,57 @@ class TourSearchAPITests(TestCase):
     def test_search_rejects_invalid_max_price(self) -> None:
         resp = self.client.get("/api/v1/tours/", {"max_price": "-50"})
         self.assertEqual(resp.status_code, 400)
+
+
+class WishlistAndReviewTests(TestCase):
+    """Verify Wishlist toggle API, Wishlist page, and TourReview rating recalculation."""
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            username="rev_user",
+            email="rev@example.com",
+            password="StrongPassword!2026",
+        )
+        self.continent = Continent.objects.create(name="Europe")
+        self.country = Country.objects.create(continent=self.continent, name="Italy")
+        self.tour = Tour.objects.create(
+            title="Venice Canals",
+            description="Gondola adventure.",
+            country=self.country,
+            price=Decimal("500.00"),
+            duration_days=3,
+            duration_nights=2,
+            rating=Decimal("5.00"),
+            is_active=True,
+        )
+
+    def test_wishlist_toggle_api_and_page(self) -> None:
+        self.client.force_login(self.user)
+        add_resp = self.client.post(
+            "/api/v1/wishlist/toggle/",
+            {"tour_slug": self.tour.slug},
+            content_type="application/json",
+        )
+        self.assertEqual(add_resp.status_code, 200)
+        self.assertTrue(add_resp.json()["wishlisted"])
+
+        page_resp = self.client.get("/tours/wishlist/")
+        self.assertEqual(page_resp.status_code, 200)
+        self.assertContains(page_resp, "Venice Canals")
+
+        rem_resp = self.client.post(
+            "/api/v1/wishlist/toggle/",
+            {"tour_slug": self.tour.slug},
+            content_type="application/json",
+        )
+        self.assertFalse(rem_resp.json()["wishlisted"])
+
+    def test_review_creation_recalculates_tour_rating(self) -> None:
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            f"/tours/{self.tour.slug}/review/",
+            {"rating": "3", "comment": "Good trip overall."},
+        )
+        self.assertEqual(resp.status_code, 302)
+        self.tour.refresh_from_db()
+        self.assertEqual(self.tour.rating, Decimal("3.00"))

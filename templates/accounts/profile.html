@@ -11,7 +11,9 @@
                 {% if user.avatar %}
                     <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="guide-profile__avatar">
                 {% else %}
-                    <img src="{% static 'img/avatars/avatar-02.jpg' %}" alt="{{ user.username }}" class="guide-profile__avatar">
+                    <div class="guide-profile__avatar-placeholder" aria-label="Default avatar">
+                        <img src="{% static 'assets/img/logo.png' %}" alt="Naviora logo" class="guide-profile__avatar-logo">
+                    </div>
                 {% endif %}
 
                 <h1 class="guide-profile__name">{{ user.get_full_name|default:user.username }}</h1>
@@ -32,6 +34,7 @@
                     </div>
                 </div>
 
+                <a href="{% url 'tours:wishlist' %}" class="btn btn--login guide-card__btn">My Wishlist</a>
                 <a href="{% url 'accounts:settings' %}" class="btn btn--signup guide-card__btn">Edit Settings</a>
                 <a href="{% url 'accounts:password_change' %}" class="btn btn--login guide-card__btn">Change Password</a>
             </aside>

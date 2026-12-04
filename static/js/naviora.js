@@ -357,10 +357,38 @@ document.addEventListener("click", (event) => {
     input.type = input.type === "password" ? "text" : "password";
 });
 
-// Favorite heart toggle on tour cards
-document.addEventListener("click", (event) => {
+// Favorite heart toggle on tour cards (persists via POST /api/v1/wishlist/toggle/ when logged in)
+const getCsrfToken = () =>
+    document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
+
+document.addEventListener("click", async (event) => {
     const favBtn = event.target.closest("[data-nv-favorite]");
     if (!favBtn) return;
+    const slug = favBtn.getAttribute("data-tour-slug");
+    if (slug) {
+        try {
+            const resp = await fetch("/api/v1/wishlist/toggle/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCsrfToken(),
+                },
+                body: JSON.stringify({ tour_slug: slug }),
+            });
+            if (resp.status === 401 || resp.status === 403) {
+                window.location.href = "/accounts/login/";
+                return;
+            }
+            if (resp.ok) {
+                const data = await resp.json();
+                favBtn.classList.toggle("nv-tour-card__favorite--active", data.wishlisted);
+                favBtn.setAttribute("aria-pressed", String(data.wishlisted));
+                return;
+            }
+        } catch {
+            // fallback to UI toggle
+        }
+    }
     const active = favBtn.classList.toggle("nv-tour-card__favorite--active");
     favBtn.setAttribute("aria-pressed", String(active));
 });

@@ -4,11 +4,16 @@ from decimal import Decimal, InvalidOperation
 from typing import ClassVar
 
 from django.db.models import Q, QuerySet
+from django.shortcuts import get_object_or_404
+from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.generics import ListAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from tours.models import Tour
+from tours.models import Tour, WishlistItem
 from tours.serializers import TourSearchSerializer
 from tours.views import ALLOWED_SORT_OPTIONS
 
@@ -89,3 +94,28 @@ class TourSearchAPIView(ListAPIView):
         sort_key = params.get("sort", "newest").strip()
         order_by = ALLOWED_SORT_OPTIONS.get(sort_key, "-created_at")
         return qs.order_by(order_by)
+
+
+class WishlistToggleAPIView(APIView):
+    """Toggle a tour in the authenticated user's Wishlist."""
+
+    permission_classes: ClassVar[list[type[IsAuthenticated]]] = [IsAuthenticated]
+
+    def post(self, request: Request) -> Response:
+        slug = str(request.data.get("tour_slug", "")).strip()
+        if not slug:
+            return Response(
+                {"detail": "tour_slug is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        tour = get_object_or_404(Tour, slug=slug, is_active=True)
+        existing = WishlistItem.objects.filter(user=request.user, tour=tour)
+        if existing.exists():
+            existing.delete()
+            wishlisted = False
+        else:
+            WishlistItem.objects.create(user=request.user, tour=tour)
+            wishlisted = True
+
+        count = WishlistItem.objects.filter(user=request.user).count()
+        return Response({"wishlisted": wishlisted, "count": count})
