@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="tour-detail">
+    <div class="tour-detail__container">
+        <nav class="tour-detail__breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}" class="tour-detail__breadcrumb-link">Home</a>
+            <span>/</span>
+            <a href="{% url 'blog:list' %}" class="tour-detail__breadcrumb-link">Blog</a>
+            <span>/</span>
+            <span>{{ article.title }}</span>
+        </nav>
+
+        <h1 class="tour-detail__title">{{ article.title }}</h1>
+        <p class="tour-detail__meta">Published {{ article.created_at|date:"F d, Y" }}</p>
+
+        <div class="tour-detail__hero">
+            <img src="{{ article.display_image_url }}" alt="{{ article.title }}" class="tour-detail__hero-img">
+        </div>
+
+        <div class="tour-detail__block">
+            <p class="tour-detail__text">{{ article.content|linebreaksbr }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -216,7 +216,31 @@ class WishlistAndReviewTests(TestCase):
         self.assertFalse(rem_resp.json()["wishlisted"])
 
     def test_review_creation_recalculates_tour_rating(self) -> None:
+        from datetime import date
+
+        from bookings.models import Booking
+
         self.client.force_login(self.user)
+        # Without a completed booking, review is rejected
+        self.client.post(
+            f"/tours/{self.tour.slug}/review/",
+            {"rating": "3", "comment": "Unverified attempt."},
+        )
+        self.tour.refresh_from_db()
+        self.assertEqual(self.tour.rating, Decimal("5.00"))
+
+        # With a completed booking, review is accepted and updates rating
+        Booking.objects.create(
+            user=self.user,
+            tour=self.tour,
+            start_date=date(2026, 5, 1),
+            adults=1,
+            total_guests=1,
+            traveler_name="Rev User",
+            traveler_email="rev@example.com",
+            total_price=Decimal("500.00"),
+            status=Booking.Status.COMPLETED,
+        )
         resp = self.client.post(
             f"/tours/{self.tour.slug}/review/",
             {"rating": "3", "comment": "Good trip overall."},

@@ -6,6 +6,7 @@ from django.contrib import admin
 from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
 
+from blog.views import AboutView, ContactView
 from custom_tours.api import CustomTourEstimateAPIView
 from tours.api import TourSearchAPIView, WishlistToggleAPIView
 from tours.views import HomeView
@@ -22,6 +23,9 @@ urlpatterns = [
     path("guides/", include("accounts.guide_urls")),
     path("build-tour/", include("custom_tours.urls")),
     path("bookings/", include("bookings.urls")),
+    path("blog/", include("blog.urls")),
+    path("about/", AboutView.as_view(), name="about"),
+    path("contact/", ContactView.as_view(), name="contact"),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
     path(
         "api/v1/wishlist/toggle/",

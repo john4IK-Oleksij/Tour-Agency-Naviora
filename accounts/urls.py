@@ -2,7 +2,11 @@
 
 from django.urls import path
 
-from accounts.profile_views import ProfileDashboardView, ProfileSettingsView
+from accounts.profile_views import (
+    GDPRDeleteAccountView,
+    ProfileDashboardView,
+    ProfileSettingsView,
+)
 from accounts.views import (
     RateLimitedLoginView,
     RegisterView,
@@ -18,6 +22,7 @@ urlpatterns = [
     path("logout/", SecureLogoutView.as_view(), name="logout"),
     path("profile/", ProfileDashboardView.as_view(), name="profile"),
     path("settings/", ProfileSettingsView.as_view(), name="settings"),
+    path("delete-account/", GDPRDeleteAccountView.as_view(), name="delete_account"),
     path(
         "password-change/",
         SecurePasswordChangeView.as_view(),

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-section__container">
+        <div class="auth-card">
+            <h1 class="auth-card__title">404 — Page Not Found</h1>
+            <p class="auth-card__subtitle">Looks like this destination is off the map.</p>
+            <div class="auth-split__form">
+                <a href="{% url 'home' %}" class="btn btn--signup auth-split__submit">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1217,10 +1217,10 @@
   transition: filter 0.25s ease, transform 0.3s ease;
 }
 .nv-tour-card__media:hover .nv-tour-card__img {
-  filter: brightness(0.86);
+  filter: brightness(0.88);
   transform: scale(1.03);
 }
-.nv-tour-card:hover .nv-tour-card__title a {
+.nv-tour-card__title a:hover {
   text-decoration: underline;
 }
 
@@ -1246,6 +1246,254 @@
   background-color: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
+}
+
+.tour-detail__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tour-detail__type-pill {
+  position: static;
+}
+.tour-detail__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tour-detail__icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  color: var(--title);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tour-detail__icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.tour-detail__amenities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+@media (max-width: 600px) {
+  .tour-detail__amenities {
+    grid-template-columns: 1fr;
+  }
+}
+.tour-detail__amenity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--title-secondary);
+}
+.tour-detail__amenity svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.tour-detail__two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 600px) {
+  .tour-detail__two-col {
+    grid-template-columns: 1fr;
+  }
+}
+.tour-detail__aside-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tour-detail__aside-rating {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--title);
+}
+.tour-detail__aside-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tour-detail__aside-cell {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--title);
+}
+.tour-detail__aside-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+}
+.tour-detail__book-btn, .tour-detail__save-btn {
+  width: 100%;
+  padding: 14px 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tour-detail__aside-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+}
+
+.header__avatar-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f1f3f5;
+  border: 2px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.header__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.header__avatar-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.tour-detail__inc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--title-secondary);
+}
+.tour-detail__inc-icon, .tour-detail__exc-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tour-detail__inc-icon {
+  border: 1.5px solid #fbc501;
+  color: #fbc501;
+}
+.tour-detail__exc-icon {
+  border: 1.5px solid #fd7fe9;
+  color: #fd7fe9;
+}
+.tour-detail__map-placeholder {
+  height: 260px;
+  border-radius: 18px;
+  background-color: #e6e8ec;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tour-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tour-plan__item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.tour-plan__item[open] .tour-plan__day {
+  background-color: var(--subtitle);
+  color: #ffffff;
+}
+.tour-plan__summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.tour-plan__day {
+  padding: 6px 16px;
+  border-radius: 90px;
+  background-color: #f4f5f6;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tour-plan__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--title);
+}
+.tour-plan__desc {
+  margin: 12px 0 0 92px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+.tour-reviews__score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.tour-reviews__big {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--title);
+}
+.tour-reviews__outof {
+  font-size: 24px;
+  color: var(--border);
+  font-weight: 700;
+}
+.tour-reviews__count {
+  margin-left: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tour-reviews__form-box {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.tour-reviews__form-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--title);
+  margin: 0 0 12px;
 }
 
 .guides-section {

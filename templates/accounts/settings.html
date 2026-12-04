@@ -40,6 +40,20 @@
             </label>
             <button type="submit" class="auth-split__submit">Save Changes</button>
         </form>
+
+        <div class="builder-section__step">
+            <h2 class="builder-section__step-title">Danger Zone (GDPR)</h2>
+            <p class="tour-detail__text">
+                Deleting your profile permanently anonymizes your personal data and deactivates your account.
+                Financial booking records are preserved anonymously for legal accounting.
+            </p>
+            <form method="post" action="{% url 'accounts:delete_account' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--login" onclick="return confirm('Permanently delete and anonymize your profile? This cannot be undone.')">
+                    Delete My Profile
+                </button>
+            </form>
+        </div>
     </div>
 </section>
 {% endblock %}

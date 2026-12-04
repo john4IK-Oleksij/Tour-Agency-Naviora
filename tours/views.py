@@ -12,6 +12,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 
+from bookings.models import Booking
 from locations.models import City
 from tours.models import Tour, TourReview
 
@@ -136,10 +137,22 @@ class TourDetailView(DetailView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         tour: Tour = self.object  # type: ignore[assignment]
+        user = self.request.user
+        can_review = False
+        if user.is_authenticated:
+            can_review = Booking.objects.filter(
+                user=user,
+                tour=tour,
+                status=Booking.Status.COMPLETED,
+            ).exists()
+        reviews_count = tour.reviews.count()
         context["active_nav"] = "tours"
         context["active_guides"] = tour.guides.filter(is_suspended=False).select_related(
             "user"
         )
+        context["can_review"] = can_review
+        context["reviews_count"] = reviews_count
+        context["display_rating"] = tour.rating if reviews_count > 0 else Decimal("0.0")
         return context
 
 
@@ -190,10 +203,22 @@ class WishlistListView(LoginRequiredMixin, ListView):
 
 
 class TourReviewCreateView(LoginRequiredMixin, View):
-    """Create or update a traveler review and recalculate tour rating atomically."""
+    """Create or update a traveler review (only after a COMPLETED booking for this tour)."""
 
     def post(self, request: HttpRequest, slug: str) -> HttpResponse:
         tour = get_object_or_404(Tour, slug=slug, is_active=True)
+        has_completed_trip = Booking.objects.filter(
+            user=request.user,
+            tour=tour,
+            status=Booking.Status.COMPLETED,
+        ).exists()
+        if not has_completed_trip:
+            messages.error(
+                request,
+                "Only travelers who have completed this tour can leave a review.",
+            )
+            return redirect("tours:detail", slug=tour.slug)
+
         try:
             rating = int(request.POST.get("rating", "5"))
         except (ValueError, TypeError):

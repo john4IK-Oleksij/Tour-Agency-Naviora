@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Travel Blog — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="catalog-section">
+    <div class="catalog-section__container">
+        <div class="catalog-section__header">
+            <div class="catalog-section__heading">
+                <h1 class="catalog-section__title">Travel Blog</h1>
+                <p class="catalog-section__subtitle">Guides, stories, and inspiration from our travel experts.</p>
+            </div>
+        </div>
+
+        {% if articles %}
+            <div class="catalog-section__grid">
+                {% for article in articles %}
+                    <article class="nv-tour-card">
+                        <div class="nv-tour-card__media">
+                            <a href="{% url 'blog:detail' article.slug %}" class="nv-tour-card__media-link">
+                                <img src="{{ article.display_image_url }}" alt="{{ article.title }}" class="nv-tour-card__img" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="nv-tour-card__body">
+                            <div class="nv-tour-card__meta">
+                                <span>{{ article.created_at|date:"M d, Y" }}</span>
+                            </div>
+                            <h2 class="nv-tour-card__title">
+                                <a href="{% url 'blog:detail' article.slug %}">{{ article.title }}</a>
+                            </h2>
+                            <p class="tour-detail__text">{{ article.excerpt|truncatewords:18 }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="catalog-section__empty">No articles published yet.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

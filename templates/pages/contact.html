@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — Naviora Travel{% endblock %}
+
+{% block content %}
+<section class="builder-section">
+    <div class="builder-section__container">
+        <div class="builder-section__header">
+            <h1 class="builder-section__title">Contact Us</h1>
+            <p class="builder-section__subtitle">Have questions about a tour or custom itinerary? Send us a message.</p>
+        </div>
+
+        <form method="post" class="builder-section__step">
+            {% csrf_token %}
+            <div class="builder-section__row">
+                <div class="builder-section__field">
+                    <label for="id_contact_name" class="builder-section__label">Your Name</label>
+                    <input type="text" id="id_contact_name" name="name" class="builder-section__input" required>
+                </div>
+                <div class="builder-section__field">
+                    <label for="id_contact_email" class="builder-section__label">Your Email</label>
+                    <input type="email" id="id_contact_email" name="email" class="builder-section__input" required>
+                </div>
+            </div>
+            <div class="builder-section__field">
+                <label for="id_contact_msg" class="builder-section__label">Message</label>
+                <textarea id="id_contact_msg" name="message" rows="4" class="builder-section__textarea" required></textarea>
+            </div>
+            <button type="submit" class="auth-split__submit">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

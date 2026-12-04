@@ -53,6 +53,9 @@
                                     <span>
                                         <strong>${{ b.total_price }}</strong> ·
                                         <a href="{% url 'bookings:voucher_pdf' b.public_id %}" class="auth-split__link">PDF Voucher</a>
+                                        {% if b.status == 'completed' and b.tour %}
+                                            · <a href="{% url 'tours:detail' b.tour.slug %}#add-review" class="auth-split__link">Rate this tour</a>
+                                        {% endif %}
                                     </span>
                                 </li>
                             {% endfor %}

@@ -51,3 +51,47 @@ class ProfileSettingsView(LoginRequiredMixin, View):
             messages.success(request, "Your profile settings have been updated.")
             return redirect("accounts:profile")
         return render(request, self.template_name, {"form": form}, status=400)
+
+
+class GDPRDeleteAccountView(LoginRequiredMixin, View):
+    """GDPR-compliant account deletion: anonymizes PII while preserving Booking history."""
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        import logging
+        import uuid
+
+        from django.contrib.auth import logout
+
+        from accounts.models import User
+
+        security_logger = logging.getLogger("django.security")
+        user = request.user
+        if not isinstance(user, User):
+            return redirect("home")
+
+        anon_token = uuid.uuid4().hex[:12]
+        original_id = user.pk
+        anon_username = f"deleted_{anon_token}"
+
+        user.username = anon_username
+        user.email = f"anonymized_{anon_token}@naviora.local"
+        user.first_name = ""
+        user.last_name = ""
+        user.phone = ""
+        user.avatar = None
+        user.is_subscribed = False
+        user.is_active = False
+        user.set_unusable_password()
+        user.save()
+
+        security_logger.info(
+            "GDPR deletion: user=%s anonymized to %s",
+            original_id,
+            anon_username,
+        )
+        logout(request)
+        messages.success(
+            request,
+            "Your profile has been permanently anonymized and deactivated under GDPR.",
+        )
+        return redirect("home")
