@@ -35,3 +35,10 @@ class InfrastructureSecurityTests(TestCase):
         self.assertTrue(settings.CSRF_COOKIE_HTTPONLY)
         self.assertEqual(settings.SESSION_COOKIE_SAMESITE, "Lax")
         self.assertEqual(settings.CSRF_COOKIE_SAMESITE, "Lax")
+
+
+    def test_openapi_schema_and_swagger_docs_return_ok(self) -> None:
+        schema_resp = self.client.get(reverse("api_schema"))
+        self.assertEqual(schema_resp.status_code, 200)
+        docs_resp = self.client.get(reverse("api_docs"))
+        self.assertEqual(docs_resp.status_code, 200)

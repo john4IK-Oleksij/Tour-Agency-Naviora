@@ -291,7 +291,7 @@ flowchart TD
   Сторінки `Blog List`, `Blog Detail`, `About us`, `Contact us`, `404` (за Figma). Реалізація GDPR-видалення акаунта з анонімізацією та збереженням фінансової історії.
 
 ### Блок 7: API-документація, Тестування та Продакшн
-- [ ] **Ітерація 19. OpenAPI/Swagger, Django Admin Dashboard та комплексні тести**
+- [x] **Ітерація 19. OpenAPI/Swagger, Django Admin Dashboard та комплексні тести**
   Документація `/api/v1/docs/` (`drf-spectacular`), кастомізація Django Admin (фільтри, дії, експорт/звіти), написання автотестів (RBAC, IDOR, Race Condition, калькулятор конструктора, GDPR, валідація).
 - [ ] **Ітерація 20. Фінальний аудит безпеки та деплой (Production Hardening)**
   Перевірка `ruff check .`, `python manage.py check --deploy`, аудит BEM SCSS (0 `!important`), перевірка змінних середовища, налаштування деплою (Railway / Render + PostgreSQL + Volume).

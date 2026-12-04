@@ -5,11 +5,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from blog.views import AboutView, ContactView
 from custom_tours.api import CustomTourEstimateAPIView
 from tours.api import TourSearchAPIView, WishlistToggleAPIView
 from tours.views import HomeView
+
+admin.site.site_header = "Naviora Travel — Admin Panel"
+admin.site.site_title = "Naviora Travel Admin"
+admin.site.index_title = "Travel Agency Operations"
 
 
 def health_check(request: HttpRequest) -> JsonResponse:
@@ -26,6 +31,12 @@ urlpatterns = [
     path("blog/", include("blog.urls")),
     path("about/", AboutView.as_view(), name="about"),
     path("contact/", ContactView.as_view(), name="contact"),
+    path("api/v1/schema/", SpectacularAPIView.as_view(), name="api_schema"),
+    path(
+        "api/v1/docs/",
+        SpectacularSwaggerView.as_view(url_name="api_schema"),
+        name="api_docs",
+    ),
     path("api/v1/tours/", TourSearchAPIView.as_view(), name="api_tour_search"),
     path(
         "api/v1/wishlist/toggle/",

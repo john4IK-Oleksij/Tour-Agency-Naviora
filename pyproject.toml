@@ -10,6 +10,7 @@ dependencies = [
     "django>=5.2.20",
     "django-environ>=0.14.0",
     "djangorestframework>=3.18.3",
+    "drf-spectacular>=0.30.0",
     "pillow>=13.0.0",
     "reportlab>=5.1.3",
 ]
