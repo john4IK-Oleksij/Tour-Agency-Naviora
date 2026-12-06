@@ -62,8 +62,8 @@ def _parse_database_url(url: str) -> dict[str, Any]:
 
 _load_env_file(BASE_DIR / ".env.local")
 
-# Zero Hardcoded Credentials: SECRET_KEY must be provided via environment.
-SECRET_KEY: str = _env_str("SECRET_KEY")
+# Zero Hardcoded Credentials: SECRET_KEY (or DJANGO_SECRET_KEY) must be provided via environment.
+SECRET_KEY: str = os.environ.get("SECRET_KEY") or _env_str("DJANGO_SECRET_KEY")
 
 # Production-safe default: DEBUG is False unless explicitly enabled locally.
 DEBUG: bool = _env_bool("DJANGO_DEBUG", default=False)
