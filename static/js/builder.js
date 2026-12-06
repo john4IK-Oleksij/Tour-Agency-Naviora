@@ -16,25 +16,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const csrfToken = form.querySelector('input[name="csrfmiddlewaretoken"]')?.value || "";
 
     // Default dates: tomorrow -> +4 days
-    const today = new Date();
-    const startDefault = new Date(today.getTime() + 86400000);
-    const endDefault = new Date(today.getTime() + 5 * 86400000);
-    const toISO = (d) => d.toISOString().split("T")[0];
+    const today = form.dataset.builderToday;
+    const addDays = (date, days) => {
+        const result = new Date(`${date}T00:00:00Z`);
+        result.setUTCDate(result.getUTCDate() + days);
+        return result.toISOString().slice(0, 10);
+    };
+    const startDefault = addDays(today, 1);
+    const endDefault = addDays(today, 5);
 
-    if (startInput && !startInput.value) {
-        startInput.min = toISO(today);
-        startInput.value = toISO(startDefault);
+    if (startInput) {
+        startInput.min = today;
+        if (!startInput.value) startInput.value = startDefault;
     }
-    if (endInput && !endInput.value) {
-        endInput.min = toISO(new Date(startDefault.getTime() + 86400000));
-        endInput.value = toISO(endDefault);
+    if (endInput) {
+        if (!endInput.value) endInput.value = endDefault;
+        if (startInput?.value) endInput.min = addDays(startInput.value, 1);
     }
 
     const syncEndDateFromStart = () => {
         if (!startInput?.value || !endInput) return;
-        const startDt = new Date(`${startInput.value}T00:00:00`);
-        if (Number.isNaN(startDt.getTime())) return;
-        const nextDayISO = toISO(new Date(startDt.getTime() + 86400000));
+        const nextDayISO = addDays(startInput.value, 1);
         endInput.min = nextDayISO;
         if (!endInput.value || endInput.value <= startInput.value) {
             endInput.value = nextDayISO;
@@ -51,23 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         refreshEstimate();
     });
-
-    const DEFAULT_ACTIVITIES = [
-        "Sightseeing",
-        "Beach",
-        "Museum",
-        "Photography",
-        "Food Tour",
-        "Hiking",
-    ];
-    const DEFAULT_AMENITIES = [
-        { id: "wifi", label: "Free WiFi 24/7" },
-        { id: "breakfast", label: "Breakfast Included" },
-        { id: "transfer", label: "Airport Transfer" },
-        { id: "guide", label: "Local Guide" },
-        { id: "hospital", label: "Near Hospital" },
-        { id: "atm", label: "ATM Nearby" },
-    ];
 
     const renderCheckPills = (container, name, items) => {
         if (!container) return;
@@ -96,13 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const filterGuidesByCountry = (guideSlugs) => {
         if (!guideSelect) return;
-        const allowed = Array.isArray(guideSlugs) && guideSlugs.length ? new Set(guideSlugs) : null;
+        const allowed = new Set(Array.isArray(guideSlugs) ? guideSlugs : []);
         [...guideSelect.options].forEach((opt) => {
             if (!opt.value) {
                 opt.hidden = false;
                 return;
             }
-            const visible = !allowed || allowed.has(opt.value);
+            const visible = allowed.has(opt.value);
             opt.hidden = !visible;
             if (!visible && guideSelect.value === opt.value) {
                 guideSelect.value = "";
@@ -110,36 +95,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    const syncGuideAvailability = () => {
-        if (!guideSelect || !amenitiesBox) return;
-        const guideCheckbox = [...amenitiesBox.querySelectorAll('input[name="amenities"]')].find((cb) => {
-            const val = (cb.value || "").toLowerCase();
-            const txt = (cb.parentElement?.textContent || "").toLowerCase();
-            return val.includes("guide") || txt.includes("guide");
-        });
-        if (guideCheckbox && !guideCheckbox.checked) {
-            guideSelect.value = "";
-            guideSelect.disabled = true;
-        } else {
-            guideSelect.disabled = false;
-        }
-    };
-
     const syncCityOptions = () => {
         const meta = citiesMeta[citySelect?.value];
-        const activities = meta && meta.activities && meta.activities.length ? meta.activities : DEFAULT_ACTIVITIES;
-        const rawAmenities = meta && meta.amenities && meta.amenities.length ? [...meta.amenities] : [...DEFAULT_AMENITIES];
-        const hasGuide = rawAmenities.some((item) => {
-            const txt = typeof item === "object" && item !== null ? `${item.id || ""} ${item.label || ""}` : String(item);
-            return txt.toLowerCase().includes("guide");
-        });
-        if (!hasGuide) {
-            rawAmenities.push({ id: "guide", label: "Local Guide" });
-        }
+        const activities = Array.isArray(meta?.activities) ? meta.activities : [];
+        const rawAmenities = Array.isArray(meta?.amenities) ? meta.amenities : [];
         renderCheckPills(activitiesBox, "activities", activities);
         renderCheckPills(amenitiesBox, "amenities", rawAmenities);
         filterGuidesByCountry(meta?.guide_slugs || []);
-        syncGuideAvailability();
     };
 
     const setEst = (attr, text) => {
@@ -147,8 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (el) el.textContent = text;
     };
 
+    let estimateRevision = 0;
     const refreshEstimate = async () => {
-        syncGuideAvailability();
+        const revision = ++estimateRevision;
+        for (const attr of ["nights", "accommodation", "transport", "activities", "amenities", "guide", "total"]) {
+            setEst(attr, "—");
+        }
         if (!citySelect?.value || !startInput?.value || !endInput?.value) return;
         const formData = new FormData(form);
         const payload = {
@@ -173,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify(payload),
             });
             const data = await resp.json();
+            if (revision !== estimateRevision) return;
             if (!resp.ok) {
                 if (statusEl) {
                     statusEl.textContent = data.detail || "Check dates and options.";
@@ -189,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setEst("guide", `$${data.guide_cost}`);
             setEst("total", `$${data.total_price}`);
         } catch {
+            if (revision !== estimateRevision) return;
             if (statusEl) {
                 statusEl.textContent = "Unable to calculate estimate right now.";
                 statusEl.hidden = false;
@@ -200,12 +168,19 @@ document.addEventListener("DOMContentLoaded", () => {
         syncCityOptions();
         refreshEstimate();
     });
-    startInput?.addEventListener("change", refreshEstimate);
-    endInput?.addEventListener("change", refreshEstimate);
     form.querySelectorAll("[data-builder-input]").forEach((el) =>
         el.addEventListener("change", refreshEstimate)
     );
 
     syncCityOptions();
+    for (const name of ["activities", "amenities"]) {
+        const node = document.getElementById(`builder-selected-${name}`);
+        const selected = node ? JSON.parse(node.textContent || "[]") : [];
+        if (Array.isArray(selected)) {
+            form.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+                input.checked = selected.includes(input.value);
+            });
+        }
+    }
     refreshEstimate();
 });

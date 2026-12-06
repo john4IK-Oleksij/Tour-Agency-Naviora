@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from django.db import IntegrityError
 from django.test import TestCase
+from django.utils import timezone
 
 from accounts.models import GuideProfile, User
 from custom_tours.models import CustomTourRequest
@@ -22,6 +23,8 @@ class CustomTourPricingTests(TestCase):
             name="Rome",
             slug="rome",
             price_per_night=Decimal("100.00"),
+            activities=["Museum", "Food Tour"],
+            amenities=["Wi-Fi"],
         )
         self.guide_user = User.objects.create_user(
             username="ct_guide",
@@ -34,6 +37,7 @@ class CustomTourPricingTests(TestCase):
             daily_rate=Decimal("120.00"),
             is_suspended=False,
         )
+        self.guide.countries.add(self.country)
 
     def test_estimate_api_calculates_exact_server_price(self) -> None:
         resp = self.client.post(
@@ -76,6 +80,56 @@ class CustomTourPricingTests(TestCase):
             content_type="application/json",
         )
         self.assertEqual(resp.status_code, 400)
+
+    def test_estimate_rejects_past_dates_and_unavailable_options(self) -> None:
+        from datetime import timedelta
+
+        today = timezone.localdate()
+        payload = {
+            "city_slug": "rome",
+            "start_date": str(today + timedelta(days=1)),
+            "end_date": str(today + timedelta(days=2)),
+            "adults": 1,
+        }
+        for update in (
+            {"start_date": str(today - timedelta(days=1))},
+            {"activities": ["Unknown"]},
+            {"activities": ["Museum", "Museum"]},
+            {"amenities": ["Unknown"]},
+        ):
+            with self.subTest(update=update):
+                resp = self.client.post(
+                    "/api/v1/custom-tours/estimate/",
+                    {**payload, **update},
+                    content_type="application/json",
+                )
+                self.assertEqual(resp.status_code, 400)
+
+    def test_invalid_builder_preserves_selections_and_reports_missing_guide(self) -> None:
+        from datetime import timedelta
+
+        payload = {
+            "city_slug": "rome",
+            "start_date": str(timezone.localdate() + timedelta(days=1)),
+            "end_date": str(timezone.localdate() + timedelta(days=2)),
+            "adults": "1",
+            "children": "0",
+            "transport": "train",
+            "activities": ["Museum"],
+            "amenities": ["Wi-Fi"],
+            "guide_slug": "missing-guide",
+            "notes": "Keep these notes",
+        }
+        response = self.client.post("/build-tour/", payload)
+        self.assertContains(response, "selected guide is not available", status_code=400)
+        self.assertEqual(response.context["selected_activities"], ["Museum"])
+        self.assertEqual(response.context["selected_amenities"], ["Wi-Fi"])
+        self.assertContains(response, "Keep these notes", status_code=400)
+        response = self.client.post(
+            "/api/v1/custom-tours/estimate/", payload, content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(CustomTourRequest.objects.count(), 0)
 
     def test_db_constraint_rejects_end_date_before_start_date(self) -> None:
         with self.assertRaises(IntegrityError):

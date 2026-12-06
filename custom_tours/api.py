@@ -1,9 +1,8 @@
 """DRF API endpoint for live server-side Custom Tour price estimation."""
 
-from typing import ClassVar
+from typing import ClassVar, cast
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
@@ -12,7 +11,10 @@ from rest_framework.views import APIView
 
 from accounts.models import GuideProfile
 from custom_tours.pricing import calculate_custom_tour_price
-from custom_tours.serializers import CustomTourEstimateSerializer
+from custom_tours.serializers import (
+    CustomTourEstimateData,
+    CustomTourEstimateSerializer,
+)
 from locations.models import City
 
 
@@ -24,13 +26,17 @@ class CustomTourEstimateAPIView(APIView):
     def post(self, request: Request) -> Response:
         serializer = CustomTourEstimateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        data = serializer.validated_data
+        data = cast(CustomTourEstimateData, serializer.validated_data)
 
-        city = get_object_or_404(City, slug=data["city_slug"])
+        city = City.objects.filter(slug=data["city_slug"]).first()
+        if city is None:
+            return Response({"detail": "The selected destination is not available."}, status=400)
         guide: GuideProfile | None = None
         guide_slug = data.get("guide_slug")
         if guide_slug:
-            guide = get_object_or_404(GuideProfile, slug=guide_slug)
+            guide = GuideProfile.objects.filter(slug=guide_slug).first()
+            if guide is None:
+                return Response({"detail": "The selected guide is not available."}, status=400)
 
         try:
             breakdown = calculate_custom_tour_price(
@@ -40,8 +46,8 @@ class CustomTourEstimateAPIView(APIView):
                 adults=data["adults"],
                 children=data["children"],
                 transport=data["transport"],
-                activities_count=len(data.get("activities") or []),
-                amenities_count=len(data.get("amenities") or []),
+                activities=data.get("activities") or [],
+                amenities=data.get("amenities") or [],
                 guide=guide,
             )
         except DjangoValidationError as exc:

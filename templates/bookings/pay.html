@@ -1,49 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}Payment — Naviora Travel{% endblock %}
+{% block title %}Demo confirmation — Naviora Travel{% endblock %}
 
 {% block content %}
 <section class="builder-section">
     <div class="builder-section__container">
         <div class="builder-section__header">
-            <h1 class="builder-section__title">Confirm &amp; Pay</h1>
-            <p class="builder-section__subtitle">Booking Reference: <strong>{{ booking.public_id }}</strong></p>
+            <h1 class="builder-section__title">Confirm demo reservation</h1>
+            <p class="builder-section__subtitle">This is a simulation. The trip is fictional and no payment is taken.</p>
+            <p class="builder-section__subtitle">Reservation expires: {{ booking.reservation_expires_at }}</p>
         </div>
-        {% include "bookings/_steps.html" with step=2 %}
-
         <form method="post" class="builder-section__layout">
             {% csrf_token %}
-            <div class="builder-section__steps">
-                <div class="builder-section__step">
-                    <h2 class="builder-section__step-title">Payment Method: {{ booking.get_payment_method_display }}</h2>
-                    <div class="builder-section__row">
-                        <div class="builder-section__field">
-                            <label for="id_card_holder" class="builder-section__label">Cardholder / Payer Name</label>
-                            <input type="text" id="id_card_holder" name="card_holder" value="{{ booking.traveler_name }}" class="builder-section__input" required>
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_card_ref" class="builder-section__label">Card / Account Reference (Demo Gateway)</label>
-                            <input type="text" id="id_card_ref" name="card_ref" placeholder="4242 •••• •••• 4242" class="builder-section__input" required>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <aside class="builder-section__summary">
-                <h2 class="builder-section__summary-title">Order Summary</h2>
-                <div class="builder-section__summary-row">
-                    <span>Tour</span>
-                    <strong>{{ booking.tour.title }}</strong>
-                </div>
-                <div class="builder-section__summary-row">
-                    <span>Travelers</span>
-                    <strong>{{ booking.total_guests }}</strong>
-                </div>
-                <div class="builder-section__summary-total">
-                    <span>Amount Due</span>
-                    <span class="builder-section__total-price">${{ booking.total_price }}</span>
-                </div>
-                <button type="submit" class="auth-split__submit">Pay ${{ booking.total_price }}</button>
+                <h2 class="builder-section__summary-title">{{ booking.tour.title }}</h2>
+                <div class="builder-section__summary-row"><span>Travelers</span><strong>{{ booking.total_guests }}</strong></div>
+                <div class="builder-section__summary-total"><span>Demo total</span><span class="builder-section__total-price">${{ booking.total_price }}</span></div>
+                <button type="submit" class="auth-split__submit">Confirm simulation</button>
             </aside>
         </form>
     </div>

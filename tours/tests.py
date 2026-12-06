@@ -156,6 +156,12 @@ class TourSearchAPITests(TestCase):
         )
         TourCity.objects.create(tour=self.tour, city=self.paris, order=1)
 
+    def test_search_rejects_non_finite_or_excessive_price(self) -> None:
+        for value in ("NaN", "Infinity", "999999999999999"):
+            with self.subTest(value=value):
+                response = self.client.get("/api/v1/tours/", {"max_price": value})
+                self.assertEqual(response.status_code, 400)
+
     def test_search_by_city_and_budget(self) -> None:
         resp = self.client.get(
             "/api/v1/tours/",

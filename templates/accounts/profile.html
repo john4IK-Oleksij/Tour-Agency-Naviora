@@ -94,12 +94,14 @@
                             {% for b in bookings %}
                                 <li class="tour-detail__summary-row">
                                     <span>
-                                        <strong>{{ b.tour.title|default:"Custom Tour" }}</strong> — {{ b.start_date }} ({{ b.total_guests }} guests)
+                                        <a href="{% url 'bookings:detail' b.public_id %}" class="auth-split__link"><strong>{{ b.tour.title|default:"Custom Tour" }}</strong></a> — {{ b.start_date }} ({{ b.total_guests }} guests)
                                         · {{ b.get_status_display }} / {{ b.get_payment_status_display }}
                                     </span>
                                     <span>
                                         <strong>${{ b.total_price }}</strong> ·
-                                        <a href="{% url 'bookings:voucher_pdf' b.public_id %}" class="auth-split__link">PDF Voucher</a>
+                                        {% if not b.requires_legacy_review and b.status == 'demo_confirmed' or not b.requires_legacy_review and b.status == 'demo_completed' %}
+                                            <a href="{% url 'bookings:voucher_pdf' b.public_id %}" class="auth-split__link">Demo voucher</a>
+                                        {% endif %}
                                         {% if b.status == 'completed' and b.tour %}
                                             · <a href="{% url 'tours:detail' b.tour.slug %}#add-review" class="auth-split__link">Rate this tour</a>
                                         {% endif %}

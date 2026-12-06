@@ -6,7 +6,8 @@
 <section class="auth-section">
     <div class="auth-section__container">
         <div class="auth-card">
-            <h1 class="auth-card__title">Booking Confirmed</h1>
+            <h1 class="auth-card__title">Demo reservation</h1>
+            <p class="auth-card__subtitle">This trip is fictional. No payment has been taken.</p>
             <p class="auth-card__subtitle">Reference: <strong>{{ booking.public_id }}</strong></p>
 
             <div class="builder-section__summary-row">
@@ -25,14 +26,23 @@
                 <span>Status</span>
                 <strong>{{ booking.get_status_display }} / {{ booking.get_payment_status_display }}</strong>
             </div>
+            {% if not booking.requires_legacy_review and booking.status == 'pending' or not booking.requires_legacy_review and booking.status == 'demo_confirmed' %}
+                <p>Reservation expires: {{ booking.reservation_expires_at }}</p>
+            {% endif %}
             <div class="builder-section__summary-total">
                 <span>Total Price</span>
                 <span class="builder-section__total-price">${{ booking.total_price }}</span>
             </div>
 
-            <div class="auth-split__form">
-                <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--signup auth-split__submit">Download PDF Voucher</a>
-            </div>
+            {% if not booking.requires_legacy_review and booking.status == 'pending' or not booking.requires_legacy_review and booking.status == 'demo_confirmed' %}
+                {% if booking.status == 'pending' %}
+                    <a href="{% url 'bookings:pay' booking.public_id %}" class="auth-split__link">Confirm demo reservation</a>
+                {% endif %}
+                <form method="post" action="{% url 'bookings:cancel' booking.public_id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--signup auth-split__submit">Cancel demo reservation</button>
+                </form>
+            {% endif %}
 
             <p class="auth-split__footer">
                 <a href="{% url 'tours:list' %}" class="auth-split__link">Back to Tours</a>

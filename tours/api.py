@@ -59,7 +59,7 @@ class TourSearchAPIView(ListAPIView):
         if max_price_raw:
             try:
                 max_price = Decimal(max_price_raw)
-                if max_price <= 0:
+                if not max_price.is_finite() or max_price <= 0 or max_price > Decimal("99999999.99"):
                     raise InvalidOperation
             except InvalidOperation as exc:
                 raise ValidationError(

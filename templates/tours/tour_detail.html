@@ -238,7 +238,7 @@
                         {% if tour.old_price %}
                             <span class="aside-price__old">${{ tour.old_price|floatformat:0 }}</span>
                         {% endif %}
-                        <span class="aside-price__current" data-aside-unit-price="{{ tour.price }}">${{ tour.price|floatformat:0 }}</span>
+                        <span class="aside-price__current" data-aside-unit-price="{{ tour.price }}">${{ tour.price|floatformat:2 }}</span>
                         <span class="aside-price__per">/person</span>
                     </div>
                     <div class="aside-price__rating">
@@ -253,13 +253,13 @@
                     <div class="aside-summary aside-summary--single">
                         <div class="aside-summary__cell">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            <span class="aside-summary__val">Guests <strong data-aside-guests-display>2</strong></span>
+                            <span class="aside-summary__val">Guests <strong data-aside-guests-display>1</strong></span>
                         </div>
                         <div class="aside-summary__guests">
                             <button type="button" class="aside-summary__gbtn" data-aside-guest-dec aria-label="Decrease guests">−</button>
                             <button type="button" class="aside-summary__gbtn" data-aside-guest-inc aria-label="Increase guests">+</button>
                         </div>
-                        <input type="hidden" name="guests" value="2" data-aside-guests-input data-max-guests="{{ tour.max_guests }}">
+                        <input type="hidden" name="guests" value="1" data-aside-guests-input data-max-guests="{{ tour.max_guests }}">
                     </div>
 
                     <div class="aside-form__group">
@@ -273,34 +273,19 @@
                     </div>
 
                     <div class="aside-form__group">
-                        <label class="aside-form__label" for="aside-activity">ACTIVITY</label>
-                        <select id="aside-activity" name="transport" class="aside-form__input">
-                            <option value="plane" {% if tour.transport == 'plane' %}selected{% endif %}>Airplane</option>
-                            <option value="car" {% if tour.transport == 'car' %}selected{% endif %}>Car</option>
-                            <option value="train" {% if tour.transport == 'train' %}selected{% endif %}>Train</option>
-                            <option value="bus" {% if tour.transport == 'bus' %}selected{% endif %}>Bus</option>
-                            <option value="ship" {% if tour.transport == 'ship' %}selected{% endif %}>Ship</option>
-                        </select>
-                    </div>
-
-                    <div class="aside-form__group">
                         <label class="aside-form__label" for="aside-promo">PROMO CODE</label>
                         <input id="aside-promo" type="text" name="promo_code" class="aside-form__input" placeholder="e.g. NAVIORA10" data-aside-promo>
                         <span class="aside-form__promo-msg" data-aside-promo-msg></span>
                     </div>
 
                     <div class="aside-form__group">
-                        <label class="aside-form__label">TOTAL NIGHT</label>
-                        <div class="aside-form__counter">
-                            <button type="button" class="aside-form__step" data-aside-night-dec aria-label="Decrease nights">−</button>
-                            <input type="number" name="nights" value="{{ tour.duration_nights|default:2 }}" min="1" max="30" class="aside-form__qty" data-aside-nights readonly>
-                            <button type="button" class="aside-form__step" data-aside-night-inc aria-label="Increase nights">+</button>
-                        </div>
+                        <span class="aside-form__label">NIGHTS: {{ tour.duration_nights }}</span>
+                        <input type="hidden" value="{{ tour.duration_nights }}" data-aside-nights>
                     </div>
 
                     <div class="aside-form__total-row">
                         <span class="aside-form__total-label">Total</span>
-                        <strong class="aside-form__total-val" data-aside-total>${{ tour.price|floatformat:0 }}</strong>
+                        <strong class="aside-form__total-val">Calculated at checkout</strong>
                     </div>
 
                     <div class="aside-form__book-wrap">

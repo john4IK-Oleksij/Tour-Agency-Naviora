@@ -251,3 +251,13 @@ DEFAULT_FROM_EMAIL: str = _env_str(
     "DEFAULT_FROM_EMAIL",
     default="Naviora Travel <noreply@naviora.local>",
 )
+EMAIL_HOST = _env_str("EMAIL_HOST", default="localhost")
+EMAIL_PORT = int(_env_str("EMAIL_PORT", default="25"))
+EMAIL_HOST_USER = _env_str("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = _env_str("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS")
+EMAIL_USE_SSL = _env_bool("EMAIL_USE_SSL")
+EMAIL_TIMEOUT = 10
+DEMO_VOUCHER_EMAIL_ENABLED = _env_bool("DEMO_VOUCHER_EMAIL_ENABLED")
+DEMO_VOUCHER_EMAIL_ALLOWLIST = _env_list("DEMO_VOUCHER_EMAIL_ALLOWLIST")
+CONTACT_NOTIFICATION_EMAIL = _env_str("CONTACT_NOTIFICATION_EMAIL", default="")

@@ -9,7 +9,13 @@
         <div class="complete-card">
             <div class="complete-card__body">
                 <span class="home-sec__eyebrow">Thank you!</span>
-                <h1 class="complete-card__title">Your order has been received</h1>
+                <h1 class="complete-card__title">{% if booking.status == 'demo_completed' %}Demo reservation completed{% else %}Demo reservation confirmed{% endif %}</h1>
+                <p class="complete-card__tour">This trip is fictional. No payment has been taken.</p>
+                {% if booking.status == 'demo_completed' %}
+                    <p class="complete-card__tour">The demo reservation has ended and its places have been released.</p>
+                {% else %}
+                    <p class="complete-card__tour">Reservation expires: {{ booking.reservation_expires_at }}</p>
+                {% endif %}
                 <p class="complete-card__tour">{{ booking.tour.title|default:"Custom Tour" }}</p>
 
                 <div class="complete-card__meta">
@@ -32,15 +38,24 @@
                 </div>
 
                 <div class="builder-section__summary-total">
-                    <span>Total Paid</span>
-                    <span class="builder-section__total-price">${{ booking.total_price|floatformat:0 }}</span>
+                    <span>Demo total</span>
+                    <span class="builder-section__total-price">${{ booking.total_price }}</span>
                 </div>
 
                 <div class="complete-card__actions">
                     <a href="{% url 'accounts:profile' %}" class="btn btn--login">Your trip</a>
-                    <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--login">PDF Voucher</a>
+                    <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--login">Download demo voucher</a>
                     <a href="{% url 'bookings:messages' %}?booking={{ booking.public_id }}" class="btn btn--signup">Chat with your tour guide</a>
                 </div>
+                {% if voucher_email %}
+                    <p>Email: {{ voucher_email.get_status_display }}{% if voucher_email.status == 'accepted' %} (accepted by the provider; delivery is not guaranteed){% endif %}.</p>
+                    {% if voucher_email.status == 'failed' and booking.user_id == user.id %}
+                        <form method="post" action="{% url 'bookings:email_retry' booking.public_id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--login">Retry email</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
             </div>
 
             {% if booking.tour %}

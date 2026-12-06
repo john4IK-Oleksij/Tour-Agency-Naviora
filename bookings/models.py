@@ -5,9 +5,10 @@ from decimal import Decimal
 from typing import ClassVar
 
 from django.conf import settings
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.db.models.functions import Lower, Trim
 
 from accounts.models import GuideProfile
 from accounts.validators import phone_validator
@@ -32,6 +33,7 @@ class Booking(models.Model):
         UNPAID = "unpaid", "Unpaid"
         PAID = "paid", "Paid"
         REFUNDED = "refunded", "Refunded"
+        SIMULATED = "simulated", "Simulated"
 
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
@@ -39,6 +41,9 @@ class Booking(models.Model):
         IN_PROGRESS = "in_progress", "In Progress"
         COMPLETED = "completed", "Completed"
         CANCELED = "canceled", "Canceled"
+        DEMO_CONFIRMED = "demo_confirmed", "Demo Confirmed"
+        DEMO_COMPLETED = "demo_completed", "Demo Completed"
+        EXPIRED = "expired", "Expired"
 
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     user = models.ForeignKey(
@@ -106,6 +111,21 @@ class Booking(models.Model):
         decimal_places=2,
         validators=[MinValueValidator(Decimal("0.01"))],
     )
+    unit_price_snapshot = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True
+    )
+    subtotal_snapshot = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True
+    )
+    promo_code_snapshot = models.CharField(max_length=32, null=True, blank=True)
+    discount_percent_snapshot = models.PositiveSmallIntegerField(null=True, blank=True)
+    discount_amount_snapshot = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True
+    )
+    idempotency_key = models.UUIDField(unique=True, null=True, blank=True)
+    reservation_expires_at = models.DateTimeField(null=True, blank=True)
+    reservation_released_at = models.DateTimeField(null=True, blank=True)
+    requires_legacy_review = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -150,16 +170,56 @@ class BookingMessage(models.Model):
         return f"Message by {self.sender} on {self.booking.public_id}"
 
 
+class VoucherEmail(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        SENDING = "sending", "Sending"
+        ACCEPTED = "accepted", "Accepted for delivery"
+        FAILED = "failed", "Failed"
+
+    booking = models.OneToOneField(Booking, on_delete=models.CASCADE, related_name="voucher_email")
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    manual_retries = models.PositiveSmallIntegerField(default=0)
+    next_attempt_at = models.DateTimeField()
+    claimed_at = models.DateTimeField(null=True, blank=True)
+    claim_token = models.UUIDField(null=True, blank=True)
+    last_error = models.CharField(max_length=64, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class VoucherEmailRateLimit(models.Model):
+    recipient_hash = models.CharField(max_length=64, unique=True)
+    window_started_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+
+
 class PromoCode(models.Model):
     """Discount promo code validated server-side during booking."""
 
     code = models.CharField(max_length=32, unique=True)
-    discount_percent = models.PositiveSmallIntegerField(default=10)
+    discount_percent = models.PositiveSmallIntegerField(
+        default=10, validators=[MinValueValidator(1), MaxValueValidator(99)]
+    )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["code"]
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.CheckConstraint(
+                condition=Q(discount_percent__gte=1) & Q(discount_percent__lte=99),
+                name="promo_discount_percent_1_to_99",
+            ),
+            models.CheckConstraint(
+                condition=Q(code=Trim("code")) & ~Q(code=""),
+                name="promo_code_nonempty_trimmed",
+            ),
+            models.UniqueConstraint(
+                Lower(Trim("code")),
+                name="promo_code_normalized_unique",
+            ),
+        ]
 
     def __str__(self) -> str:
         return f"{self.code} (-{self.discount_percent}%)"

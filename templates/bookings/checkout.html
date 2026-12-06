@@ -1,88 +1,56 @@
 {% extends "base.html" %}
 
-{% block title %}Checkout — {{ tour.title }} — Naviora Travel{% endblock %}
+{% block title %}Demo checkout — {{ tour.title }} — Naviora Travel{% endblock %}
 
 {% block content %}
 <section class="builder-section">
     <div class="builder-section__container">
         <div class="builder-section__header">
-            <h1 class="builder-section__title">Confirm &amp; Pay</h1>
+            <h1 class="builder-section__title">Demo reservation</h1>
             <p class="builder-section__subtitle">{{ tour.title }} — {{ tour.country.name }}</p>
+            <p class="builder-section__subtitle">Demo only: trips are fictional and no payment is taken.</p>
         </div>
-        {% include "bookings/_steps.html" with step=1 %}
-
         <form method="post" class="builder-section__layout">
             {% csrf_token %}
+            {{ form.idempotency_key }}
+            {{ form.quote_token }}
             <div class="builder-section__steps">
-                <div class="builder-section__step">
-                    <h2 class="builder-section__step-title">1. Trip Details</h2>
-                    <div class="builder-section__row">
+                {{ form.non_field_errors }}
+                {{ form.idempotency_key.errors }}
+                {{ form.quote_token.errors }}
+                {% for field in form.visible_fields %}
+                    {% if field.name == "guide_slug" %}
                         <div class="builder-section__field">
-                            <label for="id_start_date" class="builder-section__label">Start Date</label>
-                            <input type="date" id="id_start_date" name="start_date" value="{{ request.GET.start_date|default:'' }}" class="builder-section__input" required>
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_adults" class="builder-section__label">Adults</label>
-                            <input type="number" id="id_adults" name="adults" value="{{ request.GET.guests|default:'1' }}" min="1" max="{{ tour.available_slots }}" class="builder-section__input" required>
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_children" class="builder-section__label">Children</label>
-                            <input type="number" id="id_children" name="children" value="0" min="0" max="{{ tour.available_slots }}" class="builder-section__input">
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_guide_slug" class="builder-section__label">Preferred Guide (optional)</label>
-                            <select id="id_guide_slug" name="guide_slug" class="builder-section__input">
-                                <option value="">Standard tour guide</option>
-                                {% for g in guides %}
-                                    <option value="{{ g.slug }}">{{ g.user.get_full_name|default:g.user.username }} (★ {{ g.rating }})</option>
+                            <label for="{{ field.id_for_label }}" class="builder-section__label">Preferred guide (optional)</label>
+                            <select name="guide_slug" id="{{ field.id_for_label }}" class="builder-section__input">
+                                <option value="">No guide selected</option>
+                                {% for guide in guides %}
+                                    <option value="{{ guide.slug }}" {% if field.value == guide.slug %}selected{% endif %}>{{ guide.user.get_full_name|default:guide.user.username }}</option>
                                 {% endfor %}
                             </select>
+                            {{ field.errors }}
                         </div>
-                    </div>
-                </div>
-
-                <div class="builder-section__step">
-                    <h2 class="builder-section__step-title">2. Traveler Contact &amp; Payment</h2>
-                    <div class="builder-section__row">
+                    {% else %}
                         <div class="builder-section__field">
-                            <label for="id_traveler_name" class="builder-section__label">Full Name</label>
-                            <input type="text" id="id_traveler_name" name="traveler_name" value="{{ user.get_full_name|default:user.username }}" class="builder-section__input" required>
+                            <label for="{{ field.id_for_label }}" class="builder-section__label">{{ field.label }}</label>
+                            {{ field }}
+                            {{ field.errors }}
                         </div>
-                        <div class="builder-section__field">
-                            <label for="id_traveler_email" class="builder-section__label">Email</label>
-                            <input type="email" id="id_traveler_email" name="traveler_email" value="{{ user.email }}" class="builder-section__input" required>
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_traveler_phone" class="builder-section__label">Phone</label>
-                            <input type="text" id="id_traveler_phone" name="traveler_phone" value="{{ user.phone }}" class="builder-section__input">
-                        </div>
-                        <div class="builder-section__field">
-                            <label for="id_payment_method" class="builder-section__label">Payment Method</label>
-                            <select id="id_payment_method" name="payment_method" class="builder-section__input">
-                                {% for value, label in payment_methods %}
-                                    <option value="{{ value }}">{{ label }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                    </div>
-                </div>
+                    {% endif %}
+                {% endfor %}
             </div>
-
             <aside class="builder-section__summary">
-                <h2 class="builder-section__summary-title">Booking Summary</h2>
-                <div class="builder-section__summary-row">
-                    <span>Tour</span>
-                    <strong>{{ tour.title }}</strong>
-                </div>
-                <div class="builder-section__summary-row">
-                    <span>Price per traveler</span>
-                    <strong>${{ tour.price }}</strong>
-                </div>
-                <div class="builder-section__summary-row">
-                    <span>Available slots</span>
-                    <strong>{{ tour.available_slots }}</strong>
-                </div>
-                <button type="submit" class="auth-split__submit">Confirm Booking</button>
+                <h2 class="builder-section__summary-title">Demo quote</h2>
+                {% if quote %}
+                    <div class="builder-section__summary-row"><span>Price per traveler</span><strong>${{ quote.unit_price }}</strong></div>
+                    <div class="builder-section__summary-row"><span>Travelers</span><strong>{{ quote.guests }}</strong></div>
+                    <div class="builder-section__summary-row"><span>Subtotal</span><strong>${{ quote.subtotal }}</strong></div>
+                    <div class="builder-section__summary-row"><span>Discount ({{ quote.discount_percent }}%)</span><strong>−${{ quote.discount_amount }}</strong></div>
+                    <div class="builder-section__summary-total"><span>Demo total</span><span class="builder-section__total-price">${{ quote.total }}</span></div>
+                {% else %}
+                    <p class="builder-section__text">Correct the fields to review the current quote.</p>
+                {% endif %}
+                <button type="submit" class="auth-split__submit">Review / reserve demo tour</button>
             </aside>
         </form>
     </div>

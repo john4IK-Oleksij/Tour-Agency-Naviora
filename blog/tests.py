@@ -1,9 +1,14 @@
 """Tests for Blog, About, Contact, and GDPR account deletion."""
 
-from django.test import TestCase
+from smtplib import SMTPServerDisconnected
+from unittest.mock import patch
+
+from django.core import mail
+from django.db import DatabaseError
+from django.test import TestCase, override_settings
 
 from accounts.models import User
-from blog.models import Article
+from blog.models import Article, ContactInquiry
 
 
 class BlogAndInfoPagesTests(TestCase):
@@ -39,3 +44,41 @@ class BlogAndInfoPagesTests(TestCase):
         self.assertTrue(user.email.endswith("@naviora.local"))
         self.assertEqual(user.phone, "")
         self.assertFalse(user.has_usable_password())
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        CONTACT_NOTIFICATION_EMAIL="manager@example.com",
+    )
+    def test_contact_saved_and_manager_notified(self) -> None:
+        response = self.client.post("/contact/", {
+            "name": "Visitor", "email": "visitor@example.com", "message": "Hello"
+        }, follow=True)
+        self.assertContains(response, "Your message was saved.")
+        self.assertEqual(ContactInquiry.objects.get().message, "Hello")
+        self.assertEqual(mail.outbox[0].to, ["manager@example.com"])
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        CONTACT_NOTIFICATION_EMAIL="manager@example.com",
+    )
+    def test_contact_survives_mail_failure_and_invalid_input_is_preserved(self) -> None:
+        with patch("blog.views.EmailMessage.send", side_effect=SMTPServerDisconnected):
+            response = self.client.post("/contact/", {
+                "name": "Visitor", "email": "visitor@example.com", "message": "Hello"
+            }, follow=True)
+        self.assertContains(response, "message was saved, but notification is unavailable")
+        self.assertEqual(ContactInquiry.objects.count(), 1)
+        response = self.client.post("/contact/", {
+            "name": "Visitor", "email": "invalid", "message": "Keep this"
+        })
+        self.assertContains(response, "Enter a valid email address", status_code=400)
+        self.assertContains(response, "Keep this", status_code=400)
+        self.assertEqual(ContactInquiry.objects.count(), 1)
+
+    def test_contact_database_failure_does_not_claim_success(self) -> None:
+        with patch("blog.forms.ContactForm.save", side_effect=DatabaseError("test")):
+            response = self.client.post("/contact/", {
+                "name": "Visitor", "email": "visitor@example.com", "message": "Hello"
+            })
+        self.assertContains(response, "could not be saved", status_code=503)
+        self.assertEqual(ContactInquiry.objects.count(), 0)

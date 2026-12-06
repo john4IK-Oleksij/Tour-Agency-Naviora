@@ -5,6 +5,8 @@
 
 {% block content %}
 {{ cities_meta|json_script:"builder-cities-meta" }}
+{{ selected_activities|default_if_none:""|json_script:"builder-selected-activities" }}
+{{ selected_amenities|default_if_none:""|json_script:"builder-selected-amenities" }}
 
 <section class="builder-section">
     <div class="builder-section__container">
@@ -13,7 +15,7 @@
             <p class="builder-section__subtitle">Choose your destination, dates, activities, and local guide — get an instant server-verified estimate.</p>
         </div>
 
-        <form method="post" class="builder-section__layout" data-builder-form>
+        <form method="post" class="builder-section__layout" data-builder-form data-builder-today="{{ today }}">
             {% csrf_token %}
             <div class="builder-section__steps">
                 <div class="builder-section__step">
@@ -24,7 +26,7 @@
                             <select id="id_city_slug" name="city_slug" class="builder-section__input" required data-builder-city>
                                 <option value="" selected disabled>Select destination city...</option>
                                 {% for city in cities %}
-                                    <option value="{{ city.slug }}">{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night|floatformat:0 }}/night)</option>
+                                    <option value="{{ city.slug }}" {% if form_data.city_slug == city.slug %}selected{% endif %}>{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night|floatformat:0 }}/night)</option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -33,7 +35,7 @@
                             <select id="id_transport" name="transport" class="builder-section__input" required data-builder-input>
                                 <option value="" selected disabled>Select transport...</option>
                                 {% for value, label in transports %}
-                                    <option value="{{ value }}">{{ label }}</option>
+                                    <option value="{{ value }}" {% if form_data.transport == value %}selected{% endif %}>{{ label }}</option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -45,19 +47,19 @@
                     <div class="builder-section__row">
                         <div class="builder-section__field">
                             <label for="id_start_date" class="builder-section__label">Start Date</label>
-                            <input type="date" id="id_start_date" name="start_date" class="builder-section__input" required data-builder-start>
+                            <input type="date" id="id_start_date" name="start_date" value="{{ form_data.start_date|default:'' }}" class="builder-section__input" required data-builder-start>
                         </div>
                         <div class="builder-section__field">
                             <label for="id_end_date" class="builder-section__label">End Date</label>
-                            <input type="date" id="id_end_date" name="end_date" class="builder-section__input" required data-builder-end>
+                            <input type="date" id="id_end_date" name="end_date" value="{{ form_data.end_date|default:'' }}" class="builder-section__input" required data-builder-end>
                         </div>
                         <div class="builder-section__field">
                             <label for="id_adults" class="builder-section__label">Adults</label>
-                            <input type="number" id="id_adults" name="adults" value="1" min="1" max="30" class="builder-section__input" required data-builder-input>
+                            <input type="number" id="id_adults" name="adults" value="{{ form_data.adults|default:'1' }}" min="1" max="30" class="builder-section__input" required data-builder-input>
                         </div>
                         <div class="builder-section__field">
                             <label for="id_children" class="builder-section__label">Children</label>
-                            <input type="number" id="id_children" name="children" value="0" min="0" max="20" class="builder-section__input" data-builder-input>
+                            <input type="number" id="id_children" name="children" value="{{ form_data.children|default:'0' }}" min="0" max="20" class="builder-section__input" data-builder-input>
                         </div>
                     </div>
                 </div>
@@ -81,13 +83,13 @@
                         <select id="id_guide_slug" name="guide_slug" class="builder-section__input" data-builder-input>
                             <option value="">No guide selected</option>
                             {% for guide in guides %}
-                                <option value="{{ guide.slug }}">{{ guide.user.get_full_name|default:guide.user.username }} — ${{ guide.daily_rate|floatformat:0 }}/day (★ {{ guide.rating }})</option>
+                                <option value="{{ guide.slug }}" {% if form_data.guide_slug == guide.slug %}selected{% endif %}>{{ guide.user.get_full_name|default:guide.user.username }} — ${{ guide.daily_rate|floatformat:0 }}/day (★ {{ guide.rating }})</option>
                             {% endfor %}
                         </select>
                     </div>
                     <div class="builder-section__field">
                         <label for="id_notes" class="builder-section__label">Special Requests</label>
-                        <textarea id="id_notes" name="notes" rows="3" class="builder-section__textarea" placeholder="Hotel preferences, dietary notes, pace of travel..."></textarea>
+                        <textarea id="id_notes" name="notes" rows="3" maxlength="2000" class="builder-section__textarea" placeholder="Hotel preferences, dietary notes, pace of travel...">{{ form_data.notes|default:'' }}</textarea>
                     </div>
                 </div>
             </div>
