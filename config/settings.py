@@ -155,7 +155,7 @@ STATICFILES_DIRS: list[Path] = [BASE_DIR / "static"]
 STATIC_ROOT: Path = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
-_media_root_raw: str = env.str("MEDIA_ROOT", default=str(BASE_DIR / "media"))  # type: ignore[assignment]
+_media_root_raw: str = _env_str("MEDIA_ROOT", default=str(BASE_DIR / "media"))
 _media_root_path = Path(_media_root_raw)
 MEDIA_ROOT: Path = (
     _media_root_path if _media_root_path.is_absolute() else BASE_DIR / _media_root_path
