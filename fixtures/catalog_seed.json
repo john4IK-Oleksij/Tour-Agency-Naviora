@@ -1,0 +1,6217 @@
+[
+{
+  "model": "locations.continent",
+  "pk": 1,
+  "fields": {
+    "name": "Europe",
+    "slug": "europe",
+    "description": "Historic cities, culture and architecture."
+  }
+},
+{
+  "model": "locations.continent",
+  "pk": 2,
+  "fields": {
+    "name": "Africa",
+    "slug": "africa",
+    "description": "Wildlife, deserts, beaches and diverse cultures."
+  }
+},
+{
+  "model": "locations.continent",
+  "pk": 3,
+  "fields": {
+    "name": "Asia",
+    "slug": "asia",
+    "description": "Ancient cultures, modern cities, tropical beaches and diverse landscapes."
+  }
+},
+{
+  "model": "locations.continent",
+  "pk": 4,
+  "fields": {
+    "name": "North America",
+    "slug": "north-america",
+    "description": "Vast landscapes, modern cities, national parks and diverse cultures."
+  }
+},
+{
+  "model": "locations.continent",
+  "pk": 5,
+  "fields": {
+    "name": "South America",
+    "slug": "south-america",
+    "description": "A continent of dramatic landscapes, vibrant cultures, tropical rainforests and iconic cities."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 1,
+  "fields": {
+    "continent": 1,
+    "name": "Italy",
+    "slug": "italy",
+    "code": "IT",
+    "description": "Italy is famous for its history, cuisine and breathtaking landscapes."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 2,
+  "fields": {
+    "continent": 1,
+    "name": "Germany",
+    "slug": "germany",
+    "code": "DE",
+    "description": "Germany is known for its historic cities, castles, engineering excellence and diverse landscapes."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 3,
+  "fields": {
+    "continent": 1,
+    "name": "France",
+    "slug": "france",
+    "code": "FR",
+    "description": "France is renowned for its art, cuisine, iconic landmarks and diverse landscapes."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 4,
+  "fields": {
+    "continent": 1,
+    "name": "Czechia",
+    "slug": "czechia",
+    "code": "CZ",
+    "description": "Czechia is known for its medieval towns, castles, beer culture and rich history."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 5,
+  "fields": {
+    "continent": 1,
+    "name": "Croatia",
+    "slug": "croatia",
+    "code": "HR",
+    "description": "Croatia is famous for its Adriatic coastline, historic cities, crystal-clear waters and beautiful islands."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 6,
+  "fields": {
+    "continent": 2,
+    "name": "Egypt",
+    "slug": "egypt",
+    "code": "EG",
+    "description": "Ancient monuments, pyramids, deserts and the Red Sea coast."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 7,
+  "fields": {
+    "continent": 2,
+    "name": "Morocco",
+    "slug": "morocco",
+    "code": "MA",
+    "description": "Morocco is known for its colorful cities, deserts, mountains and Atlantic coastline."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 8,
+  "fields": {
+    "continent": 2,
+    "name": "South Africa",
+    "slug": "south-africa",
+    "code": "ZA",
+    "description": "South Africa offers stunning coastlines, wildlife safaris, mountains and vibrant cities."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 9,
+  "fields": {
+    "continent": 3,
+    "name": "India",
+    "slug": "india",
+    "code": "IN",
+    "description": "India is known for its rich culture, historic landmarks, diverse cuisine and vibrant cities."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 10,
+  "fields": {
+    "continent": 3,
+    "name": "Vietnam",
+    "slug": "vietnam",
+    "code": "VN",
+    "description": "Vietnam is known for its stunning landscapes, rich history, vibrant cities and world-famous cuisine."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 11,
+  "fields": {
+    "continent": 3,
+    "name": "Philippines",
+    "slug": "philippines",
+    "code": "PH",
+    "description": "The Philippines is an island nation known for tropical beaches, crystal-clear waters, diving spots and vibrant culture."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 12,
+  "fields": {
+    "continent": 4,
+    "name": "Canada",
+    "slug": "canada",
+    "code": "CA",
+    "description": "Canada is known for its natural beauty, multicultural cities, mountains and national parks."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 13,
+  "fields": {
+    "continent": 4,
+    "name": "Mexico",
+    "slug": "mexico",
+    "code": "MX",
+    "description": "Mexico offers ancient history, vibrant culture, tropical beaches and world-famous cuisine."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 14,
+  "fields": {
+    "continent": 4,
+    "name": "Dominican Republic",
+    "slug": "dominican-republic",
+    "code": "DO",
+    "description": "A Caribbean destination known for tropical beaches, resorts, mountains and colonial history."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 15,
+  "fields": {
+    "continent": 5,
+    "name": "Brazil",
+    "slug": "brazil",
+    "code": "BR",
+    "description": "Brazil is famous for its beaches, rainforests, vibrant culture, football and iconic landmarks."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 16,
+  "fields": {
+    "continent": 5,
+    "name": "Chile",
+    "slug": "chile",
+    "code": "CL",
+    "description": "Chile stretches along South America's Pacific coast and is famous for deserts, mountains, vineyards and stunning natural landscapes."
+  }
+},
+{
+  "model": "locations.country",
+  "pk": 17,
+  "fields": {
+    "continent": 5,
+    "name": "Argentina",
+    "slug": "argentina",
+    "code": "AR",
+    "description": "Argentina is known for its vibrant culture, tango, world-class wine regions, dramatic landscapes and the breathtaking wilderness of Patagonia."
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 1,
+  "fields": {
+    "country": 1,
+    "name": "Rome",
+    "slug": "rome",
+    "description": "The Eternal City with ancient monuments and Italian cuisine.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Museum",
+      "Shopping",
+      "Wine Tour"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "41.902800",
+    "longitude": "12.496400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 2,
+  "fields": {
+    "country": 1,
+    "name": "Venice",
+    "slug": "venice",
+    "description": "",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Ferry"
+    ],
+    "activities": [
+      "Gondola Ride",
+      "Sightseeing",
+      "Photography",
+      "Food Tour",
+      "Shopping"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": null,
+    "longitude": null,
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 3,
+  "fields": {
+    "country": 1,
+    "name": "Milan",
+    "slug": "milan",
+    "description": "",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Shopping",
+      "Sightseeing",
+      "Museum",
+      "Fashion Tour",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": null,
+    "longitude": null,
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 4,
+  "fields": {
+    "country": 1,
+    "name": "Florence",
+    "slug": "florence",
+    "description": "",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Museum",
+      "Art Tour",
+      "Walking Tour",
+      "Food Tour",
+      "Wine Tour"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": null,
+    "longitude": null,
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 5,
+  "fields": {
+    "country": 1,
+    "name": "Naples",
+    "slug": "naples",
+    "description": "",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Ferry"
+    ],
+    "activities": [
+      "Beach",
+      "Sightseeing",
+      "Food Tour",
+      "Boat Trip",
+      "Hiking"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      }
+    ],
+    "latitude": null,
+    "longitude": null,
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 6,
+  "fields": {
+    "country": 2,
+    "name": "Berlin",
+    "slug": "berlin",
+    "description": "Germany's capital city, famous for its history, culture and vibrant nightlife.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "History Tour",
+      "Shopping",
+      "Nightlife"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      }
+    ],
+    "latitude": "52.520000",
+    "longitude": "13.405000",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 7,
+  "fields": {
+    "country": 2,
+    "name": "Munich",
+    "slug": "munich",
+    "description": "A Bavarian city known for Oktoberfest, traditional culture and beautiful architecture.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Beer Tour",
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "48.135100",
+    "longitude": "11.582000",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 8,
+  "fields": {
+    "country": 2,
+    "name": "Hamburg",
+    "slug": "hamburg",
+    "description": "A major port city with canals, maritime heritage and modern attractions.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Ferry"
+    ],
+    "activities": [
+      "Boat Trip",
+      "Sightseeing",
+      "Photography",
+      "Museum",
+      "Shopping"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": "53.551100",
+    "longitude": "9.993700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 9,
+  "fields": {
+    "country": 2,
+    "name": "Cologne",
+    "slug": "cologne",
+    "description": "Home to the iconic Cologne Cathedral and a lively cultural scene.",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Walking Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      }
+    ],
+    "latitude": "50.937500",
+    "longitude": "6.960300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 10,
+  "fields": {
+    "country": 2,
+    "name": "Frankfurt",
+    "slug": "frankfurt",
+    "description": "Germany's financial hub combining modern skyscrapers with historic districts.",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Business Tour",
+      "Shopping",
+      "Museum",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "50.110900",
+    "longitude": "8.682100",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 11,
+  "fields": {
+    "country": 3,
+    "name": "Paris",
+    "slug": "paris",
+    "description": "The capital of France, famous for the Eiffel Tower, museums and romantic atmosphere.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Shopping",
+      "River Cruise"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "48.856600",
+    "longitude": "2.352200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 12,
+  "fields": {
+    "country": 3,
+    "name": "Nice",
+    "slug": "nice",
+    "description": "A beautiful Mediterranean city known for its beaches and seaside promenade.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Sightseeing",
+      "Photography",
+      "Food Tour",
+      "Boat Trip"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "43.710200",
+    "longitude": "7.262000",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 13,
+  "fields": {
+    "country": 3,
+    "name": "Lyon",
+    "slug": "lyon",
+    "description": "A gastronomic capital of France with rich history and vibrant culture.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Food Tour",
+      "Museum",
+      "Sightseeing",
+      "Walking Tour",
+      "Shopping"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "45.764000",
+    "longitude": "4.835700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 14,
+  "fields": {
+    "country": 3,
+    "name": "Marseille",
+    "slug": "marseille",
+    "description": "France's oldest city and a major Mediterranean port with stunning coastal scenery.",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Ferry"
+    ],
+    "activities": [
+      "Boat Trip",
+      "Beach",
+      "Sightseeing",
+      "Food Tour",
+      "Hiking"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "43.296500",
+    "longitude": "5.369800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 15,
+  "fields": {
+    "country": 3,
+    "name": "Bordeaux",
+    "slug": "bordeaux",
+    "description": "World-famous wine region with elegant architecture and cultural heritage.",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Wine Tour",
+      "Food Tour",
+      "Sightseeing",
+      "Cycling",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "44.837800",
+    "longitude": "-0.579200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 16,
+  "fields": {
+    "country": 4,
+    "name": "Prague",
+    "slug": "prague",
+    "description": "The capital of Czechia, famous for its Old Town, Charles Bridge and historic architecture.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Walking Tour",
+      "Beer Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "50.075500",
+    "longitude": "14.437800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 17,
+  "fields": {
+    "country": 4,
+    "name": "Brno",
+    "slug": "brno",
+    "description": "A vibrant university city with modern culture and historic landmarks.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Shopping",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "49.195100",
+    "longitude": "16.606800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 18,
+  "fields": {
+    "country": 4,
+    "name": "Cesky Krumlov",
+    "slug": "cesky-krumlov",
+    "description": "A fairy-tale town famous for its castle and beautifully preserved historic center.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Photography",
+      "Castle Tour",
+      "Walking Tour",
+      "River Cruise"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "48.810900",
+    "longitude": "14.315200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 19,
+  "fields": {
+    "country": 4,
+    "name": "Karlovy Vary",
+    "slug": "karlovy-vary",
+    "description": "A renowned spa town known for its thermal springs and elegant architecture.",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Spa",
+      "Sightseeing",
+      "Walking Tour",
+      "Photography",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "50.231900",
+    "longitude": "12.871900",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 20,
+  "fields": {
+    "country": 4,
+    "name": "Ostrava",
+    "slug": "ostrava",
+    "description": "An industrial city transformed into a cultural and entertainment destination.",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Museum",
+      "Sightseeing",
+      "Shopping",
+      "Festival",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "49.820900",
+    "longitude": "18.262500",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 21,
+  "fields": {
+    "country": 5,
+    "name": "Zagreb",
+    "slug": "zagreb",
+    "description": "The capital of Croatia, known for its charming old town, museums and vibrant atmosphere.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Shopping",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "45.815000",
+    "longitude": "15.981900",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 22,
+  "fields": {
+    "country": 5,
+    "name": "Dubrovnik",
+    "slug": "dubrovnik",
+    "description": "A UNESCO-listed coastal city famous for its medieval walls and Adriatic views.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Ferry"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach",
+      "Photography",
+      "Boat Tour",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      }
+    ],
+    "latitude": "42.650700",
+    "longitude": "18.094400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 23,
+  "fields": {
+    "country": 5,
+    "name": "Split",
+    "slug": "split",
+    "description": "A coastal city built around the ancient Diocletian's Palace.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Ferry"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach",
+      "Boat Tour",
+      "Food Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      }
+    ],
+    "latitude": "43.508100",
+    "longitude": "16.440200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 24,
+  "fields": {
+    "country": 5,
+    "name": "Zadar",
+    "slug": "zadar",
+    "description": "Known for the Sea Organ, Roman ruins and spectacular sunsets.",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Ferry"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach",
+      "Photography",
+      "Walking Tour",
+      "Boat Tour"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "44.119400",
+    "longitude": "15.231400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 25,
+  "fields": {
+    "country": 5,
+    "name": "Rijeka",
+    "slug": "rijeka",
+    "description": "A major Croatian port city with a rich maritime and cultural heritage.",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Shopping",
+      "Food Tour",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "45.327100",
+    "longitude": "14.442200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 26,
+  "fields": {
+    "country": 6,
+    "name": "Cairo",
+    "slug": "cairo",
+    "description": "Egypt's capital, famous for the Pyramids of Giza and rich history.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Photography",
+      "Food Tour",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "30.044400",
+    "longitude": "31.235700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 27,
+  "fields": {
+    "country": 6,
+    "name": "Alexandria",
+    "slug": "alexandria",
+    "description": "A Mediterranean city known for its history and coastline.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach",
+      "Museum",
+      "Photography",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": "31.200100",
+    "longitude": "29.918700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 28,
+  "fields": {
+    "country": 6,
+    "name": "Luxor",
+    "slug": "luxor",
+    "description": "Home to ancient temples and the Valley of the Kings.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Temple Tour",
+      "Sightseeing",
+      "Photography",
+      "Museum",
+      "River Cruise"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "25.687200",
+    "longitude": "32.639600",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 29,
+  "fields": {
+    "country": 6,
+    "name": "Hurghada",
+    "slug": "hurghada",
+    "description": "A popular Red Sea resort with coral reefs and beaches.",
+    "price_per_night": "180.00",
+    "rating": "4.60",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Diving",
+      "Snorkeling",
+      "Boat Tour",
+      "Water Sports"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "27.257900",
+    "longitude": "33.811600",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 30,
+  "fields": {
+    "country": 6,
+    "name": "Sharm El Sheikh",
+    "slug": "sharm-el-sheikh",
+    "description": "A world-famous diving and beach destination on the Red Sea.",
+    "price_per_night": "150.00",
+    "rating": "4.50",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Diving",
+      "Snorkeling",
+      "Boat Tour",
+      "Water Sports"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "27.915800",
+    "longitude": "34.330000",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 31,
+  "fields": {
+    "country": 7,
+    "name": "Marrakesh",
+    "slug": "marrakesh",
+    "description": "A vibrant city famous for its markets, palaces and traditional Moroccan culture.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Shopping",
+      "Food Tour",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "31.629500",
+    "longitude": "-7.981100",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 32,
+  "fields": {
+    "country": 7,
+    "name": "Casablanca",
+    "slug": "casablanca",
+    "description": "Morocco's largest city and economic center, known for the Hassan II Mosque.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Shopping",
+      "Food Tour",
+      "Museum",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": "33.573100",
+    "longitude": "-7.589800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 33,
+  "fields": {
+    "country": 7,
+    "name": "Fes",
+    "slug": "fes",
+    "description": "One of the world's oldest medieval cities, famous for its historic medina.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Photography",
+      "Walking Tour",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "34.018100",
+    "longitude": "-5.007800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 34,
+  "fields": {
+    "country": 8,
+    "name": "Cape Town",
+    "slug": "cape-town",
+    "description": "A coastal city famous for Table Mountain, beaches and scenic landscapes.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach",
+      "Hiking",
+      "Photography",
+      "Wine Tour"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "-33.924900",
+    "longitude": "18.424100",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 35,
+  "fields": {
+    "country": 8,
+    "name": "Johannesburg",
+    "slug": "johannesburg",
+    "description": "South Africa's largest city and a gateway to cultural and historical attractions.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Museum",
+      "Sightseeing",
+      "Shopping",
+      "Food Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "-26.204100",
+    "longitude": "28.047300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 36,
+  "fields": {
+    "country": 8,
+    "name": "Durban",
+    "slug": "durban",
+    "description": "A warm coastal city known for beaches, surfing and Indian Ocean views.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Surfing",
+      "Water Sports",
+      "Food Tour",
+      "Sightseeing"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "-29.858700",
+    "longitude": "31.021800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 37,
+  "fields": {
+    "country": 9,
+    "name": "New Delhi",
+    "slug": "new-delhi",
+    "description": "India's capital city, known for its historic monuments, markets and government institutions.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Shopping",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "28.613900",
+    "longitude": "77.209000",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 38,
+  "fields": {
+    "country": 9,
+    "name": "Mumbai",
+    "slug": "mumbai",
+    "description": "India's financial center, famous for Bollywood, colonial architecture and coastal views.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Shopping",
+      "Photography",
+      "Nightlife"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "19.076000",
+    "longitude": "72.877700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 39,
+  "fields": {
+    "country": 9,
+    "name": "Jaipur",
+    "slug": "jaipur",
+    "description": "The Pink City, famous for palaces, forts and traditional Rajasthani culture.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Palace Tour",
+      "Photography",
+      "Shopping",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "26.912400",
+    "longitude": "75.787300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 40,
+  "fields": {
+    "country": 10,
+    "name": "Hanoi",
+    "slug": "hanoi",
+    "description": "Vietnam's capital, famous for its historic Old Quarter, lakes and traditional culture.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Museum",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "21.027800",
+    "longitude": "105.834200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 41,
+  "fields": {
+    "country": 10,
+    "name": "Ho Chi Minh City",
+    "slug": "ho-chi-minh-city",
+    "description": "Vietnam's largest city, known for its modern skyline, markets and historical landmarks.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Shopping",
+      "Food Tour",
+      "Museum",
+      "Nightlife"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "10.823100",
+    "longitude": "106.629700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 42,
+  "fields": {
+    "country": 10,
+    "name": "Da Nang",
+    "slug": "da-nang",
+    "description": "A coastal city famous for beaches, mountain views and easy access to central Vietnam attractions.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Sightseeing",
+      "Photography",
+      "Hiking",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "16.054400",
+    "longitude": "108.202200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 43,
+  "fields": {
+    "country": 11,
+    "name": "Manila",
+    "slug": "manila",
+    "description": "The capital of the Philippines, known for its historical sites, cultural attractions and bustling city life.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Shopping",
+      "Food Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "14.599500",
+    "longitude": "120.984200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 44,
+  "fields": {
+    "country": 11,
+    "name": "Cebu City",
+    "slug": "cebu-city",
+    "description": "A major tourist destination famous for beaches, diving and historical landmarks.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Ferry",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Diving",
+      "Snorkeling",
+      "Sightseeing",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "10.315700",
+    "longitude": "123.885400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 45,
+  "fields": {
+    "country": 11,
+    "name": "Davao",
+    "slug": "davao",
+    "description": "A modern city surrounded by nature, known for Mount Apo and eco-tourism attractions.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Ferry"
+    ],
+    "activities": [
+      "Hiking",
+      "Nature Tour",
+      "Photography",
+      "Food Tour",
+      "Sightseeing"
+    ],
+    "amenities": [
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      }
+    ],
+    "latitude": "7.190700",
+    "longitude": "125.455300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 46,
+  "fields": {
+    "country": 12,
+    "name": "Toronto",
+    "slug": "toronto",
+    "description": "Canada's largest city, known for its skyline, cultural diversity and vibrant downtown.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Shopping",
+      "Food Tour",
+      "Museum",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "43.653200",
+    "longitude": "-79.383200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 47,
+  "fields": {
+    "country": 12,
+    "name": "Vancouver",
+    "slug": "vancouver",
+    "description": "A coastal city surrounded by mountains, famous for nature and outdoor activities.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Hiking",
+      "Sightseeing",
+      "Photography",
+      "Cycling",
+      "Nature Tour"
+    ],
+    "amenities": [
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "49.282700",
+    "longitude": "-123.120700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 48,
+  "fields": {
+    "country": 12,
+    "name": "Montreal",
+    "slug": "montreal",
+    "description": "A historic French-speaking city known for culture, festivals and architecture.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Train",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Museum",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      }
+    ],
+    "latitude": "45.501900",
+    "longitude": "-73.567400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 49,
+  "fields": {
+    "country": 13,
+    "name": "Mexico City",
+    "slug": "mexico-city",
+    "description": "The capital of Mexico, known for its historic center, museums and lively atmosphere.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      }
+    ],
+    "latitude": "19.432600",
+    "longitude": "-99.133200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 50,
+  "fields": {
+    "country": 13,
+    "name": "Cancun",
+    "slug": "cancun",
+    "description": "A popular Caribbean destination famous for white-sand beaches and turquoise waters.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Snorkeling",
+      "Diving",
+      "Boat Tour",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      }
+    ],
+    "latitude": "21.161900",
+    "longitude": "-86.851500",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 51,
+  "fields": {
+    "country": 13,
+    "name": "Guadalajara",
+    "slug": "guadalajara",
+    "description": "A cultural center known for mariachi music, colonial architecture and traditional Mexican heritage.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Festival",
+      "Museum",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      }
+    ],
+    "latitude": "20.659700",
+    "longitude": "-103.349600",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 52,
+  "fields": {
+    "country": 14,
+    "name": "Santo Domingo",
+    "slug": "santo-domingo",
+    "description": "The capital city and the oldest continuously inhabited European settlement in the Americas.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Museum",
+      "Food Tour",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": "18.486100",
+    "longitude": "-69.931200",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 53,
+  "fields": {
+    "country": 14,
+    "name": "Punta Cana",
+    "slug": "punta-cana",
+    "description": "The country's most famous beach destination with resorts and turquoise waters.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Snorkeling",
+      "Boat Tour",
+      "Swimming",
+      "Photography"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      }
+    ],
+    "latitude": "18.560100",
+    "longitude": "-68.372500",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 54,
+  "fields": {
+    "country": 14,
+    "name": "Puerto Plata",
+    "slug": "puerto-plata",
+    "description": "A coastal city known for beaches, cable cars and nearby natural attractions.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Beach",
+      "Hiking",
+      "Sightseeing",
+      "Photography",
+      "Nature Tour"
+    ],
+    "amenities": [
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      }
+    ],
+    "latitude": "19.793400",
+    "longitude": "-70.688400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 55,
+  "fields": {
+    "country": 15,
+    "name": "Rio de Janeiro",
+    "slug": "rio-de-janeiro",
+    "description": "A world-famous city known for Copacabana Beach, Christ the Redeemer and Carnival.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach Tour",
+      "Photography",
+      "Food Tour",
+      "Nightlife"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "-22.906800",
+    "longitude": "-43.172900",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 56,
+  "fields": {
+    "country": 15,
+    "name": "São Paulo",
+    "slug": "sao-paulo",
+    "description": "Brazil's largest city, known for culture, gastronomy and vibrant urban life.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Food Tour",
+      "Museum",
+      "Shopping",
+      "Walking Tour",
+      "Nightlife"
+    ],
+    "amenities": [
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      }
+    ],
+    "latitude": "-23.550500",
+    "longitude": "-46.633300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 57,
+  "fields": {
+    "country": 15,
+    "name": "Salvador",
+    "slug": "salvador",
+    "description": "A colorful coastal city known for Afro-Brazilian culture, music and colonial architecture.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Beach Tour",
+      "Photography",
+      "Cultural Tour",
+      "Food Tour"
+    ],
+    "amenities": [
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      }
+    ],
+    "latitude": "-12.977700",
+    "longitude": "-38.501600",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 58,
+  "fields": {
+    "country": 16,
+    "name": "Santiago",
+    "slug": "santiago",
+    "description": "Chile's capital city surrounded by the Andes, offering culture, history and modern urban life.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Museum",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "museum",
+        "label": "Museum Access"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "latitude": "-33.448900",
+    "longitude": "-70.669300",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 59,
+  "fields": {
+    "country": 16,
+    "name": "Valparaiso",
+    "slug": "valparaiso",
+    "description": "A colorful coastal city known for street art, hills, historic funiculars and ocean views.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Bus",
+      "Plane"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Photography",
+      "Walking Tour",
+      "Food Tour",
+      "Art Tour"
+    ],
+    "amenities": [
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "latitude": "-33.047200",
+    "longitude": "-71.612700",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 60,
+  "fields": {
+    "country": 16,
+    "name": "Puerto Varas",
+    "slug": "puerto-varas",
+    "description": "A scenic lakeside town famous for volcano views, outdoor adventures and German heritage.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Bus",
+      "Plane"
+    ],
+    "activities": [
+      "Hiking",
+      "Nature Tour",
+      "Photography",
+      "Boating",
+      "Cycling"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "atm",
+        "label": "ATM"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "-41.319500",
+    "longitude": "-72.985400",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 61,
+  "fields": {
+    "country": 17,
+    "name": "Buenos Aires",
+    "slug": "buenos-aires",
+    "description": "The capital of Argentina, famous for tango, historic neighborhoods, architecture and vibrant nightlife.",
+    "price_per_night": "320.00",
+    "rating": "4.90",
+    "transport_options": [
+      "Plane",
+      "Bus",
+      "Train"
+    ],
+    "activities": [
+      "Sightseeing",
+      "Food Tour",
+      "Museum",
+      "Photography",
+      "Walking Tour"
+    ],
+    "amenities": [
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "beach",
+        "label": "Beach Access"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      }
+    ],
+    "latitude": "-34.603700",
+    "longitude": "-58.381600",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 62,
+  "fields": {
+    "country": 17,
+    "name": "Mendoza",
+    "slug": "mendoza",
+    "description": "A renowned wine-producing city located at the foothills of the Andes Mountains.",
+    "price_per_night": "260.00",
+    "rating": "4.80",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Wine Tour",
+      "Hiking",
+      "Cycling",
+      "Photography",
+      "Nature Tour"
+    ],
+    "amenities": [
+      {
+        "id": "restaurant",
+        "label": "Restaurant Nearby"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "-32.889500",
+    "longitude": "-68.845800",
+    "image": ""
+  }
+},
+{
+  "model": "locations.city",
+  "pk": 63,
+  "fields": {
+    "country": 17,
+    "name": "Ushuaia",
+    "slug": "ushuaia",
+    "description": "The southernmost city in the world, known as the gateway to Patagonia and Antarctica.",
+    "price_per_night": "220.00",
+    "rating": "4.70",
+    "transport_options": [
+      "Plane",
+      "Bus"
+    ],
+    "activities": [
+      "Hiking",
+      "Wildlife Watching",
+      "Photography",
+      "Boat Tour",
+      "Nature Tour"
+    ],
+    "amenities": [
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "parking",
+        "label": "Free Parking"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      }
+    ],
+    "latitude": "-54.801900",
+    "longitude": "-68.303000",
+    "image": ""
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "alexander",
+    "first_name": "Alexander",
+    "last_name": "",
+    "email": "alexander@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.062Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "farley",
+    "first_name": "Farley",
+    "last_name": "",
+    "email": "farley@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.070Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "frank",
+    "first_name": "Frank",
+    "last_name": "",
+    "email": "frank@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.074Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "godfrey",
+    "first_name": "Godfrey",
+    "last_name": "",
+    "email": "godfrey@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.077Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "harvey",
+    "first_name": "Harvey",
+    "last_name": "",
+    "email": "harvey@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.082Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "issac",
+    "first_name": "Issac",
+    "last_name": "",
+    "email": "issac@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.086Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "liam",
+    "first_name": "Liam",
+    "last_name": "",
+    "email": "liam@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.090Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sophia",
+    "first_name": "Sophia",
+    "last_name": "",
+    "email": "sophia@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.093Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 9,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "oliver",
+    "first_name": "Oliver",
+    "last_name": "",
+    "email": "oliver@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.096Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 10,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "emma",
+    "first_name": "Emma",
+    "last_name": "",
+    "email": "emma@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.102Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 11,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "kane",
+    "first_name": "Kane",
+    "last_name": "",
+    "email": "kane@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.106Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 12,
+  "fields": {
+    "password": "!",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "jasper",
+    "first_name": "Jasper",
+    "last_name": "",
+    "email": "jasper@naviora.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T18:20:14.109Z",
+    "role": "guide",
+    "phone": "",
+    "avatar": "",
+    "is_subscribed": false,
+    "tokens_valid_from": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 1,
+  "fields": {
+    "public_id": "65467dfc-930f-4a50-806c-62a906367516",
+    "slug": "alexander-65467dfc",
+    "user": 1,
+    "bio": "Alexander is a passionate travel expert known for creating immersive cultural experiences. With more than a decade of guiding experience, he helps travelers discover iconic landmarks, hidden gems, and authentic local traditions.",
+    "languages": [
+      "English",
+      "French",
+      "German"
+    ],
+    "experience_years": 11,
+    "daily_rate": "110.00",
+    "rating": "4.90",
+    "contact_email": "alexander@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.068Z",
+    "updated_at": "2026-12-03T18:20:14.068Z",
+    "cities": [],
+    "countries": [
+      17,
+      6,
+      1
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 2,
+  "fields": {
+    "public_id": "47d18a59-9172-43b4-8767-91aca02de9b7",
+    "slug": "farley-47d18a59",
+    "user": 2,
+    "bio": "Farley specializes in active and outdoor adventures, helping travelers explore breathtaking landscapes while enjoying safe and unforgettable experiences.",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "experience_years": 9,
+    "daily_rate": "130.00",
+    "rating": "4.80",
+    "contact_email": "farley@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.073Z",
+    "updated_at": "2026-12-03T18:20:14.073Z",
+    "cities": [],
+    "countries": [
+      15,
+      5,
+      14,
+      3,
+      2,
+      9,
+      1,
+      13,
+      10
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 3,
+  "fields": {
+    "public_id": "8fbe4bd0-069b-43e6-84f0-f2349d2fe97a",
+    "slug": "frank-8fbe4bd0",
+    "user": 3,
+    "bio": "Frank is passionate about connecting travelers with local cultures, traditions, and authentic experiences that go beyond typical sightseeing.",
+    "languages": [
+      "English",
+      "Italian"
+    ],
+    "experience_years": 8,
+    "daily_rate": "150.00",
+    "rating": "4.70",
+    "contact_email": "frank@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.076Z",
+    "updated_at": "2026-12-03T18:20:14.076Z",
+    "cities": [],
+    "countries": [
+      16,
+      11
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 4,
+  "fields": {
+    "public_id": "d959cb57-198f-4844-ab06-5addecc60b47",
+    "slug": "godfrey-d959cb57",
+    "user": 4,
+    "bio": "Godfrey creates premium travel experiences tailored to travelers seeking comfort, exclusivity, and memorable destinations.",
+    "languages": [
+      "English",
+      "French"
+    ],
+    "experience_years": 12,
+    "daily_rate": "170.00",
+    "rating": "4.90",
+    "contact_email": "godfrey@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.079Z",
+    "updated_at": "2026-12-03T18:20:14.079Z",
+    "cities": [],
+    "countries": [
+      15,
+      3,
+      2,
+      8
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 5,
+  "fields": {
+    "public_id": "0b52d561-dacd-42a2-8896-a9b60db10d2d",
+    "slug": "harvey-0b52d561",
+    "user": 5,
+    "bio": "Harvey is dedicated to showcasing the beauty of nature through eco-friendly journeys and unique outdoor adventures.",
+    "languages": [
+      "English",
+      "German"
+    ],
+    "experience_years": 10,
+    "daily_rate": "190.00",
+    "rating": "4.80",
+    "contact_email": "harvey@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.085Z",
+    "updated_at": "2026-12-03T18:20:14.085Z",
+    "cities": [],
+    "countries": [
+      16,
+      5,
+      4,
+      14,
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 6,
+  "fields": {
+    "public_id": "2e84cb66-ff7a-4453-a5dc-d2806385b093",
+    "slug": "issac-2e84cb66",
+    "user": 6,
+    "bio": "Issac brings history to life through engaging storytelling and carefully curated experiences across iconic destinations.",
+    "languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "experience_years": 11,
+    "daily_rate": "90.00",
+    "rating": "4.90",
+    "contact_email": "issac@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.089Z",
+    "updated_at": "2026-12-03T18:20:14.089Z",
+    "cities": [],
+    "countries": [
+      12,
+      4,
+      14
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 7,
+  "fields": {
+    "public_id": "dcefcbd7-8bcc-49a4-bac9-6da0e085f85f",
+    "slug": "liam-dcefcbd7",
+    "user": 7,
+    "bio": "Liam enjoys helping travelers discover diverse destinations through carefully planned journeys and memorable experiences.",
+    "languages": [
+      "English",
+      "German",
+      "French"
+    ],
+    "experience_years": 8,
+    "daily_rate": "110.00",
+    "rating": "4.80",
+    "contact_email": "liam@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.092Z",
+    "updated_at": "2026-12-03T18:20:14.092Z",
+    "cities": [],
+    "countries": [
+      12,
+      4,
+      9,
+      1,
+      13,
+      7,
+      8
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 8,
+  "fields": {
+    "public_id": "4b0da30d-60be-4ef0-986d-d5162ebb4d59",
+    "slug": "sophia-4b0da30d",
+    "user": 8,
+    "bio": "Sophia helps travelers experience destinations through local traditions, cuisine, and everyday cultural life.",
+    "languages": [
+      "English",
+      "French",
+      "Spanish"
+    ],
+    "experience_years": 11,
+    "daily_rate": "130.00",
+    "rating": "4.90",
+    "contact_email": "sophia@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.095Z",
+    "updated_at": "2026-12-03T18:20:14.095Z",
+    "cities": [],
+    "countries": [
+      9,
+      7
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 9,
+  "fields": {
+    "public_id": "811942b9-b4e8-4cd2-92cb-198316a9b70f",
+    "slug": "oliver-811942b9",
+    "user": 9,
+    "bio": "Oliver designs premium travel experiences with a strong focus on comfort, quality, and exceptional service.",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "experience_years": 9,
+    "daily_rate": "150.00",
+    "rating": "4.80",
+    "contact_email": "oliver@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.100Z",
+    "updated_at": "2026-12-03T18:20:14.100Z",
+    "cities": [],
+    "countries": [
+      17,
+      15,
+      12,
+      2,
+      11,
+      10
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 10,
+  "fields": {
+    "public_id": "5f793c99-56d4-4a22-9b9e-4bea9b77af47",
+    "slug": "emma-5f793c99",
+    "user": 10,
+    "bio": "Emma creates meaningful travel experiences that connect visitors with local traditions, art, and culture.",
+    "languages": [
+      "English",
+      "French",
+      "Italian"
+    ],
+    "experience_years": 12,
+    "daily_rate": "170.00",
+    "rating": "4.90",
+    "contact_email": "emma@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.104Z",
+    "updated_at": "2026-12-03T18:20:14.104Z",
+    "cities": [],
+    "countries": [
+      16,
+      5,
+      6,
+      3,
+      13,
+      11,
+      10
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 11,
+  "fields": {
+    "public_id": "d9cb726c-5e98-4a8c-b9da-9427a20c2b00",
+    "slug": "kane-d9cb726c",
+    "user": 11,
+    "bio": "Kane specializes in adventure travel, helping guests discover incredible landscapes through exciting and well-organized journeys.",
+    "languages": [
+      "English",
+      "German"
+    ],
+    "experience_years": 10,
+    "daily_rate": "190.00",
+    "rating": "4.90",
+    "contact_email": "kane@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.108Z",
+    "updated_at": "2026-12-03T18:20:14.108Z",
+    "cities": [],
+    "countries": [
+      17,
+      8
+    ]
+  }
+},
+{
+  "model": "accounts.guideprofile",
+  "pk": 12,
+  "fields": {
+    "public_id": "26316a80-45e8-43e0-b130-5a9bc231f4a4",
+    "slug": "jasper-26316a80",
+    "user": 12,
+    "bio": "Jasper loves introducing travelers to vibrant cities, hidden neighborhoods, and unique local experiences that often go unnoticed.",
+    "languages": [
+      "English",
+      "Dutch"
+    ],
+    "experience_years": 8,
+    "daily_rate": "90.00",
+    "rating": "4.80",
+    "contact_email": "jasper@naviora.local",
+    "is_suspended": false,
+    "suspension_reason": "",
+    "created_at": "2026-12-03T18:20:14.111Z",
+    "updated_at": "2026-12-03T18:20:14.111Z",
+    "cities": [],
+    "countries": []
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 1,
+  "fields": {
+    "public_id": "e29d2283-d59b-4aae-8f55-2d14d081661f",
+    "slug": "paris-lyon-nice-escape-e29d2283",
+    "title": "Paris, Lyon & Nice Escape",
+    "description": "Experience the best of France with a journey through Paris, Lyon, and Nice. Discover iconic landmarks, rich culture, world-class cuisine, and the stunning French Riviera.",
+    "country": 3,
+    "price": "947.00",
+    "duration_days": 7,
+    "old_price": null,
+    "duration_nights": 6,
+    "max_guests": 12,
+    "available_slots": 12,
+    "tour_type": "city_break",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Breakfast Included",
+      "Airport Transfer",
+      "Train Tickets Between Cities"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Paris",
+        "description": "Airport transfer, hotel check-in, and evening walk around the city center."
+      },
+      {
+        "day": 2,
+        "title": "Explore Paris",
+        "description": "Guided tour of the Eiffel Tower, Louvre Museum, and Seine River area."
+      },
+      {
+        "day": 3,
+        "title": "Paris to Lyon",
+        "description": "High-speed train to Lyon and evening food tour."
+      },
+      {
+        "day": 4,
+        "title": "Discover Lyon",
+        "description": "Explore Old Lyon, Basilica of Notre-Dame de Fourvière, and local markets."
+      },
+      {
+        "day": 5,
+        "title": "Lyon to Nice",
+        "description": "Travel to Nice and enjoy free time on the French Riviera."
+      },
+      {
+        "day": 6,
+        "title": "French Riviera Experience",
+        "description": "Visit Promenade des Anglais and optional excursions to Monaco or Cannes."
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.70",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.420Z",
+    "updated_at": "2026-12-03T16:07:09.420Z",
+    "guides": [
+      1,
+      4,
+      7,
+      11,
+      12
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 2,
+  "fields": {
+    "public_id": "a7a28b4a-e534-48ed-a700-7e782191b7bb",
+    "slug": "berlin-munich-hamburg-discovery-a7a28b4a",
+    "title": "Berlin, Munich & Hamburg Discovery",
+    "description": "Explore Germany's vibrant capital, Bavarian traditions, and maritime charm. Discover Berlin's history, Munich's culture, and Hamburg's iconic waterfront on this unforgettable journey.",
+    "country": 2,
+    "price": "933.00",
+    "duration_days": 7,
+    "old_price": null,
+    "duration_nights": 6,
+    "max_guests": 14,
+    "available_slots": 14,
+    "tour_type": "cultural",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Breakfast Included",
+      "Airport Transfer",
+      "Intercity Train Tickets"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Berlin",
+        "description": "Airport transfer, hotel check-in, and evening walk through Alexanderplatz and Brandenburg Gate."
+      },
+      {
+        "day": 2,
+        "title": "Historic Berlin",
+        "description": "Guided tour of the Reichstag, Berlin Wall Memorial, Museum Island, and Checkpoint Charlie."
+      },
+      {
+        "day": 3,
+        "title": "Berlin to Munich",
+        "description": "Travel by high-speed train to Munich and enjoy an evening in Marienplatz."
+      },
+      {
+        "day": 4,
+        "title": "Discover Munich",
+        "description": "Visit Nymphenburg Palace, Viktualienmarkt, and explore Bavarian culture and cuisine."
+      },
+      {
+        "day": 5,
+        "title": "Munich to Hamburg",
+        "description": "Transfer to Hamburg and enjoy a sunset walk around the harbor district."
+      },
+      {
+        "day": 6,
+        "title": "Hamburg Highlights",
+        "description": "Explore Speicherstadt, Elbphilharmonie, and the famous Port of Hamburg."
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.40",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.448Z",
+    "updated_at": "2026-12-03T16:07:09.448Z",
+    "guides": [
+      4,
+      8,
+      9,
+      10
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 3,
+  "fields": {
+    "public_id": "e01a305c-cd18-460e-a667-e4f88dc360be",
+    "slug": "golden-triangle-of-india-e01a305c",
+    "title": "Golden Triangle of India",
+    "description": "Experience India's most iconic journey through Delhi, Agra, and Jaipur. Explore ancient forts, bustling markets, magnificent palaces, and the world-famous Taj Mahal while discovering the rich heritage of Rajasthan and northern India.",
+    "country": 9,
+    "price": "931.00",
+    "duration_days": 7,
+    "old_price": "1068.64",
+    "duration_nights": 6,
+    "max_guests": 16,
+    "available_slots": 16,
+    "tour_type": "cultural",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Breakfast Included",
+      "Airport Transfer",
+      "All Ground Transportation"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Delhi",
+        "description": "Airport transfer, hotel check-in, and evening exploration of Connaught Place."
+      },
+      {
+        "day": 2,
+        "title": "Discover Delhi",
+        "description": "Visit India Gate, Qutub Minar, Humayun's Tomb, and the vibrant streets of Old Delhi."
+      },
+      {
+        "day": 3,
+        "title": "Delhi to Agra",
+        "description": "Travel to Agra and enjoy a sunset visit to the majestic Taj Mahal."
+      },
+      {
+        "day": 4,
+        "title": "Explore Agra",
+        "description": "Discover Agra Fort and local markets before continuing toward Jaipur."
+      },
+      {
+        "day": 5,
+        "title": "Jaipur Highlights",
+        "description": "Visit Amber Fort, City Palace, and Hawa Mahal while experiencing the Pink City."
+      },
+      {
+        "day": 6,
+        "title": "Rajasthan Culture",
+        "description": "Explore traditional bazaars, local crafts, and authentic Rajasthani cuisine."
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.40",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.463Z",
+    "updated_at": "2026-12-03T16:07:09.463Z",
+    "guides": [
+      1,
+      2,
+      3,
+      6,
+      9
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 4,
+  "fields": {
+    "public_id": "84718e21-4bd4-4747-805f-5566db6c933a",
+    "slug": "cairo-luxor-sharm-el-sheikh-adventure-84718e21",
+    "title": "Cairo, Luxor & Sharm El Sheikh Adventure",
+    "description": "Discover the wonders of ancient Egypt and relax on the shores of the Red Sea. Explore the Great Pyramids of Giza, the temples of Luxor, and the crystal-clear waters of Sharm El Sheikh in one unforgettable journey.",
+    "country": 6,
+    "price": "901.00",
+    "duration_days": 8,
+    "old_price": null,
+    "duration_nights": 7,
+    "max_guests": 16,
+    "available_slots": 16,
+    "tour_type": "cultural",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Breakfast Included",
+      "Airport Transfers",
+      "Domestic Flights"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "support",
+        "label": "24/7 Support"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Cairo",
+        "description": "Airport transfer, hotel check-in, and evening Nile River cruise."
+      },
+      {
+        "day": 2,
+        "title": "Pyramids of Giza",
+        "description": "Visit the Great Pyramids, the Sphinx, and the Egyptian Museum."
+      },
+      {
+        "day": 3,
+        "title": "Fly to Luxor",
+        "description": "Travel to Luxor and explore Karnak Temple and Luxor Temple."
+      },
+      {
+        "day": 4,
+        "title": "Ancient Thebes",
+        "description": "Visit the Valley of the Kings and the Temple of Hatshepsut."
+      },
+      {
+        "day": 5,
+        "title": "Luxor to Sharm El Sheikh",
+        "description": "Transfer to the Red Sea coast and enjoy free time at the resort."
+      },
+      {
+        "day": 6,
+        "title": "Red Sea Experience",
+        "description": "Relax on the beach or enjoy snorkeling and water activities."
+      },
+      {
+        "day": 7,
+        "title": "Leisure Day",
+        "description": "Free day for optional excursions, diving, or resort activities."
+      },
+      {
+        "day": 8,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.90",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.479Z",
+    "updated_at": "2026-12-03T16:07:09.479Z",
+    "guides": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 5,
+  "fields": {
+    "public_id": "96d24c38-8661-40f1-ad81-6e7685cf689c",
+    "slug": "marrakech-fes-casablanca-journey-96d24c38",
+    "title": "Marrakech, Fes & Casablanca Journey",
+    "description": "Experience the magic of Morocco through its vibrant imperial cities. Wander through the colorful souks of Marrakech, discover the ancient medina of Fes, and explore the modern charm of Casablanca on this unforgettable cultural adventure.",
+    "country": 7,
+    "price": "939.00",
+    "duration_days": 7,
+    "old_price": "1080.42",
+    "duration_nights": 6,
+    "max_guests": 14,
+    "available_slots": 14,
+    "tour_type": "cultural",
+    "transport": "train",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Airport Transfers",
+      "City Tours"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Marrakech",
+        "description": "Airport transfer, hotel check-in, and evening walk through Jemaa el-Fnaa Square."
+      },
+      {
+        "day": 2,
+        "title": "Discover Marrakech",
+        "description": "Visit Bahia Palace, Koutoubia Mosque, Majorelle Garden, and the bustling souks."
+      },
+      {
+        "day": 3,
+        "title": "Journey to Fes",
+        "description": "Travel through the Atlas region and arrive in Morocco’s cultural capital."
+      },
+      {
+        "day": 4,
+        "title": "Explore Fes",
+        "description": "Discover the ancient medina, traditional tanneries, and historic madrasas."
+      },
+      {
+        "day": 5,
+        "title": "Travel to Casablanca",
+        "description": "Enjoy a scenic train journey to Morocco’s largest city."
+      },
+      {
+        "day": 6,
+        "title": "Casablanca Highlights",
+        "description": "Visit Hassan II Mosque, the Corniche waterfront, and the city center."
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.20",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.496Z",
+    "updated_at": "2026-12-03T16:07:09.496Z",
+    "guides": [
+      7
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 6,
+  "fields": {
+    "public_id": "ff2c6552-ade1-4438-90cc-48155d52e0d3",
+    "slug": "toronto-vancouver-montreal-explorer-ff2c6552",
+    "title": "Toronto, Vancouver & Montreal Explorer",
+    "description": "Discover Canada's most iconic cities on one unforgettable adventure. Experience Toronto's vibrant skyline, Vancouver's stunning coastal scenery, and Montreal's unique blend of European charm and modern culture.",
+    "country": 12,
+    "price": "936.00",
+    "duration_days": 8,
+    "old_price": "1103.61",
+    "duration_nights": 7,
+    "max_guests": 18,
+    "available_slots": 7,
+    "tour_type": "city_break",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Airport Transfers",
+      "Domestic Flights"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Toronto",
+        "description": "Airport transfer, hotel check-in, and evening walk through downtown Toronto."
+      },
+      {
+        "day": 2,
+        "title": "Explore Toronto",
+        "description": "Visit the CN Tower, Harbourfront, Distillery District, and local attractions."
+      },
+      {
+        "day": 3,
+        "title": "Niagara Falls Excursion",
+        "description": "Full-day trip to the world-famous Niagara Falls."
+      },
+      {
+        "day": 4,
+        "title": "Fly to Vancouver",
+        "description": "Travel to Canada's Pacific Coast and enjoy the city's waterfront atmosphere."
+      },
+      {
+        "day": 5,
+        "title": "Discover Vancouver",
+        "description": "Explore Stanley Park, Granville Island, and scenic viewpoints."
+      },
+      {
+        "day": 6,
+        "title": "Travel to Montreal",
+        "description": "Flight to Montreal and evening stroll through Old Montreal."
+      },
+      {
+        "day": 7,
+        "title": "Montreal Highlights",
+        "description": "Visit Notre-Dame Basilica, Mount Royal, and the historic city center."
+      },
+      {
+        "day": 8,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.30",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.513Z",
+    "updated_at": "2026-12-03T16:07:09.513Z",
+    "guides": [
+      12
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 7,
+  "fields": {
+    "public_id": "44fe37fc-d73e-416f-b142-29358eb8ce80",
+    "slug": "santo-domingo-punta-cana-puerto-plata-escape-44fe37fc",
+    "title": "Santo Domingo, Punta Cana & Puerto Plata Escape",
+    "description": "Enjoy the perfect Caribbean getaway through the Dominican Republic's most popular destinations. Discover the colonial charm of Santo Domingo, relax on the white-sand beaches of Punta Cana, and experience the tropical beauty of Puerto Plata.",
+    "country": 14,
+    "price": "915.00",
+    "duration_days": 8,
+    "old_price": null,
+    "duration_nights": 7,
+    "max_guests": 20,
+    "available_slots": 20,
+    "tour_type": "relax",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Airport Transfers",
+      "City Tours"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "pool",
+        "label": "Swimming Pool"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Santo Domingo",
+        "description": "Airport transfer, hotel check-in, and evening walk through the Colonial Zone."
+      },
+      {
+        "day": 2,
+        "title": "Explore Santo Domingo",
+        "description": "Visit historic landmarks, museums, and vibrant local markets."
+      },
+      {
+        "day": 3,
+        "title": "Travel to Punta Cana",
+        "description": "Transfer to Punta Cana and enjoy free time on the beach."
+      },
+      {
+        "day": 4,
+        "title": "Beach & Relaxation",
+        "description": "Enjoy resort facilities, water sports, and Caribbean sunshine."
+      },
+      {
+        "day": 5,
+        "title": "Island Adventure",
+        "description": "Optional catamaran cruise and snorkeling excursion."
+      },
+      {
+        "day": 6,
+        "title": "Transfer to Puerto Plata",
+        "description": "Travel along the northern coast and check into your hotel."
+      },
+      {
+        "day": 7,
+        "title": "Discover Puerto Plata",
+        "description": "Visit the cable car, historic center, and nearby beaches."
+      },
+      {
+        "day": 8,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.90",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.528Z",
+    "updated_at": "2026-12-03T16:07:09.528Z",
+    "guides": [
+      5
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 8,
+  "fields": {
+    "public_id": "50e9b3e4-86cf-4af3-9264-3b8c6197b81f",
+    "slug": "hanoi-da-nang-ho-chi-minh-city-highlights-50e9b3e4",
+    "title": "Hanoi, Da Nang & Ho Chi Minh City Highlights",
+    "description": "Experience Vietnam's most iconic destinations on a journey through the country's rich history, stunning coastlines, and vibrant modern cities. Explore Hanoi's cultural treasures, relax on the beaches of Da Nang, and discover the energy of Ho Chi Minh City.",
+    "country": 10,
+    "price": "975.00",
+    "duration_days": 8,
+    "old_price": null,
+    "duration_nights": 7,
+    "max_guests": 18,
+    "available_slots": 18,
+    "tour_type": "cultural",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Domestic Flights",
+      "Airport Transfers"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Hanoi",
+        "description": "Airport transfer, hotel check-in, and evening exploration of the Old Quarter."
+      },
+      {
+        "day": 2,
+        "title": "Discover Hanoi",
+        "description": "Visit Hoan Kiem Lake, the Temple of Literature, and local markets."
+      },
+      {
+        "day": 3,
+        "title": "Fly to Da Nang",
+        "description": "Transfer to Da Nang and enjoy free time by the beach."
+      },
+      {
+        "day": 4,
+        "title": "Ba Na Hills & Golden Bridge",
+        "description": "Explore the famous Golden Bridge and mountain attractions."
+      },
+      {
+        "day": 5,
+        "title": "Relaxation in Da Nang",
+        "description": "Enjoy beach activities and optional excursions to Hoi An."
+      },
+      {
+        "day": 6,
+        "title": "Fly to Ho Chi Minh City",
+        "description": "Travel south and explore the city's bustling streets and landmarks."
+      },
+      {
+        "day": 7,
+        "title": "Explore Ho Chi Minh City",
+        "description": "Visit Ben Thanh Market, Notre-Dame Cathedral, and historic sites."
+      },
+      {
+        "day": 8,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.20",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.542Z",
+    "updated_at": "2026-12-03T16:07:09.542Z",
+    "guides": [
+      2,
+      11
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 9,
+  "fields": {
+    "public_id": "2bef57b9-48a8-477d-83b3-f096ed6af7bb",
+    "slug": "buenos-aires-mendoza-patagonia-adventure-2bef57b9",
+    "title": "Buenos Aires, Mendoza & Patagonia Adventure",
+    "description": "Discover the best of Argentina on an unforgettable journey through the vibrant capital of Buenos Aires, the world-famous vineyards of Mendoza, and the breathtaking landscapes of Patagonia. Experience culture, gastronomy, nature, and adventure in one remarkable tour.",
+    "country": 17,
+    "price": "982.00",
+    "duration_days": 9,
+    "old_price": "1201.09",
+    "duration_nights": 8,
+    "max_guests": 16,
+    "available_slots": 16,
+    "tour_type": "adventure",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Domestic Flights",
+      "Airport Transfers"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Buenos Aires",
+        "description": "Airport transfer, hotel check-in, and evening exploration of the city's iconic neighborhoods."
+      },
+      {
+        "day": 2,
+        "title": "Discover Buenos Aires",
+        "description": "Visit Plaza de Mayo, La Boca, Recoleta, and enjoy a traditional tango experience."
+      },
+      {
+        "day": 3,
+        "title": "Travel to Mendoza",
+        "description": "Fly to Mendoza and explore Argentina's renowned wine region."
+      },
+      {
+        "day": 4,
+        "title": "Wine Country Experience",
+        "description": "Tour local vineyards, enjoy tastings, and admire views of the Andes Mountains."
+      },
+      {
+        "day": 5,
+        "title": "Journey to Patagonia",
+        "description": "Travel to Patagonia and settle into your accommodation surrounded by spectacular scenery."
+      },
+      {
+        "day": 6,
+        "title": "Patagonia Exploration",
+        "description": "Visit glaciers, lakes, and hiking trails while experiencing the region's natural beauty."
+      },
+      {
+        "day": 7,
+        "title": "Adventure Day",
+        "description": "Enjoy optional outdoor activities including trekking, kayaking, or wildlife spotting."
+      },
+      {
+        "day": 8,
+        "title": "Free Time in Patagonia",
+        "description": "Relax or continue exploring the breathtaking landscapes at your own pace."
+      },
+      {
+        "day": 9,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and transfer for your return flight."
+      }
+    ],
+    "rating": "4.10",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.555Z",
+    "updated_at": "2026-12-03T16:07:09.555Z",
+    "guides": [
+      3,
+      4,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 10,
+  "fields": {
+    "public_id": "039a86bd-7444-4e7a-939f-f421248826f4",
+    "slug": "zagreb-split-dubrovnik-coastal-escape-039a86bd",
+    "title": "Zagreb, Split & Dubrovnik Coastal Escape",
+    "description": "Explore Croatia's most beautiful destinations on a journey from the historic streets of Zagreb to the Adriatic coastline of Split and the world-famous walls of Dubrovnik. Enjoy stunning architecture, Mediterranean cuisine, and unforgettable seaside views.",
+    "country": 5,
+    "price": "946.00",
+    "duration_days": 8,
+    "old_price": "1095.94",
+    "duration_nights": 7,
+    "max_guests": 18,
+    "available_slots": 8,
+    "tour_type": "cultural",
+    "transport": "plane",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Airport Transfers",
+      "City Tours"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Zagreb",
+        "description": "Airport transfer, hotel check-in, and evening walk through the historic Upper Town."
+      },
+      {
+        "day": 2,
+        "title": "Discover Zagreb",
+        "description": "Explore Ban Jelačić Square, Zagreb Cathedral, and the city's vibrant cafés and markets."
+      },
+      {
+        "day": 3,
+        "title": "Travel to Split",
+        "description": "Journey along the Croatian coast and enjoy your first views of the Adriatic Sea."
+      },
+      {
+        "day": 4,
+        "title": "Explore Split",
+        "description": "Visit Diocletian's Palace, the waterfront promenade, and charming old town streets."
+      },
+      {
+        "day": 5,
+        "title": "Adriatic Coast Experience",
+        "description": "Enjoy free time by the sea or join optional island-hopping excursions."
+      },
+      {
+        "day": 6,
+        "title": "Transfer to Dubrovnik",
+        "description": "Travel south along the scenic Dalmatian Coast to Dubrovnik."
+      },
+      {
+        "day": 7,
+        "title": "Discover Dubrovnik",
+        "description": "Walk the ancient city walls, explore the Old Town, and admire panoramic coastal views."
+      },
+      {
+        "day": 8,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and airport transfer."
+      }
+    ],
+    "rating": "4.90",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.571Z",
+    "updated_at": "2026-12-03T16:07:09.571Z",
+    "guides": [
+      5,
+      6,
+      10
+    ]
+  }
+},
+{
+  "model": "tours.tour",
+  "pk": 11,
+  "fields": {
+    "public_id": "8010ea7c-1c9d-492f-9262-cfa0b44838e8",
+    "slug": "prague-brno-cesky-krumlov-discovery-8010ea7c",
+    "title": "Prague, Brno & Cesky Krumlov Discovery",
+    "description": "Explore the cultural heart of Czechia on a journey through the fairytale streets of Prague, the vibrant atmosphere of Brno, and the UNESCO-listed town of Cesky Krumlov. Experience medieval architecture, local cuisine, and centuries of history.",
+    "country": 4,
+    "price": "942.00",
+    "duration_days": 7,
+    "old_price": null,
+    "duration_nights": 6,
+    "max_guests": 18,
+    "available_slots": 18,
+    "tour_type": "cultural",
+    "transport": "bus",
+    "includes": [
+      "Professional Guide",
+      "Hotel Accommodation",
+      "Daily Breakfast",
+      "Airport Transfers",
+      "City Tours"
+    ],
+    "excludes": [
+      "Travel Insurance",
+      "Personal Expenses",
+      "Lunch and Dinner",
+      "Optional Activities"
+    ],
+    "amenities": [
+      {
+        "id": "wifi",
+        "label": "Free WiFi"
+      },
+      {
+        "id": "breakfast",
+        "label": "Breakfast Included"
+      },
+      {
+        "id": "transfer",
+        "label": "Airport Transfer"
+      },
+      {
+        "id": "guide",
+        "label": "Local Guide"
+      }
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Prague",
+        "description": "Airport transfer, hotel check-in, and an evening stroll through Prague's historic center."
+      },
+      {
+        "day": 2,
+        "title": "Explore Prague",
+        "description": "Visit Prague Castle, Charles Bridge, Old Town Square, and the Astronomical Clock."
+      },
+      {
+        "day": 3,
+        "title": "More of Prague",
+        "description": "Enjoy free time or join an optional river cruise along the Vltava River."
+      },
+      {
+        "day": 4,
+        "title": "Travel to Brno",
+        "description": "Discover Czechia's second-largest city and its vibrant cultural scene."
+      },
+      {
+        "day": 5,
+        "title": "Explore Brno",
+        "description": "Visit Špilberk Castle, Liberty Square, and local cafés and markets."
+      },
+      {
+        "day": 6,
+        "title": "Cesky Krumlov Excursion",
+        "description": "Explore the picturesque UNESCO-listed town, its castle complex, and riverside streets."
+      },
+      {
+        "day": 7,
+        "title": "Departure",
+        "description": "Breakfast, hotel check-out, and transfer for your return journey."
+      }
+    ],
+    "rating": "4.20",
+    "main_image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T16:07:09.585Z",
+    "updated_at": "2026-12-03T16:07:09.585Z",
+    "guides": [
+      7,
+      9,
+      10,
+      11
+    ]
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 1,
+  "fields": {
+    "tour": 1,
+    "city": 11,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 2,
+  "fields": {
+    "tour": 1,
+    "city": 13,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 3,
+  "fields": {
+    "tour": 1,
+    "city": 12,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 4,
+  "fields": {
+    "tour": 1,
+    "city": 14,
+    "order": 4
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 5,
+  "fields": {
+    "tour": 1,
+    "city": 15,
+    "order": 5
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 6,
+  "fields": {
+    "tour": 2,
+    "city": 6,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 7,
+  "fields": {
+    "tour": 2,
+    "city": 7,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 8,
+  "fields": {
+    "tour": 2,
+    "city": 8,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 9,
+  "fields": {
+    "tour": 2,
+    "city": 10,
+    "order": 4
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 10,
+  "fields": {
+    "tour": 2,
+    "city": 9,
+    "order": 5
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 11,
+  "fields": {
+    "tour": 3,
+    "city": 39,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 12,
+  "fields": {
+    "tour": 3,
+    "city": 37,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 13,
+  "fields": {
+    "tour": 3,
+    "city": 38,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 14,
+  "fields": {
+    "tour": 4,
+    "city": 26,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 15,
+  "fields": {
+    "tour": 4,
+    "city": 28,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 16,
+  "fields": {
+    "tour": 4,
+    "city": 27,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 17,
+  "fields": {
+    "tour": 4,
+    "city": 29,
+    "order": 4
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 18,
+  "fields": {
+    "tour": 4,
+    "city": 30,
+    "order": 5
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 19,
+  "fields": {
+    "tour": 5,
+    "city": 33,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 20,
+  "fields": {
+    "tour": 5,
+    "city": 32,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 21,
+  "fields": {
+    "tour": 6,
+    "city": 46,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 22,
+  "fields": {
+    "tour": 6,
+    "city": 47,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 23,
+  "fields": {
+    "tour": 6,
+    "city": 48,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 24,
+  "fields": {
+    "tour": 7,
+    "city": 52,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 25,
+  "fields": {
+    "tour": 7,
+    "city": 53,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 26,
+  "fields": {
+    "tour": 7,
+    "city": 54,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 27,
+  "fields": {
+    "tour": 8,
+    "city": 40,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 28,
+  "fields": {
+    "tour": 8,
+    "city": 42,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 29,
+  "fields": {
+    "tour": 8,
+    "city": 41,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 30,
+  "fields": {
+    "tour": 9,
+    "city": 61,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 31,
+  "fields": {
+    "tour": 9,
+    "city": 62,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 32,
+  "fields": {
+    "tour": 10,
+    "city": 21,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 33,
+  "fields": {
+    "tour": 10,
+    "city": 23,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 34,
+  "fields": {
+    "tour": 10,
+    "city": 22,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 35,
+  "fields": {
+    "tour": 10,
+    "city": 24,
+    "order": 4
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 36,
+  "fields": {
+    "tour": 10,
+    "city": 25,
+    "order": 5
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 37,
+  "fields": {
+    "tour": 11,
+    "city": 16,
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 38,
+  "fields": {
+    "tour": 11,
+    "city": 17,
+    "order": 2
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 39,
+  "fields": {
+    "tour": 11,
+    "city": 18,
+    "order": 3
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 40,
+  "fields": {
+    "tour": 11,
+    "city": 20,
+    "order": 4
+  }
+},
+{
+  "model": "tours.tourcity",
+  "pk": 41,
+  "fields": {
+    "tour": 11,
+    "city": 19,
+    "order": 5
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 1,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-milan-thumb.jpg",
+    "caption": "Milan Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 2,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-durban-thumb.jpg",
+    "caption": "Durban Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 3,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-prague.jpg",
+    "caption": "Prague",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 4,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-buenos-aires-thumb.jpg",
+    "caption": "Buenos Aires Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 5,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-cancun-thumb.jpg",
+    "caption": "Cancun Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 6,
+  "fields": {
+    "tour": 11,
+    "image": "tours/gallery/2026/12/prague-brno-cesky-kr-toronto.jpg",
+    "caption": "Toronto",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 7,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-cebu-city-thumb.jpg",
+    "caption": "Cebu City Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 8,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-new-delhi.jpg",
+    "caption": "New Delhi",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 9,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-zadar.jpg",
+    "caption": "Zadar",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 10,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-cairo-thumb.jpg",
+    "caption": "Cairo Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 11,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-sao-paulo.jpg",
+    "caption": "Sao Paulo",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 12,
+  "fields": {
+    "tour": 10,
+    "image": "tours/gallery/2026/12/zagreb-split-dubrovn-hoi-an-thumb.jpg",
+    "caption": "Hoi An Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 13,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-bordeaux.jpg",
+    "caption": "Bordeaux",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 14,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-casablanca-thumb.jpg",
+    "caption": "Casablanca Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 15,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-rabat.jpg",
+    "caption": "Rabat",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 16,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-punta-cana.jpg",
+    "caption": "Punta Cana",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 17,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-calgary.jpg",
+    "caption": "Calgary",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 18,
+  "fields": {
+    "tour": 9,
+    "image": "tours/gallery/2026/12/buenos-aires-mendoza-jaipur.jpg",
+    "caption": "Jaipur",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 19,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-casablanca.jpg",
+    "caption": "Casablanca",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 20,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-valparaiso.jpg",
+    "caption": "Valparaiso",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 21,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-quebec-city-thumb.jpg",
+    "caption": "Quebec City Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 22,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-cairo.jpg",
+    "caption": "Cairo",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 23,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-varanasi-thumb.jpg",
+    "caption": "Varanasi Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 24,
+  "fields": {
+    "tour": 8,
+    "image": "tours/gallery/2026/12/hanoi-da-nang-ho-chi-cordoba.jpg",
+    "caption": "Cordoba",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 25,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--hue.jpg",
+    "caption": "Hue",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 26,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--zadar.jpg",
+    "caption": "Zadar",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 27,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--cairo.jpg",
+    "caption": "Cairo",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 28,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--venice.jpg",
+    "caption": "Venice",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 29,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--prague.jpg",
+    "caption": "Prague",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 30,
+  "fields": {
+    "tour": 7,
+    "image": "tours/gallery/2026/12/santo-domingo-punta--buenos-aires-thumb.jpg",
+    "caption": "Buenos Aires Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 31,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-hue-thumb.jpg",
+    "caption": "Hue Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 32,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-brno.jpg",
+    "caption": "Brno",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 33,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-vancouver-thumb.jpg",
+    "caption": "Vancouver Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 34,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-davao-thumb.jpg",
+    "caption": "Davao Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 35,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-marrakech-thumb.jpg",
+    "caption": "Marrakech Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 36,
+  "fields": {
+    "tour": 6,
+    "image": "tours/gallery/2026/12/toronto-vancouver-mo-punta-cana.jpg",
+    "caption": "Punta Cana",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 37,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-dubrovnik-thumb.jpg",
+    "caption": "Dubrovnik Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 38,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-ushuaia-thumb.jpg",
+    "caption": "Ushuaia Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 39,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-cordoba-thumb.jpg",
+    "caption": "Cordoba Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 40,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-venice-thumb.jpg",
+    "caption": "Venice Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 41,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-mendoza-thumb.jpg",
+    "caption": "Mendoza Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 42,
+  "fields": {
+    "tour": 5,
+    "image": "tours/gallery/2026/12/marrakech-fes-casabl-vancouver.jpg",
+    "caption": "Vancouver",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 43,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-guadalajara-thumb.jpg",
+    "caption": "Guadalajara Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 44,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-cesky-krumlov-thumb.jpg",
+    "caption": "Cesky Krumlov Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 45,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-zadar-thumb.jpg",
+    "caption": "Zadar Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 46,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-venice-thumb.jpg",
+    "caption": "Venice Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 47,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-hamburg-thumb.jpg",
+    "caption": "Hamburg Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 48,
+  "fields": {
+    "tour": 4,
+    "image": "tours/gallery/2026/12/cairo-luxor-sharm-el-nice.jpg",
+    "caption": "Nice",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 49,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-cebu-city-thumb.jpg",
+    "caption": "Cebu City Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 50,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-valparaiso-thumb.jpg",
+    "caption": "Valparaiso Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 51,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-calgary-thumb.jpg",
+    "caption": "Calgary Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 52,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-varanasi-thumb.jpg",
+    "caption": "Varanasi Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 53,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-cairo.jpg",
+    "caption": "Cairo",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 54,
+  "fields": {
+    "tour": 3,
+    "image": "tours/gallery/2026/12/golden-triangle-of-i-ho-chi-minh-city-thumb.jpg",
+    "caption": "Ho Chi Minh City Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 55,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-santo-domingo.jpg",
+    "caption": "Santo Domingo",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 56,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-toronto-thumb.jpg",
+    "caption": "Toronto Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 57,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-quebec-city.jpg",
+    "caption": "Quebec City",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 58,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-mexico-city-thumb.jpg",
+    "caption": "Mexico City Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 59,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-salta.jpg",
+    "caption": "Salta",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 60,
+  "fields": {
+    "tour": 2,
+    "image": "tours/gallery/2026/12/berlin-munich-hambur-zadar.jpg",
+    "caption": "Zadar",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 61,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-rome-thumb.jpg",
+    "caption": "Rome Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 62,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-new-delhi-thumb.jpg",
+    "caption": "New Delhi Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 63,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-marseille-thumb.jpg",
+    "caption": "Marseille Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 64,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-johannesburg.jpg",
+    "caption": "Johannesburg",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 65,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-guadalajara-thumb.jpg",
+    "caption": "Guadalajara Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "tours.tourimage",
+  "pk": 66,
+  "fields": {
+    "tour": 1,
+    "image": "tours/gallery/2026/12/paris-lyon-nice-esca-johannesburg-thumb.jpg",
+    "caption": "Johannesburg Thumb",
+    "order": 1
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 1,
+  "fields": {
+    "public_id": "d0644a95-8761-43c0-b321-0a7558ca5c06",
+    "slug": "10-must-visit-destinations-in-2026-d0644a95",
+    "title": "10 Must-Visit Destinations in 2026",
+    "excerpt": "Explore ten breathtaking destinations that deserve a place on your travel bucket list this year.",
+    "content": "Explore ten breathtaking destinations that deserve a place on your travel bucket list this year.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.089Z",
+    "updated_at": "2026-12-04T14:53:20.089Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 2,
+  "fields": {
+    "public_id": "19b328c5-8039-45c5-b879-397aed472a32",
+    "slug": "packing-essentials-for-every-trip-19b328c5",
+    "title": "Packing Essentials for Every Trip",
+    "excerpt": "Learn what to pack for any adventure with a practical checklist that keeps your luggage light and organized.aqgrjkgkajbswqfgbwcvpoaiugwbbbbbbrvrewakquiapvbal/sb",
+    "content": "Learn what to pack for any adventure with a practical checklist that keeps your luggage light and organized.aqgrjkgkajbswqfgbwcvpoaiugwbbbbbbrvrewakquiapvbal/sb",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.091Z",
+    "updated_at": "2026-12-04T14:53:20.091Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 3,
+  "fields": {
+    "public_id": "5d7db29f-b558-48ab-b2da-b39f051590db",
+    "slug": "hidden-mountain-trails-worth-exploring-5d7db29f",
+    "title": "Hidden Mountain Trails Worth Exploring",
+    "excerpt": "Escape the crowds and discover scenic hiking trails with unforgettable panoramic views.",
+    "content": "Escape the crowds and discover scenic hiking trails with unforgettable panoramic views.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.092Z",
+    "updated_at": "2026-12-04T14:53:20.092Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 4,
+  "fields": {
+    "public_id": "d0573ac5-040b-4b86-9408-8e7d8371e76c",
+    "slug": "best-beaches-around-the-world-d0573ac5",
+    "title": "Best Beaches Around the World",
+    "excerpt": "From tropical islands to dramatic coastlines, discover beaches that redefine paradise.",
+    "content": "From tropical islands to dramatic coastlines, discover beaches that redefine paradise.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.093Z",
+    "updated_at": "2026-12-04T14:53:20.093Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 5,
+  "fields": {
+    "public_id": "ffd38f38-98ff-451f-978e-de0541074dc5",
+    "slug": "local-foods-you-should-try-while-traveling-ffd38f38",
+    "title": "Local Foods You Should Try While Traveling",
+    "excerpt": "Experience every destination through its authentic cuisine and unforgettable local flavors.",
+    "content": "Experience every destination through its authentic cuisine and unforgettable local flavors.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.095Z",
+    "updated_at": "2026-12-04T14:53:20.095Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 6,
+  "fields": {
+    "public_id": "65a00723-51f3-4fbd-af61-b8fcbc04fdbe",
+    "slug": "how-to-travel-on-a-budget-without-missing-the-best-experiences-65a00723",
+    "title": "How to Travel on a Budget Without Missing the Best Experiences",
+    "excerpt": "Save money while enjoying incredible adventures with smart travel planning and insider tips.",
+    "content": "Save money while enjoying incredible adventures with smart travel planning and insider tips.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.096Z",
+    "updated_at": "2026-12-04T14:53:20.096Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 7,
+  "fields": {
+    "public_id": "067b105d-a020-4094-b53e-c9b74a1e7fcd",
+    "slug": "travel-documents-checklist-before-you-fly-067b105d",
+    "title": "Travel Documents Checklist Before You Fly",
+    "excerpt": "Make sure you have every essential document ready before heading to the airport.",
+    "content": "Make sure you have every essential document ready before heading to the airport.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.097Z",
+    "updated_at": "2026-12-04T14:53:20.097Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 8,
+  "fields": {
+    "public_id": "879fec36-43d9-43ce-aec7-01c2ab179db4",
+    "slug": "sustainable-travel-tips-for-responsible-explorers-879fec36",
+    "title": "Sustainable Travel Tips for Responsible Explorers",
+    "excerpt": "Reduce your environmental impact while discovering the world's most beautiful places.",
+    "content": "Reduce your environmental impact while discovering the world's most beautiful places.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.098Z",
+    "updated_at": "2026-12-04T14:53:20.098Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 9,
+  "fields": {
+    "public_id": "e8703c41-9442-45b0-8f31-1b0613039d7c",
+    "slug": "the-ultimate-camping-guide-for-beginners-e8703c41",
+    "title": "The Ultimate Camping Guide for Beginners",
+    "excerpt": "Everything you need to know before spending your first unforgettable night under the stars.",
+    "content": "Everything you need to know before spending your first unforgettable night under the stars.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.100Z",
+    "updated_at": "2026-12-04T14:53:20.100Z"
+  }
+},
+{
+  "model": "blog.article",
+  "pk": 10,
+  "fields": {
+    "public_id": "7b9534c5-5ec7-4cd7-b487-e7c3c9ffbf55",
+    "slug": "the-most-beautiful-sunrise-spots-around-the-world-7b9534c5",
+    "title": "The Most Beautiful Sunrise Spots Around the World",
+    "excerpt": "Witness breathtaking sunrises from mountains, oceans, deserts and iconic travel destinations.",
+    "content": "Witness breathtaking sunrises from mountains, oceans, deserts and iconic travel destinations.",
+    "image": "",
+    "author": null,
+    "is_published": true,
+    "created_at": "2026-12-04T14:53:20.102Z",
+    "updated_at": "2026-12-04T14:53:20.102Z"
+  }
+},
+{
+  "model": "bookings.promocode",
+  "pk": 1,
+  "fields": {
+    "code": "NAVIORA10",
+    "discount_percent": 10,
+    "is_active": true,
+    "created_at": "2026-12-04T18:47:43.601Z"
+  }
+}
+]
