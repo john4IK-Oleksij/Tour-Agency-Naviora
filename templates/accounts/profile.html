@@ -34,6 +34,9 @@
                     </div>
                 </div>
 
+                {% if user.is_staff %}
+                    <a href="/admin/" class="btn btn--signup guide-card__btn">Open Admin Panel</a>
+                {% endif %}
                 <a href="{% url 'tours:wishlist' %}" class="btn btn--login guide-card__btn">My Wishlist</a>
                 <a href="{% url 'accounts:settings' %}" class="btn btn--signup guide-card__btn">Edit Settings</a>
                 <a href="{% url 'accounts:password_change' %}" class="btn btn--login guide-card__btn">Change Password</a>
@@ -44,6 +47,46 @@
             </aside>
 
             <div class="guide-profile__main">
+                {% if user.role == 'guide' %}
+                    <div class="guide-profile__card">
+                        <h2 class="guide-profile__heading">My Assigned Trips ({{ assigned_bookings.count }})</h2>
+                        {% if assigned_bookings %}
+                            <ul class="tour-detail__list">
+                                {% for b in assigned_bookings %}
+                                    <li class="tour-detail__summary-row">
+                                        <span>
+                                            <strong>{{ b.tour.title|default:"Custom Tour" }}</strong> — {{ b.start_date }} ({{ b.total_guests }} guests, {{ b.traveler_name }})
+                                        </span>
+                                        <span>
+                                            <a href="{% url 'bookings:messages' %}?booking={{ b.public_id }}" class="auth-split__link">Open Chat</a>
+                                        </span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="guide-profile__bio">No assigned trips yet.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="guide-profile__card">
+                        <h2 class="guide-profile__heading">Direct Inquiries ({{ direct_inquiries.count }})</h2>
+                        {% if direct_inquiries %}
+                            <ul class="tour-detail__list">
+                                {% for inq in direct_inquiries %}
+                                    <li class="tour-detail__summary-row">
+                                        <span>
+                                            <strong>{{ inq.sender_name }}</strong> ({{ inq.sender_email }}): {{ inq.message|truncatechars:120 }}
+                                        </span>
+                                        <span>{{ inq.created_at|date:"d M, Y" }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="guide-profile__bio">No direct inquiries yet.</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
                 <div class="guide-profile__card">
                     <h2 class="guide-profile__heading">My Bookings ({{ bookings.count }})</h2>
                     {% if bookings %}

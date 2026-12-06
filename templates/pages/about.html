@@ -1,18 +1,237 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}About Us — Naviora Travel{% endblock %}
 
 {% block content %}
-<section class="tour-detail">
-    <div class="tour-detail__container">
-        <h1 class="tour-detail__title">About Naviora Travel</h1>
-        <div class="tour-detail__block">
-            <h2 class="tour-detail__block-title">Our Mission</h2>
+<!-- 1. Discover Our Travel Guideline -->
+<section class="home-sec about-hero">
+    <div class="home-sec__container home-guideline">
+        <div>
+            <span class="home-sec__eyebrow">Take a Tour</span>
+            <h1 class="home-sec__title">Discover Our Travel Guideline</h1>
             <p class="tour-detail__text">
                 Naviora Travel connects curious travelers with curated ready-made tours, verified local guides,
-                and a transparent custom trip builder. Whether you join a signature itinerary or craft a bespoke
-                journey to any of our 60+ destinations, every detail is handled with care and security.
+                and a transparent custom trip builder across 60+ destinations worldwide.
             </p>
+            <ul class="home-guideline__list">
+                <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Handpicked routes and authentic local experiences</li>
+                <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Instant PDF travel voucher and secure checkout</li>
+                <li class="home-guideline__item"><span class="home-guideline__check" aria-hidden="true">✓</span> Flexible custom tour builder for any destination</li>
+            </ul>
+            <a href="{% url 'tours:list' %}" class="btn btn--signup">Explore tours</a>
+        </div>
+        <div>
+            <img src="{% static 'assets/img/beach.webp' %}" alt="Naviora Travel Guideline" class="home-guideline__photo" fetchpriority="high">
+        </div>
+    </div>
+</section>
+
+<!-- 2. Find Travel Perfection (3 Steps) -->
+<section class="home-sec home-sec--muted">
+    <div class="home-sec__container">
+        <div class="home-sec__center">
+            <span class="home-sec__eyebrow">3 Steps for the Perfect Trip</span>
+            <h2 class="home-sec__title">Find Travel Perfection</h2>
+            <p class="home-sec__subtitle">Pick a ready-made itinerary or craft a bespoke trip tailored to your dates, budget, and travel style.</p>
+            <a href="{% url 'custom_tours:builder' %}" class="btn btn--signup">Book now</a>
+        </div>
+        <div class="home-steps">
+            <article class="home-steps__card">
+                <span class="home-steps__icon home-steps__icon--blue" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+                </span>
+                <h3 class="home-steps__title">Tell us what you want to do</h3>
+                <p class="home-steps__text">Choose your dream destination, travel dates, and preferred pace from 60+ curated cities.</p>
+            </article>
+            <article class="home-steps__card">
+                <span class="home-steps__icon home-steps__icon--yellow" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                </span>
+                <h3 class="home-steps__title">Share your travel preference</h3>
+                <p class="home-steps__text">Select transport, local activities, hotel amenities, and an optional verified tour guide.</p>
+            </article>
+            <article class="home-steps__card">
+                <span class="home-steps__icon home-steps__icon--pink" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+                <h3 class="home-steps__title">We'll give you recommendations</h3>
+                <p class="home-steps__text">Get transparent server-verified pricing, instant confirmation, and your branded PDF voucher.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 3. FAQ — Do you have some Questions? (4 tabs x 5 accordion items) -->
+<section class="faq-section" id="faq">
+    <div class="faq-section__container" data-guide-tabs>
+        <div class="faq-section__head">
+            <span class="home-sec__eyebrow">Learn How to Get Started</span>
+            <h2 class="faq-section__title">Do you have some Questions?</h2>
+            <p class="faq-section__subtitle">Find quick answers about booking tours, custom itineraries, payments, and our verified local guides.</p>
+        </div>
+
+        <div class="faq-section__tabs" role="tablist">
+            <button type="button" class="guide-figma__tab guide-figma__tab--active" data-guide-tab="general" role="tab" aria-selected="true">General</button>
+            <button type="button" class="guide-figma__tab" data-guide-tab="booking" role="tab" aria-selected="false">Booking &amp; Trips</button>
+            <button type="button" class="guide-figma__tab" data-guide-tab="payments" role="tab" aria-selected="false">Payments</button>
+            <button type="button" class="guide-figma__tab" data-guide-tab="guides" role="tab" aria-selected="false">Safety &amp; Guides</button>
+        </div>
+
+        <!-- Tab 1: General -->
+        <div class="faq-section__list" data-guide-panel="general">
+            <details class="faq-item" open>
+                <summary class="faq-item__q">What is Naviora Travel and how does it work?</summary>
+                <div class="faq-item__a">
+                    <p>Naviora Travel is a full-service travel platform offering curated multi-city ready tours as well as a flexible Custom Tour Builder with verified local guides and instant PDF vouchers.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Do I need an account to browse tours and guides?</summary>
+                <div class="faq-item__a">
+                    <p>No, you can freely browse all tours, photo galleries, destinations, blog articles, and guide profiles. An account is only required when you save to Wishlist, book a trip, or message a guide.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Which destinations does Naviora Travel cover?</summary>
+                <div class="faq-item__a">
+                    <p>We currently operate across 5 continents, 17 countries, and 60+ curated cities — from European cultural capitals to coastal escapes and adventure routes.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Can I build a completely custom itinerary?</summary>
+                <div class="faq-item__a">
+                    <p>Yes! Use our Build Tour page to pick your destination city, dates, transport, activities, hotel amenities, and an optional local guide with live server-verified pricing.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">How can I contact Naviora customer support?</summary>
+                <div class="faq-item__a">
+                    <p>Our travel managers are available 7 days a week via the Contact page, or directly inside your Message Center once you have an active booking.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+        </div>
+
+        <!-- Tab 2: Booking & Trips -->
+        <div class="faq-section__list" data-guide-panel="booking" hidden>
+            <details class="faq-item" open>
+                <summary class="faq-item__q">How do I receive my travel voucher after booking?</summary>
+                <div class="faq-item__a">
+                    <p>As soon as your payment is confirmed, your branded PDF travel voucher is emailed to you automatically and remains available for download anytime in your Profile.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Can I change my travel dates or number of guests?</summary>
+                <div class="faq-item__a">
+                    <p>Yes, date and guest adjustments are available up to 48 hours before departure, subject to slot availability. Reach out to our manager team to update your reservation.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">What is your cancellation policy?</summary>
+                <div class="faq-item__a">
+                    <p>We offer free cancellation up to 48 hours prior to your scheduled departure date. Refunds are processed back to your original payment method within 5–7 business days.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Are airport transfers and breakfast included?</summary>
+                <div class="faq-item__a">
+                    <p>Each ready-made tour clearly lists all Included and Excluded services on its detail page. In the Custom Tour Builder, you can toggle breakfast and transfers as needed.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">When can I leave a verified review for my trip?</summary>
+                <div class="faq-item__a">
+                    <p>To keep ratings authentic, reviews are unlocked automatically once your booked tour is marked as Completed. You will receive a notification and a Rate this tour link in your cabinet.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+        </div>
+
+        <!-- Tab 3: Payments -->
+        <div class="faq-section__list" data-guide-panel="payments" hidden>
+            <details class="faq-item" open>
+                <summary class="faq-item__q">What payment methods do you accept?</summary>
+                <div class="faq-item__a">
+                    <p>We accept major Credit &amp; Debit Cards (Visa, Mastercard), PayPal, Bank Transfer, and Pay at Office options during our 3-step Confirm &amp; Pay checkout.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">How do promo codes work?</summary>
+                <div class="faq-item__a">
+                    <p>Enter your promo code directly in the tour booking sidebar or at checkout. Valid codes are verified server-side and immediately apply the discount to your total.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Are there any hidden booking fees?</summary>
+                <div class="faq-item__a">
+                    <p>No hidden fees. Every price estimate — both for ready tours and custom itineraries — is calculated transparently on the server before you confirm payment.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Is my payment and personal data secure?</summary>
+                <div class="faq-item__a">
+                    <p>Yes. Naviora Travel enforces strict HTTPS/CSRF protection, isolated booking access controls (IDOR protection), and full account anonymization upon request.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Can I get an invoice or receipt for business travel?</summary>
+                <div class="faq-item__a">
+                    <p>Your downloadable PDF travel voucher includes full booking details, traveler names, dates, and total paid amount. Contact our team if you need a corporate VAT invoice.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+        </div>
+
+        <!-- Tab 4: Safety & Guides -->
+        <div class="faq-section__list" data-guide-panel="guides" hidden>
+            <details class="faq-item" open>
+                <summary class="faq-item__q">How are Naviora tour guides verified?</summary>
+                <div class="faq-item__a">
+                    <p>Every guide on Naviora undergoes identity verification, language assessment, and destination certification before being approved and assigned to countries and tours.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Can I message my tour guide before booking?</summary>
+                <div class="faq-item__a">
+                    <p>Yes! Open any guide's profile and click the Contact button to send them a personal inquiry about availability, languages, or custom route ideas.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">How do I chat with my guide after booking?</summary>
+                <div class="faq-item__a">
+                    <p>Once your booking is confirmed, you can open Message Center from the notification bell or your confirmation screen to chat directly with your assigned guide.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">Are guides available in multiple languages?</summary>
+                <div class="faq-item__a">
+                    <p>Yes, our local guides speak English, French, German, Spanish, Italian, and more. Spoken languages are listed clearly on every guide card and profile.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-item__q">What happens if I need emergency support during a trip?</summary>
+                <div class="faq-item__a">
+                    <p>Our 24/7 support managers monitor active trips and can assist with rebooking, local emergencies, or guide replacements whenever needed.</p>
+                    <a href="{% url 'contact' %}" class="faq-item__btn">Learn more</a>
+                </div>
+            </details>
         </div>
     </div>
 </section>

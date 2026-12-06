@@ -10,12 +10,13 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from accounts.forms import ProfileUpdateForm
+from accounts.models import GuideInquiry, User
 from bookings.models import Booking
 from custom_tours.models import CustomTourRequest
 
 
 class ProfileDashboardView(LoginRequiredMixin, TemplateView):
-    """Personal cabinet showing only the authenticated user's bookings and custom requests."""
+    """Personal cabinet showing traveler bookings or guide assigned trips & inquiries."""
 
     template_name = "accounts/profile.html"
 
@@ -32,6 +33,15 @@ class ProfileDashboardView(LoginRequiredMixin, TemplateView):
             .select_related("destination_city__country", "preferred_guide__user")
             .order_by("-created_at")
         )
+        if isinstance(user, User) and user.role == User.Role.GUIDE:
+            context["assigned_bookings"] = (
+                Booking.objects.filter(guide__user=user)
+                .select_related("tour__country", "user")
+                .order_by("-created_at")
+            )
+            context["direct_inquiries"] = (
+                GuideInquiry.objects.filter(guide__user=user).order_by("-created_at")[:20]
+            )
         return context
 
 

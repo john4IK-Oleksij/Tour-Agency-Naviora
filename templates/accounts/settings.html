@@ -10,7 +10,7 @@
             <p class="builder-section__subtitle">Update your contact info, avatar, and email preferences.</p>
         </div>
 
-        <form method="post" enctype="multipart/form-data" class="builder-section__step">
+        <form method="post" enctype="multipart/form-data" class="builder-section__step settings-form">
             {% csrf_token %}
             <div class="builder-section__row">
                 <div class="builder-section__field">
@@ -29,27 +29,31 @@
                     <label for="id_phone" class="builder-section__label">Phone</label>
                     {{ form.phone }}
                 </div>
-                <div class="builder-section__field">
+            </div>
+            <div class="settings-form__stack">
+                <div class="builder-section__field settings-form__avatar-field">
                     <label for="id_avatar" class="builder-section__label">Avatar (JPG, PNG, WEBP, max 5 MB)</label>
                     {{ form.avatar }}
                 </div>
+                <label for="id_is_subscribed" class="settings-form__check">
+                    {{ form.is_subscribed }}
+                    <span>Subscribe to weekly travel deals and updates</span>
+                </label>
+                <div>
+                    <button type="submit" class="auth-split__submit">Save Changes</button>
+                </div>
             </div>
-            <label for="id_is_subscribed" class="auth-split__checkbox-row">
-                {{ form.is_subscribed }}
-                <span class="auth-split__checkbox-text">Subscribe to weekly travel deals and updates</span>
-            </label>
-            <button type="submit" class="auth-split__submit">Save Changes</button>
         </form>
 
-        <div class="builder-section__step">
-            <h2 class="builder-section__step-title">Danger Zone (GDPR)</h2>
-            <p class="tour-detail__text">
+        <div class="builder-section__step settings-danger-zone">
+            <h2 class="builder-section__step-title settings-danger-zone__title">Danger Zone</h2>
+            <p class="tour-detail__text settings-danger-zone__text">
                 Deleting your profile permanently anonymizes your personal data and deactivates your account.
                 Financial booking records are preserved anonymously for legal accounting.
             </p>
             <form method="post" action="{% url 'accounts:delete_account' %}">
                 {% csrf_token %}
-                <button type="submit" class="btn btn--login" onclick="return confirm('Permanently delete and anonymize your profile? This cannot be undone.')">
+                <button type="submit" class="btn settings-danger-zone__btn" onclick="return confirm('Permanently delete and anonymize your profile? This cannot be undone.')">
                     Delete My Profile
                 </button>
             </form>

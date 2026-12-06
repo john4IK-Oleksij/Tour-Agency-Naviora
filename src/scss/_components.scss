@@ -164,7 +164,7 @@ $nv-bg-soft: #f8fafc;
  * Join Our Newsletter Section (.subscribe — exact original layout)
  * -------------------------------------------------------------------------- */
 .subscribe {
-  padding: 4.5rem 0;
+  padding: 4.5rem 0 7.5rem;
   background-color: $nv-white;
   overflow: hidden;
 
@@ -228,6 +228,7 @@ $nv-bg-soft: #f8fafc;
     padding: 12px 48px 12px 18px;
     font-size: 14px;
     color: $nv-text;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 
     &::placeholder {
       font-size: 14px;
@@ -235,9 +236,15 @@ $nv-bg-soft: #f8fafc;
       color: $nv-muted;
     }
 
+    &:hover {
+      background-color: var(--border-hover, #f1f5f9);
+      border-color: $nv-primary;
+    }
+
     &:focus {
       outline: none;
       border-color: $nv-primary;
+      background-color: $nv-white;
     }
   }
 
@@ -245,7 +252,7 @@ $nv-bg-soft: #f8fafc;
     position: absolute;
     top: 50%;
     right: 6px;
-    transform: translateY(-50%);
+    translate: 0 -50%;
     width: 32px;
     height: 32px;
     display: flex;
@@ -478,14 +485,15 @@ $nv-bg-soft: #f8fafc;
     border-bottom: 2px solid $nv-border;
     color: $nv-muted;
 
-    &--done {
+    &--done,
+    &--active {
       border-color: $nv-primary;
       color: $nv-primary;
-    }
 
-    &--active {
-      border-color: $nv-text;
-      color: $nv-text;
+      .checkout-steps__num {
+        background-color: $nv-primary;
+        color: $nv-white;
+      }
     }
   }
 
@@ -493,7 +501,7 @@ $nv-bg-soft: #f8fafc;
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background-color: currentColor;
+    background-color: #cbd5e1;
     color: $nv-white;
     display: inline-flex;
     align-items: center;
@@ -609,11 +617,14 @@ $nv-bg-soft: #f8fafc;
   &__thread-info {
     display: flex;
     flex-direction: column;
-    font-size: 0.85rem;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
 
     span {
       color: $nv-muted;
       font-size: 0.78rem;
+      line-height: 1.4;
     }
   }
 
@@ -629,18 +640,26 @@ $nv-bg-soft: #f8fafc;
   &__chat-head {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 1rem 1.25rem;
+    gap: 0.95rem;
+    padding: 1.1rem 1.25rem;
     border-bottom: 1px solid $nv-border;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
 
     h2 {
       margin: 0;
       font-size: 1.05rem;
+      line-height: 1.3;
     }
 
     p {
-      margin: 0.2rem 0 0;
-      font-size: 0.8rem;
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.4;
       color: $nv-muted;
     }
   }
@@ -707,7 +726,8 @@ $nv-bg-soft: #f8fafc;
  * Figma 1-to-1 Sticky Aside Additions
  * -------------------------------------------------------------------------- */
 .aside-price {
-  margin-bottom: 1rem;
+  display: grid;
+  gap: 12px;
 
   &__row {
     display: flex;
@@ -1018,4 +1038,1111 @@ $nv-bg-soft: #f8fafc;
       fill: currentColor;
     }
   }
+}
+
+/* --------------------------------------------------------------------------
+ * Figma Polish — Header & Footer (Step 1 of FRONTEND_SPECS.md)
+ * -------------------------------------------------------------------------- */
+.header {
+  border-bottom: 1px solid $nv-border;
+
+  &__logo {
+    padding-right: 1.5rem;
+    border-right: 1px solid $nv-border;
+
+    @media (max-width: 767.98px) {
+      padding-right: 0;
+      border-right: 0;
+    }
+  }
+}
+
+.footer {
+  border-top: 1px solid $nv-border;
+
+  &__title--community {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__copy {
+    border-top: 1px solid $nv-border;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Tour Detail Hero Collage & Expanded Masonry Gallery (Zero JS)
+ * -------------------------------------------------------------------------- */
+.tour-hero-collage {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+  align-items: stretch;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__main {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 360px;
+
+    > .tour-hero-collage__img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__thumbs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  &__thumb {
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__btn {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    background-color: $nv-white;
+    color: $nv-text;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    white-space: nowrap;
+
+    &:hover {
+      background-color: $nv-bg-soft;
+    }
+  }
+}
+
+.tour-masonry {
+  column-count: 3;
+  column-gap: 14px;
+  margin-top: 1.5rem;
+
+  @media (max-width: 900px) {
+    column-count: 2;
+  }
+
+  @media (max-width: 540px) {
+    column-count: 1;
+  }
+
+  &__item {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.35s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.tour-detail__icon-btn {
+  &.nv-tour-card__favorite--active,
+  &[aria-pressed="true"] {
+    color: #f43f5e;
+    border-color: #f43f5e;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Figma Guide Profile (.guide-figma)
+ * -------------------------------------------------------------------------- */
+.guide-figma {
+  padding-top: 76px;
+  padding-bottom: 4rem;
+
+  &__cover {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+  }
+
+  &__cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    margin-top: -110px;
+    background-color: $nv-white;
+    border-radius: 24px;
+    border: 1px solid $nv-border;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__avatar-wrap {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    margin-bottom: 1rem;
+  }
+
+  &__avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__verified {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #3b82f6;
+    color: $nv-white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid $nv-white;
+  }
+
+  &__name {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__rating {
+    margin: 0 0 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: $nv-text;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__contact-btn {
+    padding: 0.65rem 1.5rem;
+  }
+
+  &__divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: $nv-border;
+    margin: 1.5rem 0 1rem;
+  }
+
+  &__since {
+    margin: 0;
+    font-size: 0.8rem;
+    color: $nv-muted;
+  }
+
+  &__main {
+    padding-top: 2rem;
+  }
+
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  &__tab {
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $nv-muted;
+    text-decoration: none;
+
+    &--active {
+      background-color: $nv-text;
+      color: $nv-white;
+    }
+  }
+
+  &__section {
+    margin-bottom: 3rem;
+  }
+
+  &__heading {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__bio {
+    margin: 0 0 1.5rem;
+    color: $nv-muted;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  &__specs {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  &__spec-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 1rem;
+    font-size: 0.92rem;
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+
+    dt {
+      color: $nv-muted;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      color: $nv-text;
+    }
+  }
+
+  &__tours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Custom Tour Builder & Submitted Summary Spacing
+ * -------------------------------------------------------------------------- */
+.builder-section__summary-row {
+  padding: 0.65rem 0;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid $nv-border;
+  line-height: 1.5;
+}
+
+.builder-section__summary-total {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.builder-section__title {
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+.builder-section__subtitle {
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+ * Figma Complete Order Card (.complete-card)
+ * -------------------------------------------------------------------------- */
+.complete-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: stretch;
+  background-color: $nv-white;
+  border: 1px solid $nv-border;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  &__title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__tour {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $nv-muted;
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background-color: $nv-bg-soft;
+    margin-bottom: 1.25rem;
+
+    span {
+      display: block;
+      font-size: 0.78rem;
+      color: $nv-muted;
+      margin-bottom: 0.35rem;
+    }
+
+    strong {
+      font-size: 0.95rem;
+      color: $nv-text;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  &__media {
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 280px;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Profile Settings & Danger Zone (.settings-form, .settings-danger-zone)
+ * -------------------------------------------------------------------------- */
+.settings-form {
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    margin-top: 1.25rem;
+  }
+
+  &__avatar-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    color: $nv-muted;
+
+    input[type="checkbox"] {
+      width: auto;
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    input[type="file"] {
+      width: auto;
+    }
+  }
+
+  &__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: $nv-text;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+  }
+}
+
+.settings-danger-zone {
+  margin-top: 1.5rem;
+  border-color: #f87171;
+  background-color: #fef2f2;
+
+  &__title {
+    color: #b91c1c;
+    margin-bottom: 0.65rem;
+  }
+
+  &__text {
+    margin-bottom: 1.25rem;
+    color: #7f1d1d;
+  }
+
+  &__btn {
+    border: 1px solid #ef4444;
+    color: #b91c1c;
+    background-color: $nv-white;
+    border-radius: 999px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #ef4444;
+      color: $nv-white;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Auth Card Form Inputs (Change Password, etc.)
+ * -------------------------------------------------------------------------- */
+.auth-card {
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $nv-text;
+    margin-bottom: 0.4rem;
+  }
+
+  input[type="password"],
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid $nv-border;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    color: $nv-text;
+    background-color: $nv-white;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $nv-primary;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Home Promo Video Box (.nv-video-box) & Figma Contact Us (.contact-figma)
+ * -------------------------------------------------------------------------- */
+.nv-video-box {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #0f172a;
+
+  &--playing {
+    cursor: default;
+
+    .nv-video-box__play {
+      display: none;
+    }
+  }
+
+  &__video {
+    width: 100%;
+    max-height: 540px;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 0;
+    background-color: $nv-white;
+    color: $nv-muted;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: $nv-primary;
+      color: $nv-white;
+    }
+  }
+}
+
+.contact-figma {
+  padding: 7.5rem 0 5rem;
+
+  &__container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  &__head {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: $nv-muted;
+    font-size: 0.95rem;
+  }
+
+  &__info-card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 2.75rem 3rem;
+    border-radius: 24px;
+    border: 1px solid $nv-border;
+    background-color: $nv-white;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.06);
+    margin-bottom: 4.5rem;
+
+    @media (max-width: 767.98px) {
+      grid-template-columns: 1fr;
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  &__info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: $nv-primary;
+    color: $nv-white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    color: $nv-muted;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $nv-text;
+  }
+
+  &__form-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  &__form-title {
+    margin: 0 0 0.5rem;
+    text-align: center;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__form-sub {
+    margin: 0 0 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: $nv-muted;
+    line-height: 1.5;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  &__flabel {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: $nv-muted;
+    margin-bottom: 0.45rem;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid $nv-border;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: $nv-text;
+    background-color: $nv-white;
+
+    &:focus {
+      outline: none;
+      border-color: $nv-primary;
+    }
+  }
+
+  &__submit-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  &__submit {
+    padding: 0.8rem 2.75rem;
+  }
+}
+
+.contact-figma__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: $nv-muted;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: $nv-text;
+    flex-shrink: 0;
+  }
+}
+
+.contact-figma__socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+
+  a {
+    color: $nv-muted;
+    display: inline-flex;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $nv-primary;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Personal Guide Contact Modal (.nv-modal)
+ * -------------------------------------------------------------------------- */
+.nv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+  }
+
+  &__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    background-color: $nv-white;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid $nv-border;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: $nv-text;
+
+      &:focus {
+        outline: none;
+        border-color: $nv-primary;
+      }
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__close {
+    border: 0;
+    background: transparent;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $nv-muted;
+    cursor: pointer;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Figma 404 Page (.page-404)
+ * -------------------------------------------------------------------------- */
+.page-404 {
+  padding: 8.5rem 1.25rem 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  &__circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+
+    &--outer {
+      width: 380px;
+      height: 380px;
+      background-color: rgba(241, 245, 249, 0.55);
+    }
+
+    &--inner {
+      width: 260px;
+      height: 260px;
+      background-color: rgba(241, 245, 249, 0.9);
+    }
+  }
+
+  &__plane {
+    position: absolute;
+    color: #94a3b8;
+    opacity: 0.7;
+    pointer-events: none;
+
+    &--tl {
+      top: 48px;
+      left: 24px;
+      transform: rotate(-35deg);
+    }
+
+    &--tr {
+      top: 10px;
+      right: 90px;
+      transform: rotate(35deg);
+    }
+
+    &--bl {
+      bottom: 65px;
+      left: 16px;
+      transform: rotate(45deg);
+    }
+
+    &--br {
+      top: 170px;
+      right: 16px;
+      transform: rotate(-60deg);
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__code {
+    margin: 0;
+    font-size: clamp(4.5rem, 11vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: $nv-text;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: $nv-text;
+  }
+
+  &__text {
+    margin: 0 0 0.75rem;
+    max-width: 340px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $nv-muted;
+  }
+
+  &__btn {
+    padding: 0.75rem 1.85rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * About Page FAQ Accordion (.faq-section)
+ * -------------------------------------------------------------------------- */
+.about-hero {
+  padding-top: 7.5rem;
+}
+
+.faq-section {
+  padding: 5rem 0;
+  background-color: $nv-white;
+
+  &__container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  &__head {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    margin: 0.4rem 0 0.75rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+    font-weight: 700;
+    color: $nv-text;
+  }
+
+  &__subtitle {
+    margin: 0 auto;
+    max-width: 520px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: $nv-muted;
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  &__list {
+    border-top: 1px solid $nv-border;
+  }
+}
+
+.faq-item {
+  border-bottom: 1px solid $nv-border;
+  padding: 1.25rem 0;
+
+  &__q {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $nv-text;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid $nv-muted;
+      border-bottom: 2px solid $nv-muted;
+      transform: rotate(45deg);
+      transform-origin: center;
+      flex-shrink: 0;
+      margin-right: 4px;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] &__q::after {
+    transform: rotate(-135deg);
+  }
+
+  &__a {
+    padding-top: 0.85rem;
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: #334155;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid $nv-border;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $nv-text;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: $nv-primary;
+      color: $nv-primary;
+    }
+  }
+}
+
+/* Global button content centering across all pages */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }

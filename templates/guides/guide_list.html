@@ -31,7 +31,7 @@
                         </div>
                         <div class="guide-card__stats">
                             <span>★ {{ guide.rating }}</span>
-                            <span class="guide-card__rate">${{ guide.daily_rate }}/day</span>
+                            <span class="guide-card__rate">${{ guide.daily_rate|floatformat:0 }}/day</span>
                         </div>
                         <a href="{% url 'guides:detail' guide.slug %}" class="btn btn--signup guide-card__btn">View profile</a>
                     </article>

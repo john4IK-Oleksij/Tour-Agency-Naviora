@@ -6,9 +6,10 @@
 <section class="builder-section">
     <div class="builder-section__container">
         <div class="builder-section__header">
-            <h1 class="builder-section__title">Complete Payment</h1>
+            <h1 class="builder-section__title">Confirm &amp; Pay</h1>
             <p class="builder-section__subtitle">Booking Reference: <strong>{{ booking.public_id }}</strong></p>
         </div>
+        {% include "bookings/_steps.html" with step=2 %}
 
         <form method="post" class="builder-section__layout">
             {% csrf_token %}

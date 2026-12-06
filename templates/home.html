@@ -12,7 +12,7 @@
 <div class="index">
     <section class="page__hero hero">
         <div class="hero__bg">
-            <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="Naviora Travel Hero">
+            <img src="{% static 'assets/img/hero-bg.webp' %}" alt="Naviora Travel Hero" fetchpriority="high" decoding="async">
         </div>
         <div class="hero__container">
             <div class="hero__body">
@@ -169,7 +169,7 @@
         <div class="catalog-section__container">
             <div class="catalog-section__header">
                 <div class="catalog-section__heading">
-                    <h2 class="catalog-section__title" data-nv-results-heading>Popular This Week</h2>
+                    <h2 class="catalog-section__title" data-nv-results-heading>Discover Weekly</h2>
                     <p class="catalog-section__subtitle">Discover the most popular trips travelers are booking this week.</p>
                 </div>
                 <a href="{% url 'tours:list' %}" class="btn btn--signup">View all tours</a>
@@ -237,7 +237,7 @@
                 <a href="{% url 'about' %}" class="btn btn--signup">Learn more</a>
             </div>
             <div>
-                <img src="{% static 'assets/img/beach.jpg' %}" alt="Naviora Travel Guideline" class="home-guideline__photo" loading="lazy">
+                <img src="{% static 'assets/img/beach.webp' %}" alt="Naviora Travel Guideline" class="home-guideline__photo" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -278,18 +278,22 @@
             </div>
             <div class="catalog-section__grid">
                 {% for city in popular_cities %}
-                    <article class="nv-tour-card">
-                        <div class="nv-tour-card__media">
-                            <a href="{% url 'custom_tours:builder' %}" class="nv-tour-card__media-link">
-                                <img src="/static/img/cities/{{ city.slug }}.jpg" alt="{{ city.name }}" class="nv-tour-card__img" loading="lazy">
+                    <article class="nv-tour-card tourcard">
+                        <div class="tourcard__media">
+                            <a href="{% url 'custom_tours:builder' %}" class="tourcard__media-link">
+                                <img src="/static/img/cities/{{ city.slug }}.jpg" alt="{{ city.name }}" class="tourcard__image" loading="lazy">
                             </a>
                             <span class="nv-tour-card__badge nv-tour-card__badge--adventure">★ {{ city.rating }}</span>
                         </div>
-                        <div class="nv-tour-card__body">
-                            <h3 class="nv-tour-card__title"><a href="{% url 'custom_tours:builder' %}">{{ city.name }}</a></h3>
-                            <div class="nv-tour-card__meta">
-                                <span>{{ city.country.name }}</span>
-                                <span class="nv-tour-card__price">From ${{ city.price_per_night }}/night</span>
+                        <div class="tourcard__content">
+                            <div class="tourcard__descr">
+                                <a href="{% url 'custom_tours:builder' %}" class="tourcard__link">
+                                    <h3 class="tourcard__title">{{ city.name }}</h3>
+                                </a>
+                                <div class="tourcard__info">
+                                    <span class="tourcard__location">{{ city.country.name }}</span>
+                                    <span class="tourcard__price-current">From ${{ city.price_per_night|floatformat:0 }}/night</span>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -554,7 +558,17 @@
                 </div>
                 <a href="{% url 'tours:list' %}" class="btn btn--signup">Book now</a>
             </div>
-            <img src="{% static 'assets/img/video-poster.jpg' %}" alt="Book a ticket and just leave" class="home-banner__img" loading="lazy">
+            <div class="nv-video-box" data-nv-video-box>
+                <video class="nv-video-box__video" playsinline preload="none" poster="{% static 'assets/img/video-poster.webp' %}" data-nv-video>
+                    <source src="{% static 'assets/video/NavioraTravel.mp4' %}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button type="button" class="nv-video-box__play" aria-label="Play video" data-nv-video-play>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M21.409 9.353a2.998 2.998 0 0 1 0 5.294L8.597 21.614C6.534 22.737 4 21.277 4 18.968V5.033c0-2.31 2.534-3.769 4.597-2.648z" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -570,17 +584,22 @@
             </div>
             <div class="home-blog">
                 {% for article in latest_articles %}
-                    <article class="nv-tour-card">
-                        <div class="nv-tour-card__media">
-                            <a href="{% url 'blog:detail' article.slug %}" class="nv-tour-card__media-link">
-                                <img src="{{ article.display_image_url }}" alt="{{ article.title }}" class="nv-tour-card__img" loading="lazy">
+                    <article class="nv-tour-card tourcard">
+                        <div class="tourcard__media">
+                            <a href="{% url 'blog:detail' article.slug %}" class="tourcard__media-link">
+                                <img src="{{ article.display_image_url }}" alt="{{ article.title }}" class="tourcard__image" loading="lazy">
                             </a>
                         </div>
-                        <div class="nv-tour-card__body">
-                            <h3 class="nv-tour-card__title"><a href="{% url 'blog:detail' article.slug %}">{{ article.title }}</a></h3>
-                            <p class="tour-detail__text">{{ article.excerpt|truncatewords:16 }}</p>
-                            <div class="nv-tour-card__meta">
-                                <span>{{ article.created_at|date:"d M, Y" }}</span>
+                        <div class="tourcard__content">
+                            <div class="tourcard__descr">
+                                <a href="{% url 'blog:detail' article.slug %}" class="tourcard__link">
+                                    <h3 class="tourcard__title">{{ article.title }}</h3>
+                                </a>
+                                <p class="tour-detail__text">{{ article.excerpt|truncatewords:16 }}</p>
+                            </div>
+                            <span class="tourcard__decor"></span>
+                            <div class="tourcard__footer">
+                                <span class="tourcard__date">{{ article.created_at|date:"d M, Y" }}</span>
                             </div>
                         </div>
                     </article>

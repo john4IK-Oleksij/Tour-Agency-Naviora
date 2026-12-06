@@ -14,7 +14,7 @@ from django.views.generic import DetailView, ListView
 from accounts.email_utils import send_with_retry
 from accounts.forms import GuideInquiryForm
 from accounts.mixins import ManagerOrAdminRequiredMixin
-from accounts.models import GuideProfile
+from accounts.models import GuideProfile, Notification
 from locations.models import City
 
 security_logger = logging.getLogger("django.security")
@@ -100,6 +100,13 @@ class GuideInquiryCreateView(View):
             inquiry = form.save(commit=False)
             inquiry.guide = guide
             inquiry.save()
+
+            Notification.objects.create(
+                user=guide.user,
+                title=f"New inquiry from {inquiry.sender_name}",
+                body=inquiry.message[:140],
+                link="/accounts/profile/",
+            )
 
             recipient = guide.contact_email or guide.user.email
             if recipient:

@@ -6,9 +6,10 @@
 <section class="builder-section">
     <div class="builder-section__container">
         <div class="builder-section__header">
-            <h1 class="builder-section__title">Confirm &amp; Book</h1>
+            <h1 class="builder-section__title">Confirm &amp; Pay</h1>
             <p class="builder-section__subtitle">{{ tour.title }} — {{ tour.country.name }}</p>
         </div>
+        {% include "bookings/_steps.html" with step=1 %}
 
         <form method="post" class="builder-section__layout">
             {% csrf_token %}
@@ -18,11 +19,11 @@
                     <div class="builder-section__row">
                         <div class="builder-section__field">
                             <label for="id_start_date" class="builder-section__label">Start Date</label>
-                            <input type="date" id="id_start_date" name="start_date" class="builder-section__input" required>
+                            <input type="date" id="id_start_date" name="start_date" value="{{ request.GET.start_date|default:'' }}" class="builder-section__input" required>
                         </div>
                         <div class="builder-section__field">
                             <label for="id_adults" class="builder-section__label">Adults</label>
-                            <input type="number" id="id_adults" name="adults" value="1" min="1" max="{{ tour.available_slots }}" class="builder-section__input" required>
+                            <input type="number" id="id_adults" name="adults" value="{{ request.GET.guests|default:'1' }}" min="1" max="{{ tour.available_slots }}" class="builder-section__input" required>
                         </div>
                         <div class="builder-section__field">
                             <label for="id_children" class="builder-section__label">Children</label>

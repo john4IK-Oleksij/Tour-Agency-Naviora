@@ -1,38 +1,53 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Booking Complete — Naviora Travel{% endblock %}
 
 {% block content %}
-<section class="auth-section">
-    <div class="auth-section__container">
-        <div class="auth-card">
-            <h1 class="auth-card__title">Congratulations!</h1>
-            <p class="auth-card__subtitle">Your booking <strong>{{ booking.public_id }}</strong> is confirmed.</p>
+<section class="home-sec">
+    <div class="home-sec__container">
+        <div class="complete-card">
+            <div class="complete-card__body">
+                <span class="home-sec__eyebrow">Thank you!</span>
+                <h1 class="complete-card__title">Your order has been received</h1>
+                <p class="complete-card__tour">{{ booking.tour.title|default:"Custom Tour" }}</p>
 
-            <div class="builder-section__summary-row">
-                <span>Tour</span>
-                <strong>{{ booking.tour.title }}</strong>
-            </div>
-            <div class="builder-section__summary-row">
-                <span>Start Date</span>
-                <strong>{{ booking.start_date }}</strong>
-            </div>
-            <div class="builder-section__summary-row">
-                <span>Payment</span>
-                <strong>{{ booking.get_payment_status_display }} ({{ booking.get_payment_method_display }})</strong>
-            </div>
-            <div class="builder-section__summary-total">
-                <span>Total Paid</span>
-                <span class="builder-section__total-price">${{ booking.total_price }}</span>
+                <div class="complete-card__meta">
+                    <div>
+                        <span>Check-in</span>
+                        <strong>{{ booking.start_date }}</strong>
+                    </div>
+                    <div>
+                        <span>Guests</span>
+                        <strong>{{ booking.total_guests }}</strong>
+                    </div>
+                    <div>
+                        <span>Payment</span>
+                        <strong>{{ booking.get_payment_status_display }}</strong>
+                    </div>
+                    <div>
+                        <span>Reference</span>
+                        <strong>{{ booking.public_id|stringformat:"s"|slice:":8" }}</strong>
+                    </div>
+                </div>
+
+                <div class="builder-section__summary-total">
+                    <span>Total Paid</span>
+                    <span class="builder-section__total-price">${{ booking.total_price|floatformat:0 }}</span>
+                </div>
+
+                <div class="complete-card__actions">
+                    <a href="{% url 'accounts:profile' %}" class="btn btn--login">Your trip</a>
+                    <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--login">PDF Voucher</a>
+                    <a href="{% url 'bookings:messages' %}?booking={{ booking.public_id }}" class="btn btn--signup">Chat with your tour guide</a>
+                </div>
             </div>
 
-            <div class="auth-split__form">
-                <a href="{% url 'bookings:voucher_pdf' booking.public_id %}" class="btn btn--signup auth-split__submit">Download PDF Voucher</a>
-            </div>
-
-            <p class="auth-split__footer">
-                <a href="{% url 'tours:list' %}" class="auth-split__link">Explore more tours</a>
-            </p>
+            {% if booking.tour %}
+                <div class="complete-card__media">
+                    <img src="{{ booking.tour.display_image_url }}" alt="{{ booking.tour.title }}" class="complete-card__img">
+                </div>
+            {% endif %}
         </div>
     </div>
 </section>

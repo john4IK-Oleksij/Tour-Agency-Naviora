@@ -24,7 +24,7 @@
                             <select id="id_city_slug" name="city_slug" class="builder-section__input" required data-builder-city>
                                 <option value="" selected disabled>Select destination city...</option>
                                 {% for city in cities %}
-                                    <option value="{{ city.slug }}">{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night }}/night)</option>
+                                    <option value="{{ city.slug }}">{{ city.name }}, {{ city.country.name }} (${{ city.price_per_night|floatformat:0 }}/night)</option>
                                 {% endfor %}
                             </select>
                         </div>
@@ -81,7 +81,7 @@
                         <select id="id_guide_slug" name="guide_slug" class="builder-section__input" data-builder-input>
                             <option value="">No guide selected</option>
                             {% for guide in guides %}
-                                <option value="{{ guide.slug }}">{{ guide.user.get_full_name|default:guide.user.username }} — ${{ guide.daily_rate }}/day (★ {{ guide.rating }})</option>
+                                <option value="{{ guide.slug }}">{{ guide.user.get_full_name|default:guide.user.username }} — ${{ guide.daily_rate|floatformat:0 }}/day (★ {{ guide.rating }})</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -131,5 +131,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script type="module" src="{% static 'js/builder.js' %}"></script>
+<script type="module" src="{% static 'js/builder.js' %}?v=6"></script>
 {% endblock %}

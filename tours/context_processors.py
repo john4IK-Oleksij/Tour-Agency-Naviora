@@ -14,13 +14,17 @@ if TYPE_CHECKING:
 def wishlist_context(request: HttpRequest) -> dict[str, Any]:
     """Provide wishlist count, unread notifications, and Discover More tours."""
     if request.user.is_authenticated:
-        wishlist_count = WishlistItem.objects.filter(user=request.user).count()
+        wishlisted_tour_ids = set(
+            WishlistItem.objects.filter(user=request.user).values_list("tour_id", flat=True)
+        )
+        wishlist_count = len(wishlisted_tour_ids)
         unread_qs = Notification.objects.filter(user=request.user, is_read=False)
         unread_notifications_count = unread_qs.count()
         recent_notifications = list(
             Notification.objects.filter(user=request.user)[:5]
         )
     else:
+        wishlisted_tour_ids = set()
         wishlist_count = 0
         unread_notifications_count = 0
         recent_notifications = []
@@ -33,6 +37,7 @@ def wishlist_context(request: HttpRequest) -> dict[str, Any]:
 
     return {
         "wishlist_count": wishlist_count,
+        "wishlisted_tour_ids": wishlisted_tour_ids,
         "unread_notifications_count": unread_notifications_count,
         "recent_notifications": recent_notifications,
         "discover_tours": discover_tours,

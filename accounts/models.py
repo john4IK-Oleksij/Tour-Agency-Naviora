@@ -80,6 +80,11 @@ class GuideProfile(models.Model):
         related_name="guides",
         blank=True,
     )
+    countries = models.ManyToManyField(
+        "locations.Country",
+        related_name="guides",
+        blank=True,
+    )
     rating = models.DecimalField(
         max_digits=3,
         decimal_places=2,

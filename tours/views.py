@@ -15,7 +15,7 @@ from django.views.generic import DetailView, ListView, TemplateView
 from blog.models import Article
 from bookings.models import Booking
 from locations.models import City
-from tours.models import Tour, TourReview
+from tours.models import Tour, TourReview, WishlistItem
 
 ALLOWED_SORT_OPTIONS: dict[str, str] = {
     "newest": "-created_at",
@@ -155,6 +155,10 @@ class TourDetailView(DetailView):
         context["can_review"] = can_review
         context["reviews_count"] = reviews_count
         context["display_rating"] = tour.rating if reviews_count > 0 else Decimal("0.0")
+        context["is_wishlisted"] = (
+            user.is_authenticated
+            and WishlistItem.objects.filter(user=user, tour=tour).exists()
+        )
         context["related_tours"] = (
             Tour.objects.filter(is_active=True)
             .exclude(pk=tour.pk)

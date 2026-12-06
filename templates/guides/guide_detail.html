@@ -4,88 +4,120 @@
 {% block title %}{{ guide.user.get_full_name|default:guide.user.username }} — Tour Guide — Naviora{% endblock %}
 
 {% block content %}
-<section class="guide-profile">
-    <div class="guide-profile__container">
-        <nav class="tour-detail__breadcrumb" aria-label="Breadcrumb">
-            <a href="{% url 'home' %}" class="tour-detail__breadcrumb-link">Home</a>
-            <span>/</span>
-            <a href="{% url 'guides:list' %}" class="tour-detail__breadcrumb-link">Guides</a>
-            <span>/</span>
-            <span>{{ guide.user.get_full_name|default:guide.user.username }}</span>
-        </nav>
+<div class="guide-figma">
+    <!-- Top Cover Banner -->
+    <div class="guide-figma__cover">
+        <img src="{% static 'assets/img/hero-bg.webp' %}" alt="Travel destination cover" class="guide-figma__cover-img" fetchpriority="high">
+    </div>
 
-        <div class="guide-profile__layout">
-            <aside class="guide-profile__sidebar">
-                <img src="{{ guide.display_avatar_url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-profile__avatar">
-
-                <h1 class="guide-profile__name">{{ guide.user.get_full_name|default:guide.user.username }}</h1>
-                <span class="guide-profile__badge">Verified Local Guide</span>
-
-                <div class="guide-profile__details">
-                    <div class="guide-profile__row">
-                        <span>Rating</span>
-                        <strong>★ {{ guide.rating }}</strong>
-                    </div>
-                    <div class="guide-profile__row">
-                        <span>Experience</span>
-                        <strong>{{ guide.experience_years }} years</strong>
-                    </div>
-                    <div class="guide-profile__row">
-                        <span>Daily Rate</span>
-                        <strong>${{ guide.daily_rate }} / day</strong>
-                    </div>
-                    {% if guide.languages %}
-                        <div class="guide-profile__row">
-                            <span>Languages</span>
-                            <strong>{{ guide.languages|join:", " }}</strong>
-                        </div>
-                    {% endif %}
+    <div class="guide-figma__container">
+        <div class="guide-figma__layout">
+            <!-- Left Floating Profile Card -->
+            <aside class="guide-figma__card">
+                <div class="guide-figma__avatar-wrap">
+                    <img src="{{ guide.display_avatar_url }}" alt="{{ guide.user.get_full_name|default:guide.user.username }}" class="guide-figma__avatar">
+                    <span class="guide-figma__verified" aria-label="Verified guide">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
                 </div>
 
-                <a href="#contact-guide" class="btn btn--signup guide-card__btn">Ask this guide</a>
+                <h1 class="guide-figma__name">{{ guide.user.get_full_name|default:guide.user.username }}</h1>
+                <p class="guide-figma__rating">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <strong>{{ guide.rating }}</strong>
+                </p>
+
+                <div class="guide-figma__actions">
+                    <button type="button" class="btn btn--signup guide-figma__contact-btn" onclick="document.getElementById('guide-contact-modal').hidden = false">Contact</button>
+                    <button type="button" class="tour-detail__icon-btn" aria-label="Share profile" onclick="navigator.clipboard?.writeText(window.location.href)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    </button>
+                </div>
+
+                <span class="guide-figma__divider"></span>
+                <p class="guide-figma__since">Member since {{ guide.user.date_joined|date:"M d, Y" }}</p>
             </aside>
 
-            <div class="guide-profile__main">
-                <div class="guide-profile__card">
-                    <h2 class="guide-profile__heading">About Me</h2>
-                    <p class="guide-profile__bio">{{ guide.bio|default:"Experienced local guide passionate about culture, history, and authentic travel experiences." }}</p>
+            <!-- Right Content -->
+            <div class="guide-figma__main" data-guide-tabs>
+                <div class="guide-figma__tabs" role="tablist">
+                    <button type="button" class="guide-figma__tab guide-figma__tab--active" data-guide-tab="introduce" role="tab" aria-selected="true">Introduce</button>
+                    <button type="button" class="guide-figma__tab" data-guide-tab="tour-list" role="tab" aria-selected="false">Tour list</button>
+                    <button type="button" class="guide-figma__tab" data-guide-tab="reviews" role="tab" aria-selected="false">Reviews</button>
                 </div>
 
-                {% if guide.cities.all %}
-                    <div class="guide-profile__card">
-                        <h2 class="guide-profile__heading">Destinations Covered</h2>
-                        <div class="tour-detail__chips">
-                            {% for city in guide.cities.all %}
-                                <span class="tour-detail__chip">{{ city.name }}, {{ city.country.name }}</span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                {% endif %}
+                <section data-guide-panel="introduce" class="guide-figma__section">
+                    <h2 class="guide-figma__heading">About {{ guide.user.get_full_name|default:guide.user.username }}</h2>
+                    <p class="guide-figma__bio">{{ guide.bio|default:"Passionate local tour guide with a knack for storytelling and authentic cultural experiences." }}</p>
 
-                <div class="guide-profile__card">
-                    <h2 class="guide-profile__heading">Guided Tours ({{ guide_tours.count }})</h2>
+                    <dl class="guide-figma__specs">
+                        <div class="guide-figma__spec-row">
+                            <dt>Background &amp; Experience</dt>
+                            <dd>{{ guide.experience_years }} years of certified guiding</dd>
+                        </div>
+                        <div class="guide-figma__spec-row">
+                            <dt>Daily Rate</dt>
+                            <dd>${{ guide.daily_rate|floatformat:0 }} / day</dd>
+                        </div>
+                        {% if guide.languages %}
+                            <div class="guide-figma__spec-row">
+                                <dt>Language Skills</dt>
+                                <dd>{{ guide.languages|join:", " }}</dd>
+                            </div>
+                        {% endif %}
+                        <div class="guide-figma__spec-row">
+                            <dt>Tour Style</dt>
+                            <dd>Cultural immersion, local storytelling, flexible pace</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section data-guide-panel="tour-list" class="guide-figma__section" hidden>
+                    <h2 class="guide-figma__heading">Tour list</h2>
                     {% if guide_tours %}
-                        <div class="catalog-section__grid">
+                        <div class="guide-figma__tours-grid">
                             {% for tour in guide_tours %}
                                 {% include "tours/_tour_card.html" %}
                             {% endfor %}
                         </div>
                     {% else %}
-                        <p class="guide-profile__bio">This guide is currently available for custom trips.</p>
+                        <p class="guide-figma__bio">This guide is currently available for custom trips.</p>
                     {% endif %}
-                </div>
-                <div class="guide-profile__card" id="contact-guide">
-                    <h2 class="guide-profile__heading">Ask {{ guide.user.get_full_name|default:guide.user.username }}</h2>
-                    <form method="post" action="{% url 'guides:inquire' guide.slug %}" class="auth-split__form">
-                        {% csrf_token %}
-                        <div class="auth-split__field">{{ inquiry_form.sender_name }}</div>
-                        <div class="auth-split__field">{{ inquiry_form.sender_email }}</div>
-                        <div class="auth-split__field">{{ inquiry_form.message }}</div>
-                        <button type="submit" class="auth-split__submit">Send message</button>
-                    </form>
-                </div>
+                </section>
+
+                <section data-guide-panel="reviews" class="guide-figma__section" hidden>
+                    <h2 class="guide-figma__heading">Reviews</h2>
+                    <p class="guide-figma__bio">Verified traveler reviews for {{ guide.user.get_full_name|default:guide.user.username }} appear here after completed trips.</p>
+                </section>
             </div>
         </div>
     </div>
-</section>
+</div>
+{% include "partials/join.html" %}
+
+<div id="guide-contact-modal" class="nv-modal" hidden>
+    <div class="nv-modal__backdrop" onclick="document.getElementById('guide-contact-modal').hidden = true"></div>
+    <div class="nv-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+        <div class="nv-modal__head">
+            <h2 id="guide-modal-title" class="nv-modal__title">Message {{ guide.user.get_full_name|default:guide.user.username }}</h2>
+            <button type="button" class="nv-modal__close" aria-label="Close" onclick="document.getElementById('guide-contact-modal').hidden = true">&times;</button>
+        </div>
+        <form method="post" action="{% url 'guides:inquire' guide.slug %}" class="contact-figma__form">
+            {% csrf_token %}
+            <div class="contact-figma__field">
+                <label class="contact-figma__flabel">YOUR NAME</label>
+                {{ inquiry_form.sender_name }}
+            </div>
+            <div class="contact-figma__field">
+                <label class="contact-figma__flabel">YOUR EMAIL</label>
+                {{ inquiry_form.sender_email }}
+            </div>
+            <div class="contact-figma__field">
+                <label class="contact-figma__flabel">MESSAGE</label>
+                {{ inquiry_form.message }}
+            </div>
+            <button type="submit" class="btn btn--signup">Send to {{ guide.user.get_full_name|default:guide.user.username }}</button>
+        </form>
+    </div>
+</div>
 {% endblock %}

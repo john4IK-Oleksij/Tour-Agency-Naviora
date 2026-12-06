@@ -392,6 +392,14 @@ document.addEventListener("click", async (event) => {
                     countEl.textContent = String(next);
                     countEl.classList.toggle("is-empty", next === 0);
                 }
+                if (!data.wishlisted && window.location.pathname.includes("/wishlist")) {
+                    const card = favBtn.closest("article");
+                    const grid = card?.parentElement;
+                    card?.remove();
+                    if (grid && grid.children.length === 0) {
+                        window.location.reload();
+                    }
+                }
                 return;
             }
         } catch {
@@ -613,3 +621,74 @@ document.addEventListener("click", (event) => {
 
     update();
 })();
+
+
+// Guide Profile Tabs ([data-guide-tabs])
+document.addEventListener("click", (event) => {
+    const tabBtn = event.target.closest("[data-guide-tab]");
+    if (!tabBtn) return;
+    const container = tabBtn.closest("[data-guide-tabs]");
+    if (!container) return;
+    const target = tabBtn.getAttribute("data-guide-tab");
+    container.querySelectorAll("[data-guide-tab]").forEach((btn) => {
+        const active = btn === tabBtn;
+        btn.classList.toggle("guide-figma__tab--active", active);
+        btn.setAttribute("aria-selected", String(active));
+    });
+    container.querySelectorAll("[data-guide-panel]").forEach((panel) => {
+        panel.hidden = panel.getAttribute("data-guide-panel") !== target;
+    });
+});
+
+
+// Home Promo Video Box ([data-nv-video-box]) — click card to play at 50% volume, reset poster on end
+(function () {
+    const box = document.querySelector("[data-nv-video-box]");
+    if (!box) return;
+    const video = box.querySelector("[data-nv-video]");
+    const playBtn = box.querySelector("[data-nv-video-play]");
+    if (!video) return;
+
+    const startVideo = () => {
+        if (!video.paused) return;
+        video.volume = 0.5;
+        video.controls = true;
+        if (playBtn) playBtn.hidden = true;
+        box.classList.add("nv-video-box--playing");
+        video.play().catch(() => {});
+    };
+
+    box.addEventListener("click", (e) => {
+        if (box.classList.contains("nv-video-box--playing")) return;
+        e.preventDefault();
+        startVideo();
+    });
+
+    video.addEventListener("ended", () => {
+        video.controls = false;
+        box.classList.remove("nv-video-box--playing");
+        if (playBtn) playBtn.hidden = false;
+        video.load();
+    });
+})();
+
+
+// True FAQ Accordion: opening one closes siblings; clicking outside closes all
+document.addEventListener("click", (event) => {
+    const summary = event.target.closest(".faq-item__q");
+    if (summary) {
+        const current = summary.closest(".faq-item");
+        const list = current?.closest(".faq-section__list");
+        if (list) {
+            list.querySelectorAll(".faq-item[open]").forEach((item) => {
+                if (item !== current) item.removeAttribute("open");
+            });
+        }
+        return;
+    }
+    if (!event.target.closest(".faq-item")) {
+        document.querySelectorAll(".faq-item[open]").forEach((item) => {
+            item.removeAttribute("open");
+        });
+    }
+});

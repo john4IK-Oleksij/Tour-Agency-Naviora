@@ -9,7 +9,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.db import transaction
-from django.db.models import F, QuerySet
+from django.db.models import F, Q, QuerySet
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
@@ -36,7 +36,9 @@ class TourCheckoutView(LoginRequiredMixin, View):
     def get(self, request: HttpRequest, slug: str) -> HttpResponse:
         tour = self._get_tour(slug)
         guides = GuideProfile.objects.filter(
-            is_suspended=False, user__is_active=True
+            is_suspended=False,
+            user__is_active=True,
+            countries=tour.country,
         ).select_related("user")
         return render(
             request,
@@ -275,8 +277,8 @@ class MessageCenterView(LoginRequiredMixin, View):
     def get(self, request: HttpRequest) -> HttpResponse:
         user = request.user
         user_bookings = list(
-            Booking.objects.filter(user=user)
-            .select_related("tour", "guide__user")
+            Booking.objects.filter(Q(user=user) | Q(guide__user=user))
+            .select_related("tour", "guide__user", "user")
             .order_by("-created_at")
         )
         selected_id = request.GET.get("booking")
@@ -312,13 +314,31 @@ class MessageCenterView(LoginRequiredMixin, View):
         user = request.user
         booking_id = request.POST.get("booking_id", "")
         body = request.POST.get("body", "").strip()
-        booking = get_object_or_404(Booking, public_id=booking_id, user=user)
+        booking = get_object_or_404(
+            Booking.objects.filter(Q(user=user) | Q(guide__user=user)).select_related(
+                "user", "guide__user", "tour"
+            ),
+            public_id=booking_id,
+        )
         if body:
             BookingMessage.objects.create(
                 booking=booking,
                 sender=user,
                 body=body[:2000],
             )
+            # Notify the other party via bell Notification
+            recipient: User | None = None
+            if booking.guide and booking.guide.user_id != getattr(user, "id", None):
+                recipient = booking.guide.user
+            elif booking.user and booking.user_id != getattr(user, "id", None):
+                recipient = booking.user
+            if recipient is not None:
+                Notification.objects.create(
+                    user=recipient,
+                    title=f"New message on {booking.tour.title if booking.tour else 'Booking'}",
+                    body=body[:140],
+                    link=f"/bookings/messages/?booking={booking.public_id}",
+                )
         return redirect(f"/bookings/messages/?booking={booking.public_id}")
 
 

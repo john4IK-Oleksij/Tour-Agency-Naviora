@@ -22,7 +22,6 @@
 
         <div class="tour-detail__header">
             <h1 class="tour-detail__title">{{ tour.title }} — Gallery</h1>
-            <a href="{% url 'tours:detail' tour.slug %}" class="btn btn--login">Back to tour</a>
         </div>
 
         <div class="gallery-tabs" role="tablist" aria-label="Tour gallery tabs">
@@ -30,22 +29,16 @@
             <a href="{% url 'tours:gallery' tour.slug %}" class="gallery-tabs__btn gallery-tabs__btn--active">Gallery ({{ tour.gallery.count }})</a>
         </div>
 
-        {% if tour.gallery.all %}
-            <div class="tour-detail__gallery-grid">
-                {% for photo in tour.gallery.all %}
-                    <figure class="tour-detail__gallery-item">
-                        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:tour.title }}" class="tour-detail__gallery-photo" loading="lazy">
-                        {% if photo.caption %}
-                            <figcaption class="tour-detail__gallery-caption">{{ photo.caption }}</figcaption>
-                        {% endif %}
-                    </figure>
-                {% endfor %}
+        <div class="tour-masonry">
+            <div class="tour-masonry__item">
+                <img src="{{ tour.display_image_url }}" alt="{{ tour.title }}" class="tour-masonry__img">
             </div>
-        {% else %}
-            <div class="catalog-section__empty">
-                No gallery images uploaded for this tour yet.
-            </div>
-        {% endif %}
+            {% for photo in tour.gallery.all %}
+                <div class="tour-masonry__item">
+                    <img src="{{ photo.image.url }}" alt="{{ tour.title }}" class="tour-masonry__img" loading="lazy">
+                </div>
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% endblock %}

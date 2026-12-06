@@ -26,9 +26,31 @@ document.addEventListener("DOMContentLoaded", () => {
         startInput.value = toISO(startDefault);
     }
     if (endInput && !endInput.value) {
-        endInput.min = toISO(startDefault);
+        endInput.min = toISO(new Date(startDefault.getTime() + 86400000));
         endInput.value = toISO(endDefault);
     }
+
+    const syncEndDateFromStart = () => {
+        if (!startInput?.value || !endInput) return;
+        const startDt = new Date(`${startInput.value}T00:00:00`);
+        if (Number.isNaN(startDt.getTime())) return;
+        const nextDayISO = toISO(new Date(startDt.getTime() + 86400000));
+        endInput.min = nextDayISO;
+        if (!endInput.value || endInput.value <= startInput.value) {
+            endInput.value = nextDayISO;
+        }
+    };
+
+    startInput?.addEventListener("change", () => {
+        syncEndDateFromStart();
+        refreshEstimate();
+    });
+    endInput?.addEventListener("change", () => {
+        if (endInput.min && endInput.value && endInput.value < endInput.min) {
+            endInput.value = endInput.min;
+        }
+        refreshEstimate();
+    });
 
     const DEFAULT_ACTIVITIES = [
         "Sightseeing",
@@ -70,12 +92,54 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
+    const guideSelect = form.querySelector('select[name="guide_slug"]');
+
+    const filterGuidesByCountry = (guideSlugs) => {
+        if (!guideSelect) return;
+        const allowed = Array.isArray(guideSlugs) && guideSlugs.length ? new Set(guideSlugs) : null;
+        [...guideSelect.options].forEach((opt) => {
+            if (!opt.value) {
+                opt.hidden = false;
+                return;
+            }
+            const visible = !allowed || allowed.has(opt.value);
+            opt.hidden = !visible;
+            if (!visible && guideSelect.value === opt.value) {
+                guideSelect.value = "";
+            }
+        });
+    };
+
+    const syncGuideAvailability = () => {
+        if (!guideSelect || !amenitiesBox) return;
+        const guideCheckbox = [...amenitiesBox.querySelectorAll('input[name="amenities"]')].find((cb) => {
+            const val = (cb.value || "").toLowerCase();
+            const txt = (cb.parentElement?.textContent || "").toLowerCase();
+            return val.includes("guide") || txt.includes("guide");
+        });
+        if (guideCheckbox && !guideCheckbox.checked) {
+            guideSelect.value = "";
+            guideSelect.disabled = true;
+        } else {
+            guideSelect.disabled = false;
+        }
+    };
+
     const syncCityOptions = () => {
         const meta = citiesMeta[citySelect?.value];
         const activities = meta && meta.activities && meta.activities.length ? meta.activities : DEFAULT_ACTIVITIES;
-        const amenities = meta && meta.amenities && meta.amenities.length ? meta.amenities : DEFAULT_AMENITIES;
+        const rawAmenities = meta && meta.amenities && meta.amenities.length ? [...meta.amenities] : [...DEFAULT_AMENITIES];
+        const hasGuide = rawAmenities.some((item) => {
+            const txt = typeof item === "object" && item !== null ? `${item.id || ""} ${item.label || ""}` : String(item);
+            return txt.toLowerCase().includes("guide");
+        });
+        if (!hasGuide) {
+            rawAmenities.push({ id: "guide", label: "Local Guide" });
+        }
         renderCheckPills(activitiesBox, "activities", activities);
-        renderCheckPills(amenitiesBox, "amenities", amenities);
+        renderCheckPills(amenitiesBox, "amenities", rawAmenities);
+        filterGuidesByCountry(meta?.guide_slugs || []);
+        syncGuideAvailability();
     };
 
     const setEst = (attr, text) => {
@@ -84,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const refreshEstimate = async () => {
+        syncGuideAvailability();
         if (!citySelect?.value || !startInput?.value || !endInput?.value) return;
         const formData = new FormData(form);
         const payload = {

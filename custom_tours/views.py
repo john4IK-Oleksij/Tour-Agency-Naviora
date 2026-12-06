@@ -28,8 +28,14 @@ class CustomTourBuilderView(View):
         guides = list(
             GuideProfile.objects.filter(is_suspended=False, user__is_active=True)
             .select_related("user")
+            .prefetch_related("countries")
             .order_by("-rating")
         )
+        country_guides_map: dict[int, list[str]] = {}
+        for g in guides:
+            for country in g.countries.all():
+                country_guides_map.setdefault(country.pk, []).append(g.slug)
+
         cities_meta = {
             c.slug: {
                 "name": c.name,
@@ -37,6 +43,7 @@ class CustomTourBuilderView(View):
                 "price_per_night": str(c.price_per_night),
                 "activities": c.activities or ["Sightseeing", "Food Tour", "Museum"],
                 "amenities": c.amenities or ["Wi-Fi", "Breakfast", "Airport Transfer"],
+                "guide_slugs": country_guides_map.get(c.country_id, []),
             }
             for c in cities
         }
