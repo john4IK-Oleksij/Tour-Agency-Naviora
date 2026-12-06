@@ -1,25 +1,75 @@
 """Hardened Django settings for Naviora Travel."""
 
+import os
 from pathlib import Path
 from typing import Any
-
-import environ
+from urllib.parse import unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-env = environ.Env()
-env_local_path = BASE_DIR / ".env.local"
-if env_local_path.exists():
-    environ.Env.read_env(env_local_path)
+
+def _load_env_file(path: Path) -> None:
+    """Load KEY=VALUE pairs from a local .env file without overriding existing env vars."""
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def _env_str(name: str, default: str | None = None) -> str:
+    value = os.environ.get(name, default)
+    if value is None:
+        raise RuntimeError(f"Required environment variable '{name}' is not set.")
+    return value
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _env_list(name: str, default: list[str] | None = None) -> list[str]:
+    raw = os.environ.get(name)
+    if not raw:
+        return list(default) if default else []
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+def _parse_database_url(url: str) -> dict[str, Any]:
+    """Parse sqlite:/// or postgres:// DATABASE_URL into Django DATABASES['default']."""
+    parsed = urlparse(url)
+    if parsed.scheme in {"postgres", "postgresql"}:
+        return {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": parsed.path.lstrip("/"),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "localhost",
+            "PORT": str(parsed.port or 5432),
+            "CONN_MAX_AGE": 600,
+        }
+    return {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+
+
+_load_env_file(BASE_DIR / ".env.local")
 
 # Zero Hardcoded Credentials: SECRET_KEY must be provided via environment.
-SECRET_KEY: str = env.str("SECRET_KEY")  # type: ignore[assignment]
+SECRET_KEY: str = _env_str("SECRET_KEY")
 
 # Production-safe default: DEBUG is False unless explicitly enabled locally.
-DEBUG: bool = env.bool("DJANGO_DEBUG", default=False)  # type: ignore[assignment]
+DEBUG: bool = _env_bool("DJANGO_DEBUG", default=False)
 
-ALLOWED_HOSTS: list[str] = env.list("DJANGO_ALLOWED_HOSTS", default=[])  # type: ignore[assignment]
-CSRF_TRUSTED_ORIGINS: list[str] = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])  # type: ignore[assignment]
+ALLOWED_HOSTS: list[str] = _env_list("DJANGO_ALLOWED_HOSTS")
+CSRF_TRUSTED_ORIGINS: list[str] = _env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
 INSTALLED_APPS: list[str] = [
     "django.contrib.admin",
@@ -75,9 +125,8 @@ TEMPLATES: list[dict[str, Any]] = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES: dict[str, dict[str, Any]] = {
-    "default": env.db(  # type: ignore[dict-item]
-        "DATABASE_URL",
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+    "default": _parse_database_url(
+        _env_str("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
     )
 }
 
@@ -144,7 +193,6 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
-CSRF_TRUSTED_ORIGINS: list[str] = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])  # type: ignore[assignment]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 STORAGES: dict[str, dict[str, str]] = {
@@ -157,7 +205,7 @@ STORAGES: dict[str, dict[str, str]] = {
 }
 
 if not DEBUG:
-    SECURE_SSL_REDIRECT = env.bool("DJANGO_SECURE_SSL_REDIRECT", default=True)  # type: ignore[assignment]
+    SECURE_SSL_REDIRECT = _env_bool("DJANGO_SECURE_SSL_REDIRECT", default=True)
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
@@ -195,11 +243,11 @@ LOGGING: dict[str, Any] = {
 }
 
 # Email subsystem (console in local dev, SMTP/Brevo via environment in production)
-EMAIL_BACKEND: str = env.str(  # type: ignore[assignment]
+EMAIL_BACKEND: str = _env_str(
     "EMAIL_BACKEND",
     default="django.core.mail.backends.console.EmailBackend",
 )
-DEFAULT_FROM_EMAIL: str = env.str(  # type: ignore[assignment]
+DEFAULT_FROM_EMAIL: str = _env_str(
     "DEFAULT_FROM_EMAIL",
     default="Naviora Travel <noreply@naviora.local>",
 )
