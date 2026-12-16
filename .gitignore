@@ -26,5 +26,4 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Large local promo video (>100MB GitHub limit)
-static/assets/video/*.mp4
+
